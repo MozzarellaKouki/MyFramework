@@ -23,6 +23,7 @@ ID3D11Buffer*			Renderer::m_LightBuffer{};
 ID3D11Buffer*           Renderer::m_SpriteAnimationBuffer{};
 ID3D11Buffer*           Renderer::m_PosterizeBuffer{};
 ID3D11Buffer*           Renderer::m_GrayscaleBuffer{};
+ID3D11Buffer*           Renderer::m_RadialBlurBuffer{};
 
 
 ID3D11DepthStencilState* Renderer::m_DepthStateEnable{};
@@ -265,6 +266,10 @@ void Renderer::Init()
 	m_Device->CreateBuffer(&bufferDesc, nullptr, &m_GrayscaleBuffer);
 	m_DeviceContext->PSSetConstantBuffers(8, 1, &m_GrayscaleBuffer);
 
+	bufferDesc.ByteWidth = sizeof(RADIAL_BLUR);
+	m_Device->CreateBuffer(&bufferDesc, nullptr, &m_RadialBlurBuffer);
+	m_DeviceContext->PSSetConstantBuffers(9, 1, &m_RadialBlurBuffer);
+
 
 
 
@@ -310,6 +315,7 @@ void Renderer::Uninit()
 	if (m_SpriteAnimationBuffer) m_SpriteAnimationBuffer->Release();
 	if (m_PosterizeBuffer)      m_PosterizeBuffer->Release();
 	if (m_GrayscaleBuffer)      m_GrayscaleBuffer->Release();
+	if (m_RadialBlurBuffer)     m_RadialBlurBuffer->Release();
 
 	// ブレンドステートを解放
 	if (m_BlendState)          m_BlendState->Release();
@@ -510,6 +516,12 @@ void Renderer::SetGrayscaleIntensity(float intensity)
 	);
 
 	GetDeviceContext()->PSSetConstantBuffers(8, 1, &m_GrayscaleBuffer);
+}
+
+void Renderer::SetRadialBlur(const RADIAL_BLUR& radialBlur)
+{
+	m_DeviceContext->UpdateSubresource(m_RadialBlurBuffer, 0, nullptr, &radialBlur, 0, 0);
+	m_DeviceContext->PSSetConstantBuffers(9, 1, &m_RadialBlurBuffer);
 }
 
 

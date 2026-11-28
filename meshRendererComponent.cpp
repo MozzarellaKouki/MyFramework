@@ -85,7 +85,12 @@ void MeshRendererComponent::Draw()
     animation.Columns = 1;
     animation.Rows = 1;
     Renderer::SetSpriteAnimation(animation);
-    Renderer::SetWorldMatrix(transform->GetWorldMatrix());
+    //見た目だけの拡縮：pivot を原点に移す → 拡縮 → 戻す → いつものワールド行列
+    const DirectX::XMMATRIX visual =
+        DirectX::XMMatrixTranslation(-m_VisualPivot.x, -m_VisualPivot.y, -m_VisualPivot.z) *
+        DirectX::XMMatrixScaling(m_VisualScale.x, m_VisualScale.y, m_VisualScale.z) *
+        DirectX::XMMatrixTranslation(m_VisualPivot.x, m_VisualPivot.y, m_VisualPivot.z);
+    Renderer::SetWorldMatrix(visual * transform->GetWorldMatrix());
 
     MATERIAL material{};
     material.Diffuse = m_Material.color;

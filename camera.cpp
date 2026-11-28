@@ -3,6 +3,8 @@
 #include "renderer.h"
 #include "transform.h"
 
+#include <algorithm>
+
 
 void Camera::Init()
 {
@@ -17,16 +19,30 @@ void Camera::Init()
 }
 
 
-void Camera::Update()
+void Camera::Update(float deltaTime)
 {
     UpdateFollowTarget();
 
-    Vector3 eyePos = GetTransform()->GetPosition();
-    DirectX::XMVECTOR eye = DirectX::XMVectorSet(  eyePos.x, eyePos.y, eyePos.z, 1.0f);
-    DirectX::XMVECTOR target = DirectX::XMVectorSet(m_Target.x, m_Target.y, m_Target.z, 1.0f);
+    //揺れ：視点と注視点を同じだけずらす（向きは変えずに画面全体がガタッと動く）
+    //Transform の位置は書き換えないので、揺れが積み重なってずれていくことはない
+    Vector3 shake = { 0.0f, 0.0f, 0.0f };
+    if (m_ShakeTimer > 0.0f)
+    {
+        m_ShakeTimer -= deltaTime;
+        const float fade = std::max(m_ShakeTimer, 0.0f) / m_ShakeDuration; //だんだん弱く
+        const float power = m_ShakeStrength * fade * fade;
+        shake = { RandomRange(-1.0f, 1.0f) * power, RandomRange(-1.0f, 1.0f) * power, 0.0f };
+    }
+
+    Vector3 eyePos = GetTransform()->GetPosition() + shake;
+    Vector3 targetPos = m_Target + shake;
+    DirectX::XMVECTOR eye = DirectX::XMVectorSet(eyePos.x, eyePos.y, eyePos.z, 1.0f);
+    DirectX::XMVECTOR target = DirectX::XMVectorSet(targetPos.x, targetPos.y, targetPos.z, 1.0f);
     DirectX::XMVECTOR up = DirectX::XMVectorSet(m_Up.x, m_Up.y, m_Up.z, 0.0f);
 
     m_ViewMatrix = DirectX::XMMatrixLookAtLH(eye, target, up);
+    m_ProjectionMatrix = DirectX::XMMatrixPerspectiveFovLH(
+        DirectX::XMConvertToRadians(m_FovDegrees), (float)SCREEN_WIDTH / SCREEN_HEIGHT, 0.1f, 1000.0f);
     m_ViewProjectionMatrix = m_ViewMatrix * m_ProjectionMatrix;
     m_BillboardMatrix = XMMatrixInverse(nullptr, m_ViewMatrix);
     m_BillboardMatrix.r[3] = DirectX::XMVectorSet(0, 0, 0, 1);
@@ -37,7 +53,23 @@ void Camera::Update()
 void Camera::Apply()
 {
     Renderer::SetViewMatrix(m_ViewMatrix);
-    Renderer::SetProjectionMatrix3D();
+    Renderer::SetProjectionMatrix(m_ProjectionMatrix); //視野角の変化を反映するため、自分の行列を使う
+}
+
+
+void Camera::Shake(float strength, float duration)
+{
+    if (duration <= 0.0f)
+        return;
+
+    //今の揺れの方が強ければ、そちらを残す
+    const float current = (m_ShakeTimer > 0.0f) ? m_ShakeStrength * (m_ShakeTimer / m_ShakeDuration) : 0.0f;
+    if (strength < current)
+        return;
+
+    m_ShakeStrength = strength;
+    m_ShakeDuration = duration;
+    m_ShakeTimer = duration;
 }
 
 

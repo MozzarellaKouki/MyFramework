@@ -214,6 +214,8 @@
     <ClInclude Include="manager.h" />
     <ClInclude Include="mathUtils.h" />
     <ClInclude Include="fullscreenQuad.h" />
+    <ClInclude Include="radialBlur.h" />
+    <ClInclude Include="screenFX.h" />
     <ClInclude Include="polygon2D.h" />
     <ClInclude Include="renderer.h" />
     <ClInclude Include="sceneManager.h" />
@@ -278,6 +280,8 @@
     <ClCompile Include="physicsComponent.cpp" />
     <ClCompile Include="player3D.cpp" />
     <ClCompile Include="fullscreenQuad.cpp" />
+    <ClCompile Include="radialBlur.cpp" />
+    <ClCompile Include="screenFX.cpp" />
     <ClCompile Include="polygon2D.cpp" />
     <ClCompile Include="polygon3D.cpp" />
     <ClCompile Include="postEffectManager.cpp" />
@@ -330,6 +334,9 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="radialBlurPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
     </FxCompile>
     <FxCompile Include="posterizePS.hlsl">
       <ShaderType>Pixel</ShaderType>

@@ -82,6 +82,8 @@ void GameScene::Uninit()
 	GameObjectManager::GetInstance().Uninit();
 	m_Skyplate.Uninit();
 
+	//消すカメラを CameraManager が指したままにならないように外しておく
+	CameraManager::GetInstance().SetCamera(nullptr);
 	delete m_Camera;
 	m_Camera = nullptr;
 
@@ -137,9 +139,9 @@ void GameScene::Update()
 void GameScene::Draw()
 {
 
-	m_Camera->Apply(); //オブジェクトを描写する前に呼ぶ
+	m_Camera->Apply(); //オブジェクトを描写する前に呼ぶ（3D のプロジェクションもカメラが設定する）
 
-	Renderer::Set3D(); //3D描写
+	//Renderer::Set3D() は固定の視野角 45° で上書きしてしまうので、ここでは呼ばない
 	m_Skyplate.Draw();
 	GameObjectManager::GetInstance().Draw();
 

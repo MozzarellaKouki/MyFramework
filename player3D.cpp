@@ -19,6 +19,10 @@
 
 
 #include "debugUtils.h"
+#include "screenFX.h"
+
+#include <algorithm>
+#include <cmath>
 
 void Player3D::Init()
 {
@@ -76,6 +80,18 @@ void Player3D::Init()
 	m_SmokeEmitter = AddComponent<ParticleEmitterComponent>();
 	m_SmokeEmitter->Configure(ParticleTemperSettings::Smoke());
 	m_SmokeEmitter->SetBillboardType( BillboardType::Full );
+
+	//ブースト開始の衝撃波（毎回 AddComponent すると増え続けるので、1つを使い回す）
+	ParticleTemper boostRing = ParticleTemperSettings::ShockWave();
+	boostRing.MaxParticles = 3; //連打しても出るように
+	m_BoostRingEmitter = AddComponent<ParticleEmitterComponent>();
+	m_BoostRingEmitter->Configure(boostRing);
+	m_BoostRingEmitter->SetBillboardType(BillboardType::Horizontal);
+
+	//着地の輪
+	m_LandingEmitter = AddComponent<ParticleEmitterComponent>();
+	m_LandingEmitter->Configure(ParticleTemperSettings::LandingRing());
+	m_LandingEmitter->SetBillboardType(BillboardType::Horizontal);
 }
 
 void Player3D::Uninit()
@@ -99,15 +115,13 @@ void Player3D::Update(float deltaTime)
 	{
 		m_Boost = !m_Boost;
 		AudioManager::PlaySE(SEType::Cursor);
-		auto* emitter = AddComponent<ParticleEmitterComponent>();
-		emitter->Configure(ParticleTemperSettings::ShockWave());
-		emitter->SetBillboardType(BillboardType::Horizontal);
-		emitter->Play(1.0f);
 
 		if (m_Boost)
 		{
 			m_BoostFrameCount = 0;
 			m_SmokeEmitter->Play();
+			m_BoostRingEmitter->Emit(1, GetFootPosition());
+			ScreenFX::Impact(0.4f); //ブースト開始の「ドン」
 		}
 		else
 		{
@@ -131,32 +145,180 @@ void Player3D::Update(float deltaTime)
 	}
 
 
+	UpdateJump(deltaTime);
+
 	GameObject::Update(deltaTime);
 
-	auto* collider = GetComponent<BoxColliderComponent>();
-	if (collider != nullptr)
-	{
-		Vector3 position = m_transform->GetPosition();
-		float groundHeight = 0.0f;
-		if (GameObjectManager::GetInstance().TryGetGroundHeight(
-			position.x, position.z, groundHeight))
-		{
-			const float halfHeight = collider->GetWorldSize().y * 0.5f;
-			if (position.y - halfHeight < groundHeight)
-			{
-				position.y = groundHeight + halfHeight;
-				m_transform->SetPosition(position);
+	UpdateGround();
+	UpdateStretch(deltaTime);
+	UpdateSpeedEffect();
+}
 
-				Vector3 velocity = m_physics->GetVelocity();
-				if (velocity.y < 0.0f)
-				{
-					velocity.y = 0.0f;
-					m_physics->SetVelocity(velocity);
-				}
-			}
+
+//==============================
+//   ジャンプ
+//==============================
+namespace
+{
+	constexpr float JumpSpeed = 16.0f;      //飛び上がる速さ（重力 39.8 で高さ約 3.2）
+	constexpr float CrouchTime = 0.08f;     //踏み込みの時間。ほんの一瞬「溜める」と気持ちよく見える
+	constexpr float ImpactThreshold = 6.0f; //これより遅い着地（坂道の小さな段差など）では演出を出さない
+	constexpr float ImpactMax = 20.0f;      //この速さ以上は最大の演出
+}
+
+void Player3D::UpdateJump(float deltaTime)
+{
+	//地面にいる時だけ、踏み込みを始められる
+	if (m_IsGrounded && m_CrouchTimer < 0.0f && Keyboard_IsKeyDownTrigger(KK_SPACE))
+	{
+		m_CrouchTimer = 0.0f;
+		m_StretchVelocity = -6.0f; //ぐっと潰れる
+	}
+
+	if (m_CrouchTimer < 0.0f)
+		return;
+
+	m_CrouchTimer += deltaTime;
+	if (m_CrouchTimer < CrouchTime)
+		return;
+
+	//飛び上がる
+	m_CrouchTimer = -1.0f;
+	m_IsGrounded = false;
+
+	Vector3 velocity = m_physics->GetVelocity();
+	velocity.y = JumpSpeed;
+	m_physics->SetVelocity(velocity);
+
+	m_Stretch = 1.35f; //縦に伸びる
+	m_StretchVelocity = 0.0f;
+
+	m_SmokeEmitter->Emit(2, GetFootPosition()); //足元の土ぼこり
+}
+
+
+//地面へのめり込みを直し、着地した瞬間を見つける
+void Player3D::UpdateGround()
+{
+	auto* collider = GetComponent<BoxColliderComponent>();
+	if (!collider)
+		return;
+
+	Vector3 position = m_transform->GetPosition();
+	float groundHeight = 0.0f;
+	if (!GameObjectManager::GetInstance().TryGetGroundHeight(position.x, position.z, groundHeight))
+	{
+		m_IsGrounded = false;
+		return;
+	}
+
+	const float halfHeight = collider->GetWorldSize().y * 0.5f;
+	const bool touching = (position.y - halfHeight <= groundHeight + 0.01f);
+	float impactSpeed = 0.0f;
+
+	if (touching)
+	{
+		if (position.y - halfHeight < groundHeight)
+		{
+			position.y = groundHeight + halfHeight;
+			m_transform->SetPosition(position);
+		}
+
+		Vector3 velocity = m_physics->GetVelocity();
+		if (velocity.y < 0.0f)
+		{
+			impactSpeed = -velocity.y; //地面にぶつかった速さ
+			velocity.y = 0.0f;
+			m_physics->SetVelocity(velocity);
 		}
 	}
 
+	const bool wasGrounded = m_IsGrounded;
+	m_IsGrounded = touching;
+
+	if (!wasGrounded && m_IsGrounded)
+		OnLanded(impactSpeed);
+}
+
+
+void Player3D::OnLanded(float impactSpeed)
+{
+	//どんな着地でも、速さに応じて潰れる
+	m_Stretch = 1.0f - std::min(impactSpeed * 0.025f, 0.45f);
+	m_StretchVelocity = 0.0f;
+
+	if (impactSpeed < ImpactThreshold)
+		return;
+
+	//強い着地だけ、派手な演出を出す
+	const float strength = std::min((impactSpeed - ImpactThreshold) / (ImpactMax - ImpactThreshold), 1.0f);
+
+	Vector3 foot = GetFootPosition();
+	foot.y += 0.05f; //地面と重なってちらつかないよう、少しだけ浮かせる
+	m_LandingEmitter->Emit(1, foot);
+	m_SmokeEmitter->Emit(2 + static_cast<int>(strength * 2.0f), foot);
+
+	ScreenFX::Impact(0.3f + strength * 0.7f);
+}
+
+
+//==============================
+//   見た目の伸び縮み（スクワッシュ＆ストレッチ）
+//==============================
+void Player3D::UpdateStretch(float deltaTime)
+{
+	//空中では、上下に速く動いているほど少し縦に伸ばす
+	float target = 1.0f;
+	if (!m_IsGrounded && m_CrouchTimer < 0.0f)
+	{
+		const float vy = std::fabs(m_physics->GetVelocity().y);
+		target = 1.0f + std::min(vy * 0.01f, 0.15f);
+	}
+
+	//ばね：ずれに比例して戻ろうとし（Stiffness）、速さに比例してブレーキがかかる（Damping）
+	//Damping を小さめにすると、戻るときに少し行き過ぎて「ぷるん」と揺れる
+	constexpr float Stiffness = 300.0f;
+	constexpr float Damping = 12.0f;
+
+	const float accel = -Stiffness * (m_Stretch - target) - Damping * m_StretchVelocity;
+	m_StretchVelocity += accel * deltaTime;
+	m_Stretch += m_StretchVelocity * deltaTime;
+	m_Stretch = std::clamp(m_Stretch, 0.5f, 1.6f);
+
+	//体積を保つように、縦に伸びたら横は細く、潰れたら横に広がる
+	const float side = 1.0f / std::sqrt(m_Stretch);
+
+	//メッシュの原点は足元なので、pivot は原点のまま（足元を固定して伸び縮みする）
+	m_renderer->SetVisualScale({ side, m_Stretch, side });
+}
+
+
+//==============================
+//   ブースト中のスピード感
+//==============================
+void Player3D::UpdateSpeedEffect()
+{
+	if (!m_Boost)
+	{
+		ScreenFX::SetSpeed(0.0f);
+		return;
+	}
+
+	//止まっている時はスピード感を出さない。ブースト中の最高速（約 24）で最大
+	Vector3 velocity = m_physics->GetVelocity();
+	const float horizontalSpeed = std::sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+	ScreenFX::SetSpeed(std::min(horizontalSpeed / 24.0f, 1.0f));
+}
+
+
+Vector3 Player3D::GetFootPosition() const
+{
+	Vector3 position = m_transform->GetPosition();
+
+	if (auto* collider = GetComponent<BoxColliderComponent>())
+		position.y -= collider->GetWorldSize().y * 0.5f;
+
+	return position;
 }
 
 void Player3D::Draw()

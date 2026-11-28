@@ -11,6 +11,8 @@
 #include "bloom.h"
 #include "grayScale.h"
 #include "posterize.h"
+#include "radialBlur.h"
+#include "screenFX.h"
 #include "debugCommands.h"
 #include "collisionManager.h"
 #include <memory>
@@ -36,6 +38,7 @@ void Manager::Init()
     PostEffectManager::AddEffect(std::make_unique<GrayScale>());
     PostEffectManager::AddEffect(std::make_unique<Bloom>());
     PostEffectManager::AddEffect(std::make_unique<Posterize>());
+    PostEffectManager::AddEffect(std::make_unique<RadialBlur>()); //ScreenFX が必要な時だけ有効にする
 
     
     auto* grayscale = PostEffectManager::GetEffect<GrayScale>();
@@ -74,6 +77,7 @@ void Manager::Uninit()
 void Manager::Update()
 {
     SceneManager::Update();
+    ScreenFX::Update(1.0f / 60.0f); //シーンの更新で起きた衝撃などを、カメラとポストエフェクトに反映
     AudioManager::Update();
     PostEffectManager::Update();
 

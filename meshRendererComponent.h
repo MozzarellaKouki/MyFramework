@@ -4,6 +4,7 @@
 #include "mesh.h"
 #include "material.h"
 #include "resourceHandle.h"
+#include "mathUtils.h"
 
 class Transform;
 
@@ -50,4 +51,16 @@ public:
     {
         return m_Material;
     }
+
+    //見た目だけの拡大縮小（Transform は変えないので、当たり判定には影響しない）
+    //pivot はメッシュのローカル座標での拡縮の中心。足元を指定すれば足元を固定したまま伸び縮みする
+    void SetVisualScale(const Vector3& scale, const Vector3& pivot = { 0.0f, 0.0f, 0.0f })
+    {
+        m_VisualScale = scale;
+        m_VisualPivot = pivot;
+    }
+
+private:
+    Vector3 m_VisualScale = { 1.0f, 1.0f, 1.0f };
+    Vector3 m_VisualPivot = { 0.0f, 0.0f, 0.0f };
 };

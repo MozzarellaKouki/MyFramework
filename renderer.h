@@ -61,6 +61,15 @@ struct GRAYSCALE
 	float Dummy[3];
 };
 
+//radialBlurPS.hlsl の RadialBlurBuffer(b9) と同じ並びにすること
+struct RADIAL_BLUR
+{
+	float Strength;   //中心から外へ流れるブラーの強さ
+	float Chromatic;  //色収差（赤と青のずれ）の強さ
+	float Vignette;   //画面の端を暗くする強さ
+	float Dummy;
+};
+
 //===============================
 // ブレンドステートクラス
 //===============================
@@ -93,6 +102,7 @@ private:
 	static ID3D11Buffer*            m_SpriteAnimationBuffer;
 	static ID3D11Buffer*            m_PosterizeBuffer;
 	static ID3D11Buffer*            m_GrayscaleBuffer;
+	static ID3D11Buffer*            m_RadialBlurBuffer;
 
 
 
@@ -127,6 +137,7 @@ public:
 	static void SetPosterizeLevels(float levels);
 	static void SetBackBufferRenderTarget();
 	static void SetGrayscaleIntensity(float intensity);
+	static void SetRadialBlur(const RADIAL_BLUR& radialBlur);
 
 	static void Set2D();
 	static void Set3D();

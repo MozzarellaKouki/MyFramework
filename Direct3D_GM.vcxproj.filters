@@ -252,6 +252,12 @@
     <ClInclude Include="fullscreenQuad.h">
       <Filter>Graphics\PostEffect</Filter>
     </ClInclude>
+    <ClInclude Include="radialBlur.h">
+      <Filter>Graphics\PostEffect</Filter>
+    </ClInclude>
+    <ClInclude Include="screenFX.h">
+      <Filter>Graphics\PostEffect</Filter>
+    </ClInclude>
     <ClInclude Include="bloom.h">
       <Filter>Graphics\PostEffect</Filter>
     </ClInclude>
@@ -443,6 +449,12 @@
     <ClCompile Include="fullscreenQuad.cpp">
       <Filter>Graphics\PostEffect</Filter>
     </ClCompile>
+    <ClCompile Include="radialBlur.cpp">
+      <Filter>Graphics\PostEffect</Filter>
+    </ClCompile>
+    <ClCompile Include="screenFX.cpp">
+      <Filter>Graphics\PostEffect</Filter>
+    </ClCompile>
     <ClCompile Include="bloom.cpp">
       <Filter>Graphics\PostEffect</Filter>
     </ClCompile>
@@ -463,6 +475,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="radialBlurPS.hlsl">
+      <Filter>リソース ファイル</Filter>
+    </FxCompile>
     <FxCompile Include="bloomExtractPS.hlsl">
       <Filter>リソース ファイル</Filter>
     </FxCompile>

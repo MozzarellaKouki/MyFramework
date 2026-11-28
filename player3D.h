@@ -35,6 +35,23 @@ private:
 	bool m_Boost = false;
 	int m_BoostFrameCount = 0;
 	ParticleEmitterComponent* m_SmokeEmitter = nullptr;
+	ParticleEmitterComponent* m_BoostRingEmitter = nullptr; //ブースト開始の衝撃波（使い回す）
+	ParticleEmitterComponent* m_LandingEmitter = nullptr;   //着地の輪（使い回す）
+
+	//ジャンプ
+	bool m_IsGrounded = false;
+	float m_CrouchTimer = -1.0f; //0 以上の間は踏み込み中（この後に飛び上がる）
+
+	//見た目の伸び縮み（ばねで元の形に戻る）。1 = 元の形、1 より大きいと縦に伸び、小さいと潰れる
+	float m_Stretch = 1.0f;
+	float m_StretchVelocity = 0.0f;
+
+	void UpdateJump(float deltaTime);
+	void UpdateGround();
+	void UpdateStretch(float deltaTime);
+	void UpdateSpeedEffect();
+	void OnLanded(float impactSpeed);
+	Vector3 GetFootPosition() const;
 
 
 	//test

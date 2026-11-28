@@ -117,3 +117,36 @@ ParticleTemper ParticleTemperSettings::ShockWave()
 
     return t;
 }
+
+ParticleTemper ParticleTemperSettings::LandingRing()
+{
+    ParticleTemper t{};
+
+    t.TexturePath =
+    {
+        L"Asset/Texture/Effect/ring_1.png",
+        L"Asset/Texture/Effect/ring_2.png",
+        L"Asset/Texture/Effect/ring_3.png",
+    };
+
+    //連続で着地しても重ねて出せるように少し余裕を持たせる
+    t.MaxParticles = 4;
+    t.EmitRate = 1.0f; //Emit で出すので使わない（0 だと警告が出るため 1）
+
+    t.MinPosition = { 0,0,0 };
+    t.MaxPosition = { 0,0,0 };
+    t.MinVelocity = { 0,0,0 };
+    t.MaxVelocity = { 0,0,0 };
+    t.Acceleration = { 0,0,0 };
+
+    //短く、一気に広がる
+    t.MinLife = 0.45f;
+    t.MaxLife = 0.45f;
+
+    t.MinStartScale = 0.5f;
+    t.MaxStartScale = 0.5f;
+    t.MinEndScale = 10.0f;
+    t.MaxEndScale = 10.0f;
+
+    return t;
+}

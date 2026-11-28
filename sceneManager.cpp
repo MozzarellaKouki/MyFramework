@@ -2,6 +2,7 @@
 #include "renderer.h"
 #include "debugCommands.h"
 #include "resourceManager.h"
+#include "screenFX.h"
 
 
 std::unique_ptr<Scene> SceneManager::currentScene = nullptr;
@@ -69,6 +70,7 @@ void SceneManager::Update()
         }
 
         DebugCommands::ClearScene();
+        ScreenFX::Reset(); //前のシーンの揺れやスピード感を持ち越さない
 
         //旧シーンで読み込んだリソースを解放（オブジェクトを全部消した後に行うこと）
         ResourceManager::ReleaseScope(ResourceScope::Scene);

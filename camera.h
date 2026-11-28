@@ -19,10 +19,23 @@ private:
 
     SpatialObject* m_FollowTarget{};
 
+    float m_FovDegrees = 45.0f; //視野角（広げるとスピード感が出る）
+
+    //揺れ
+    float m_ShakeStrength = 0.0f;
+    float m_ShakeDuration = 0.0f;
+    float m_ShakeTimer = 0.0f;
+
 public:
     void Init();
-    void Update();
-    void Apply();   //Rendererに渡す用
+    void Update(float deltaTime = 1.0f / 60.0f);
+    void Apply();   //Rendererに渡す用（ビュー行列とプロジェクション行列）
+
+    //strength の大きさで揺れ始め、duration 秒かけて収まる。揺れている途中なら強い方を採用
+    void Shake(float strength, float duration);
+
+    void SetFov(float degrees) { m_FovDegrees = degrees; }
+    float GetFov() const { return m_FovDegrees; }
 
     void UpdateFollowTarget();
 
