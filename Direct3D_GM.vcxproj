@@ -72,6 +72,7 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>false</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -80,6 +81,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTex\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
@@ -92,6 +94,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -103,9 +106,9 @@
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
     </ClCompile>
     <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTex\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\KOUK1 O0NQ\Desktop\Direct3D_GM;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
     </Link>
     <PostBuildEvent>
@@ -117,6 +120,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>false</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -125,6 +129,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTex\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
@@ -137,6 +142,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -148,9 +154,9 @@
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
     </ClCompile>
     <Link>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTex\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\KOUK1 O0NQ\Desktop\Direct3D_GM;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
     </Link>
     <PostBuildEvent>
@@ -161,187 +167,187 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="audio.h" />
-    <ClInclude Include="audioComponent.h" />
-    <ClInclude Include="audioManager.h" />
-    <ClInclude Include="bloom.h" />
-    <ClInclude Include="boxColliderComponent.h" />
-    <ClInclude Include="camera.h" />
-    <ClInclude Include="colliderComponent.h" />
-    <ClInclude Include="collisionManager.h" />
-    <ClInclude Include="collision.h" />
-    <ClInclude Include="sphereColliderComponent.h" />
-    <ClInclude Include="component.h" />
-    <ClInclude Include="debugUtils.h" />
-    <ClInclude Include="debugCommands.h" />
-    <ClInclude Include="DirectXTex.h" />
-    <ClInclude Include="enemy3D.h" />
-    <ClInclude Include="explosion.h" />
-    <ClInclude Include="fadeObject.h" />
-    <ClInclude Include="field.h" />
-    <ClInclude Include="gameObject.h" />
-    <ClInclude Include="gameObjectFactory.h" />
-    <ClInclude Include="gameObjectManager.h" />
-    <ClInclude Include="heightFieldData.h" />
-    <ClInclude Include="heightFieldSurfaceComponent.h" />
-    <ClInclude Include="gameOverField.h" />
-    <ClInclude Include="gameOverScene.h" />
-    <ClInclude Include="gameScene.h" />
-    <ClInclude Include="grayScale.h" />
-    <ClInclude Include="keyboard.h" />
-    <ClInclude Include="material.h" />
-    <ClInclude Include="mesh.h" />
-    <ClInclude Include="meshBuilder.h" />
-    <ClInclude Include="meshRendererComponent.h" />
-    <ClInclude Include="modelLoader.h" />
-    <ClInclude Include="numberRenderer.h" />
-    <ClInclude Include="particle.h" />
-    <ClInclude Include="particleEmitterComponent.h" />
-    <ClInclude Include="particleTemper.h" />
-    <ClInclude Include="particleTemperSettings.h" />
-    <ClInclude Include="physicsComponent.h" />
-    <ClInclude Include="player3D.h" />
-    <ClInclude Include="polygon3D.h" />
-    <ClInclude Include="postEffect.h" />
-    <ClInclude Include="postEffectManager.h" />
-    <ClInclude Include="posterize.h" />
-    <ClInclude Include="renderTexture.h" />
-    <ClInclude Include="resultField.h" />
-    <ClInclude Include="resultScene.h" />
-    <ClInclude Include="sceneBase.h" />
-    <ClInclude Include="main.h" />
-    <ClInclude Include="manager.h" />
-    <ClInclude Include="mathUtils.h" />
-    <ClInclude Include="fullscreenQuad.h" />
-    <ClInclude Include="radialBlur.h" />
-    <ClInclude Include="screenFX.h" />
-    <ClInclude Include="world.h" />
-    <ClInclude Include="polygon2D.h" />
-    <ClInclude Include="renderer.h" />
-    <ClInclude Include="sceneManager.h" />
-    <ClInclude Include="scoreManager.h" />
-    <ClInclude Include="scoreObject3D.h" />
-    <ClInclude Include="scoreObjectSpawner.h" />
-    <ClInclude Include="skyPlate.h" />
-    <ClInclude Include="sprite3DComponent.h" />
-    <ClInclude Include="spriteAnimationComponent.h" />
-    <ClInclude Include="sprite2DComponent.h" />
-    <ClInclude Include="textureManager.h" />
-    <ClInclude Include="titleField.h" />
-    <ClInclude Include="titleScene.h" />
-    <ClInclude Include="transform.h" />
-    <ClInclude Include="resourceHandle.h" />
-    <ClInclude Include="resourcePool.h" />
-    <ClInclude Include="resourceManager.h" />
-    <ClInclude Include="texture.h" />
-    <ClInclude Include="spatialObject.h" />
-    <ClInclude Include="TransparentRenderManager.h" />
+    <ClInclude Include="Source\Engine\Audio\audio.h" />
+    <ClInclude Include="Source\Engine\Components\audioComponent.h" />
+    <ClInclude Include="Source\Engine\Audio\audioManager.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\bloom.h" />
+    <ClInclude Include="Source\Engine\Collision\boxColliderComponent.h" />
+    <ClInclude Include="Source\Engine\Graphics\camera.h" />
+    <ClInclude Include="Source\Engine\Collision\colliderComponent.h" />
+    <ClInclude Include="Source\Engine\Collision\collisionManager.h" />
+    <ClInclude Include="Source\Engine\Collision\collision.h" />
+    <ClInclude Include="Source\Engine\Collision\sphereColliderComponent.h" />
+    <ClInclude Include="Source\Engine\Object\component.h" />
+    <ClInclude Include="Source\Engine\Core\debugUtils.h" />
+    <ClInclude Include="Source\Engine\Core\debugCommands.h" />
+    <ClInclude Include="ThirdParty\DirectXTex\DirectXTex.h" />
+    <ClInclude Include="Source\Game\Objects\enemy3D.h" />
+    <ClInclude Include="Source\Game\Objects\explosion.h" />
+    <ClInclude Include="Source\Engine\Scene\fadeObject.h" />
+    <ClInclude Include="Source\Game\Objects\field.h" />
+    <ClInclude Include="Source\Engine\Object\gameObject.h" />
+    <ClInclude Include="Source\Game\Systems\gameObjectFactory.h" />
+    <ClInclude Include="Source\Engine\Object\gameObjectManager.h" />
+    <ClInclude Include="Source\Engine\Terrain\heightFieldData.h" />
+    <ClInclude Include="Source\Engine\Terrain\heightFieldSurfaceComponent.h" />
+    <ClInclude Include="Source\Game\Temporary\gameOverField.h" />
+    <ClInclude Include="Source\Game\Scenes\gameOverScene.h" />
+    <ClInclude Include="Source\Game\Scenes\gameScene.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\grayScale.h" />
+    <ClInclude Include="Source\Engine\Input\keyboard.h" />
+    <ClInclude Include="Source\Engine\Graphics\material.h" />
+    <ClInclude Include="Source\Engine\Graphics\mesh.h" />
+    <ClInclude Include="Source\Engine\Graphics\meshBuilder.h" />
+    <ClInclude Include="Source\Engine\Components\meshRendererComponent.h" />
+    <ClInclude Include="Source\Engine\Graphics\modelLoader.h" />
+    <ClInclude Include="Source\Engine\Graphics\numberRenderer.h" />
+    <ClInclude Include="Source\Engine\Particle\particle.h" />
+    <ClInclude Include="Source\Engine\Components\particleEmitterComponent.h" />
+    <ClInclude Include="Source\Engine\Particle\particleTemper.h" />
+    <ClInclude Include="Source\Game\Effects\particleTemperSettings.h" />
+    <ClInclude Include="Source\Engine\Components\physicsComponent.h" />
+    <ClInclude Include="Source\Game\Objects\player3D.h" />
+    <ClInclude Include="Source\Engine\Graphics\polygon3D.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\postEffect.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\postEffectManager.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\posterize.h" />
+    <ClInclude Include="Source\Engine\Graphics\renderTexture.h" />
+    <ClInclude Include="Source\Game\Temporary\resultField.h" />
+    <ClInclude Include="Source\Game\Scenes\resultScene.h" />
+    <ClInclude Include="Source\Engine\Scene\sceneBase.h" />
+    <ClInclude Include="Source\Engine\Core\main.h" />
+    <ClInclude Include="Source\Engine\Core\manager.h" />
+    <ClInclude Include="Source\Engine\Core\mathUtils.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\fullscreenQuad.h" />
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\radialBlur.h" />
+    <ClInclude Include="Source\Game\Effects\screenFX.h" />
+    <ClInclude Include="Source\Engine\Scene\world.h" />
+    <ClInclude Include="Source\Engine\Graphics\polygon2D.h" />
+    <ClInclude Include="Source\Engine\Graphics\renderer.h" />
+    <ClInclude Include="Source\Engine\Scene\sceneManager.h" />
+    <ClInclude Include="Source\Game\Systems\scoreManager.h" />
+    <ClInclude Include="Source\Game\Objects\scoreObject3D.h" />
+    <ClInclude Include="Source\Game\Objects\scoreObjectSpawner.h" />
+    <ClInclude Include="Source\Game\Objects\skyPlate.h" />
+    <ClInclude Include="Source\Engine\Components\sprite3DComponent.h" />
+    <ClInclude Include="Source\Engine\Components\spriteAnimationComponent.h" />
+    <ClInclude Include="Source\Engine\Components\sprite2DComponent.h" />
+    <ClInclude Include="Source\Engine\Resource\textureManager.h" />
+    <ClInclude Include="Source\Game\Temporary\titleField.h" />
+    <ClInclude Include="Source\Game\Scenes\titleScene.h" />
+    <ClInclude Include="Source\Engine\Object\transform.h" />
+    <ClInclude Include="Source\Engine\Resource\resourceHandle.h" />
+    <ClInclude Include="Source\Engine\Resource\resourcePool.h" />
+    <ClInclude Include="Source\Engine\Resource\resourceManager.h" />
+    <ClInclude Include="Source\Engine\Graphics\texture.h" />
+    <ClInclude Include="Source\Engine\Object\spatialObject.h" />
+    <ClInclude Include="Source\Engine\Graphics\transparentRenderManager.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="DirectXTex.inl" />
+    <None Include="ThirdParty\DirectXTex\DirectXTex.inl" />
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="audio.cpp" />
-    <ClCompile Include="audioComponent.cpp" />
-    <ClCompile Include="audioManager.cpp" />
-    <ClCompile Include="bloom.cpp" />
-    <ClCompile Include="colliderComponent.cpp" />
-    <ClCompile Include="camera.cpp" />
-    <ClCompile Include="collisionManager.cpp" />
-    <ClCompile Include="enemy3D.cpp" />
-    <ClCompile Include="explosion.cpp" />
-    <ClCompile Include="fadeObject.cpp" />
-    <ClCompile Include="field.cpp" />
-    <ClCompile Include="gameObject.cpp" />
-    <ClCompile Include="gameObjectFactory.cpp" />
-    <ClCompile Include="gameObjectManager.cpp" />
-    <ClCompile Include="heightFieldData.cpp" />
-    <ClCompile Include="heightFieldSurfaceComponent.cpp" />
-    <ClCompile Include="gameOverField.cpp" />
-    <ClCompile Include="gameOverScene.cpp" />
-    <ClCompile Include="gameScene.cpp" />
-    <ClCompile Include="grayScale.cpp" />
-    <ClCompile Include="keyboard.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="debugCommands.cpp" />
-    <ClCompile Include="manager.cpp" />
-    <ClCompile Include="material.cpp" />
-    <ClCompile Include="mathUtils.cpp" />
-    <ClCompile Include="mesh.cpp" />
-    <ClCompile Include="meshBuilder.cpp" />
-    <ClCompile Include="meshRendererComponent.cpp" />
-    <ClCompile Include="modelLoader.cpp" />
-    <ClCompile Include="numberRenderer.cpp" />
-    <ClCompile Include="particleEmitterComponent.cpp" />
-    <ClCompile Include="particleTemperSettings.cpp" />
-    <ClCompile Include="physicsComponent.cpp" />
-    <ClCompile Include="player3D.cpp" />
-    <ClCompile Include="fullscreenQuad.cpp" />
-    <ClCompile Include="radialBlur.cpp" />
-    <ClCompile Include="screenFX.cpp" />
-    <ClCompile Include="world.cpp" />
-    <ClCompile Include="polygon2D.cpp" />
-    <ClCompile Include="polygon3D.cpp" />
-    <ClCompile Include="postEffectManager.cpp" />
-    <ClCompile Include="posterize.cpp" />
-    <ClCompile Include="renderer.cpp" />
-    <ClCompile Include="renderTexture.cpp" />
-    <ClCompile Include="resultField.cpp" />
-    <ClCompile Include="resultScene.cpp" />
-    <ClCompile Include="sceneManager.cpp" />
-    <ClCompile Include="scoreManager.cpp" />
-    <ClCompile Include="scoreObject3D.cpp" />
-    <ClCompile Include="scoreObjectSpawner.cpp" />
-    <ClCompile Include="skyPlate.cpp" />
-    <ClCompile Include="sprite3DComponent.cpp" />
-    <ClCompile Include="spriteAnimationComponent.cpp" />
-    <ClCompile Include="sprite2DComponent.cpp" />
-    <ClCompile Include="textureManager.cpp" />
-    <ClCompile Include="titleField.cpp" />
-    <ClCompile Include="titleScene.cpp" />
-    <ClCompile Include="transform.cpp" />
-    <ClCompile Include="resourceManager.cpp" />
-    <ClCompile Include="resourceLoaders.cpp" />
-    <ClCompile Include="component.cpp" />
-    <ClCompile Include="transparentRenderManager.cpp" />
+    <ClCompile Include="Source\Engine\Audio\audio.cpp" />
+    <ClCompile Include="Source\Engine\Components\audioComponent.cpp" />
+    <ClCompile Include="Source\Engine\Audio\audioManager.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\bloom.cpp" />
+    <ClCompile Include="Source\Engine\Collision\colliderComponent.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\camera.cpp" />
+    <ClCompile Include="Source\Engine\Collision\collisionManager.cpp" />
+    <ClCompile Include="Source\Game\Objects\enemy3D.cpp" />
+    <ClCompile Include="Source\Game\Objects\explosion.cpp" />
+    <ClCompile Include="Source\Engine\Scene\fadeObject.cpp" />
+    <ClCompile Include="Source\Game\Objects\field.cpp" />
+    <ClCompile Include="Source\Engine\Object\gameObject.cpp" />
+    <ClCompile Include="Source\Game\Systems\gameObjectFactory.cpp" />
+    <ClCompile Include="Source\Engine\Object\gameObjectManager.cpp" />
+    <ClCompile Include="Source\Engine\Terrain\heightFieldData.cpp" />
+    <ClCompile Include="Source\Engine\Terrain\heightFieldSurfaceComponent.cpp" />
+    <ClCompile Include="Source\Game\Temporary\gameOverField.cpp" />
+    <ClCompile Include="Source\Game\Scenes\gameOverScene.cpp" />
+    <ClCompile Include="Source\Game\Scenes\gameScene.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\grayScale.cpp" />
+    <ClCompile Include="Source\Engine\Input\keyboard.cpp" />
+    <ClCompile Include="Source\Engine\Core\main.cpp" />
+    <ClCompile Include="Source\Engine\Core\debugCommands.cpp" />
+    <ClCompile Include="Source\Engine\Core\manager.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\material.cpp" />
+    <ClCompile Include="Source\Engine\Core\mathUtils.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\mesh.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\meshBuilder.cpp" />
+    <ClCompile Include="Source\Engine\Components\meshRendererComponent.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\modelLoader.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\numberRenderer.cpp" />
+    <ClCompile Include="Source\Engine\Components\particleEmitterComponent.cpp" />
+    <ClCompile Include="Source\Game\Effects\particleTemperSettings.cpp" />
+    <ClCompile Include="Source\Engine\Components\physicsComponent.cpp" />
+    <ClCompile Include="Source\Game\Objects\player3D.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\fullscreenQuad.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\radialBlur.cpp" />
+    <ClCompile Include="Source\Game\Effects\screenFX.cpp" />
+    <ClCompile Include="Source\Engine\Scene\world.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\polygon2D.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\polygon3D.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\postEffectManager.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\posterize.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\renderer.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\renderTexture.cpp" />
+    <ClCompile Include="Source\Game\Temporary\resultField.cpp" />
+    <ClCompile Include="Source\Game\Scenes\resultScene.cpp" />
+    <ClCompile Include="Source\Engine\Scene\sceneManager.cpp" />
+    <ClCompile Include="Source\Game\Systems\scoreManager.cpp" />
+    <ClCompile Include="Source\Game\Objects\scoreObject3D.cpp" />
+    <ClCompile Include="Source\Game\Objects\scoreObjectSpawner.cpp" />
+    <ClCompile Include="Source\Game\Objects\skyPlate.cpp" />
+    <ClCompile Include="Source\Engine\Components\sprite3DComponent.cpp" />
+    <ClCompile Include="Source\Engine\Components\spriteAnimationComponent.cpp" />
+    <ClCompile Include="Source\Engine\Components\sprite2DComponent.cpp" />
+    <ClCompile Include="Source\Engine\Resource\textureManager.cpp" />
+    <ClCompile Include="Source\Game\Temporary\titleField.cpp" />
+    <ClCompile Include="Source\Game\Scenes\titleScene.cpp" />
+    <ClCompile Include="Source\Engine\Object\transform.cpp" />
+    <ClCompile Include="Source\Engine\Resource\resourceManager.cpp" />
+    <ClCompile Include="Source\Engine\Resource\resourceLoaders.cpp" />
+    <ClCompile Include="Source\Engine\Object\component.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\transparentRenderManager.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="common.hlsl">
+    <ClInclude Include="Source\Shaders\common.hlsl">
       <FileType>Document</FileType>
     </ClInclude>
-    <FxCompile Include="bloomBlurHorizontalPS.hlsl">
+    <FxCompile Include="Source\Shaders\bloomBlurHorizontalPS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="bloomBlurVerticalPS.hlsl">
+    <FxCompile Include="Source\Shaders\bloomBlurVerticalPS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="bloomExtractPS.hlsl">
+    <FxCompile Include="Source\Shaders\bloomExtractPS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="grayScalePS.hlsl">
+    <FxCompile Include="Source\Shaders\grayScalePS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="radialBlurPS.hlsl">
+    <FxCompile Include="Source\Shaders\radialBlurPS.hlsl">
       <ShaderType>Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="posterizePS.hlsl">
+    <FxCompile Include="Source\Shaders\posterizePS.hlsl">
       <ShaderType>Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="unlitTexturePS.hlsl">
+    <FxCompile Include="Source\Shaders\unlitTexturePS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
@@ -351,7 +357,7 @@
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>
-    <FxCompile Include="unlitTextureVS.hlsl">
+    <FxCompile Include="Source\Shaders\unlitTextureVS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>

@@ -1,508 +1,523 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="ヘッダー ファイル">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{3fc5e552-8899-4214-818e-34663e3e7585}</UniqueIdentifier>
     </Filter>
-    <Filter Include="リソース ファイル">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Engine\Audio">
+      <UniqueIdentifier>{081bf85f-9718-4805-9f7e-dcdf949a3d24}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Component">
-      <UniqueIdentifier>{0dde8638-a622-41ce-a33b-8c00868d20fe}</UniqueIdentifier>
+    <Filter Include="Engine\Collision">
+      <UniqueIdentifier>{df0a840e-5e91-49a1-89e3-93872d20fea1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Camera">
-      <UniqueIdentifier>{90b225ff-bd95-411c-8b46-b8eb72ebb236}</UniqueIdentifier>
+    <Filter Include="Engine\Components">
+      <UniqueIdentifier>{1ddcde3f-42ef-4230-9eb2-0eab46e5b3f2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Particle">
-      <UniqueIdentifier>{5fa3e433-64d4-4a05-a2c2-e689fdd8f6a9}</UniqueIdentifier>
+    <Filter Include="Engine\Core">
+      <UniqueIdentifier>{4aa29ac0-f8f4-41ac-8942-2a0b9a0f76fd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scene">
-      <UniqueIdentifier>{ce28e11c-d4bb-4665-997d-44b39a00019b}</UniqueIdentifier>
+    <Filter Include="Engine\Graphics">
+      <UniqueIdentifier>{efce094b-9fa3-4f74-ac0e-181e107275a4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Engine\Graphics\PostEffect">
+      <UniqueIdentifier>{d11532e6-d67a-44eb-a49b-d884b5acbbce}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Temporary">
-      <UniqueIdentifier>{e35a8cec-0ee4-4e8e-ae9e-bee834dbcdba}</UniqueIdentifier>
+    <Filter Include="Engine\Input">
+      <UniqueIdentifier>{fcf1e9e8-fcfa-4bed-b51e-25e941b66be5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Graphics">
-      <UniqueIdentifier>{4cebaa83-a56b-4a19-a8d3-83342031edd5}</UniqueIdentifier>
+    <Filter Include="Engine\Object">
+      <UniqueIdentifier>{16101681-bdf8-426e-bc5b-70c19f9923ee}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Audio">
-      <UniqueIdentifier>{e692ea39-805d-44d0-881a-4e079940d9e5}</UniqueIdentifier>
+    <Filter Include="Engine\Particle">
+      <UniqueIdentifier>{6d71d5fa-8b16-48dc-abdf-30e5c57fa00b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="GameObject">
-      <UniqueIdentifier>{9c4faf3a-122c-4697-8bc3-db628d718ed8}</UniqueIdentifier>
+    <Filter Include="Engine\Resource">
+      <UniqueIdentifier>{4ca6c6d3-961a-4643-aa98-99752b71c281}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Factory">
-      <UniqueIdentifier>{3783ead2-247b-433f-bd06-1b10cc4ed9b3}</UniqueIdentifier>
+    <Filter Include="Engine\Scene">
+      <UniqueIdentifier>{4106f9e2-1a54-4b53-b8ba-b598adec8281}</UniqueIdentifier>
     </Filter>
-    <Filter Include="AudioObject">
-      <UniqueIdentifier>{9e9ff760-ad44-4e9e-8ed3-9df09af30d0c}</UniqueIdentifier>
+    <Filter Include="Engine\Terrain">
+      <UniqueIdentifier>{2c3b1e97-1eed-4b2c-9f5b-f8e41b4226fa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Component\Collider">
-      <UniqueIdentifier>{c2a0596e-7538-4d2f-9f1c-bd1246db78b6}</UniqueIdentifier>
+    <Filter Include="Game">
+      <UniqueIdentifier>{ea4f70a9-e23b-48b3-a4f3-17e8393900e4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Resource">
-      <UniqueIdentifier>{4e1bf7f7-ca45-455b-b100-49e59c995844}</UniqueIdentifier>
+    <Filter Include="Game\Effects">
+      <UniqueIdentifier>{070cf391-97c0-46f9-8abd-776c0066fe32}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Graphics\PostEffect">
-      <UniqueIdentifier>{6ed3ed68-68bd-41f8-9fa0-eb9f61594503}</UniqueIdentifier>
+    <Filter Include="Game\Objects">
+      <UniqueIdentifier>{18065e40-43d2-4683-b02a-341281cee512}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Scenes">
+      <UniqueIdentifier>{1cf6d6d0-6c58-48c3-bcb8-5e6ac5d9fe37}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Systems">
+      <UniqueIdentifier>{792d5aec-3a7d-45ac-b95d-348ba08ea984}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game\Temporary">
+      <UniqueIdentifier>{e3dbee77-6e0f-4e74-933e-6e2c239e9927}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shaders">
+      <UniqueIdentifier>{356b27c9-57d4-40e1-b11d-7c501fb77ada}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty">
+      <UniqueIdentifier>{626ad820-e1bb-453c-9b8f-fefe4bd1d729}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\DirectXTex">
+      <UniqueIdentifier>{ab3144b5-3f9d-4b04-ad54-9391ca963bd6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="physicsComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Audio\audio.h">
+      <Filter>Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="meshRendererComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Audio\audioManager.h">
+      <Filter>Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="spriteAnimationComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Collision\boxColliderComponent.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="sprite2DComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Collision\colliderComponent.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="resourceHandle.h">
-      <Filter>Resource</Filter>
+    <ClInclude Include="Source\Engine\Collision\collision.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="resourcePool.h">
-      <Filter>Resource</Filter>
+    <ClInclude Include="Source\Engine\Collision\collisionManager.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="resourceManager.h">
-      <Filter>Resource</Filter>
+    <ClInclude Include="Source\Engine\Collision\sphereColliderComponent.h">
+      <Filter>Engine\Collision</Filter>
     </ClInclude>
-    <ClInclude Include="texture.h">
-      <Filter>Resource</Filter>
+    <ClInclude Include="Source\Engine\Components\audioComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="transform.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Components\meshRendererComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="spatialObject.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Components\particleEmitterComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="sprite3DComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Components\physicsComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="textureManager.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Components\sprite2DComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="debugUtils.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Components\sprite3DComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="DirectXTex.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Components\spriteAnimationComponent.h">
+      <Filter>Engine\Components</Filter>
     </ClInclude>
-    <ClInclude Include="keyboard.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Core\debugCommands.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="main.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Core\debugUtils.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="manager.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Core\main.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="material.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Core\manager.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="mathUtils.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Core\mathUtils.h">
+      <Filter>Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="mesh.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Graphics\camera.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="meshBuilder.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Graphics\material.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="heightFieldData.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Graphics\mesh.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="heightFieldSurfaceComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Graphics\meshBuilder.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="modelLoader.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Graphics\modelLoader.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="camera.h">
-      <Filter>Camera</Filter>
+    <ClInclude Include="Source\Engine\Graphics\numberRenderer.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="renderer.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Graphics\polygon2D.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="particleEmitterComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Graphics\polygon3D.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="particle.h">
-      <Filter>Particle</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\bloom.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="particleTemper.h">
-      <Filter>Particle</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\fullscreenQuad.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="sceneBase.h">
-      <Filter>Scene</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\grayScale.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="sceneManager.h">
-      <Filter>Scene</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\postEffect.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="gameScene.h">
-      <Filter>Scene</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\postEffectManager.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="titleScene.h">
-      <Filter>Scene</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\posterize.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="resultScene.h">
-      <Filter>Scene</Filter>
+    <ClInclude Include="Source\Engine\Graphics\PostEffect\radialBlur.h">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClInclude>
-    <ClInclude Include="titleField.h">
-      <Filter>Temporary</Filter>
+    <ClInclude Include="Source\Engine\Graphics\renderer.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="resultField.h">
-      <Filter>Temporary</Filter>
+    <ClInclude Include="Source\Engine\Graphics\renderTexture.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="particleTemperSettings.h">
-      <Filter>Particle</Filter>
+    <ClInclude Include="Source\Engine\Graphics\texture.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="numberRenderer.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Graphics\transparentRenderManager.h">
+      <Filter>Engine\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="polygon2D.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Input\keyboard.h">
+      <Filter>Engine\Input</Filter>
     </ClInclude>
-    <ClInclude Include="polygon3D.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Object\component.h">
+      <Filter>Engine\Object</Filter>
     </ClInclude>
-    <ClInclude Include="scoreManager.h">
-      <Filter>ソース ファイル</Filter>
+    <ClInclude Include="Source\Engine\Object\gameObject.h">
+      <Filter>Engine\Object</Filter>
     </ClInclude>
-    <ClInclude Include="audioComponent.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Engine\Object\gameObjectManager.h">
+      <Filter>Engine\Object</Filter>
     </ClInclude>
-    <ClInclude Include="audio.h">
-      <Filter>Audio</Filter>
+    <ClInclude Include="Source\Engine\Object\spatialObject.h">
+      <Filter>Engine\Object</Filter>
     </ClInclude>
-    <ClInclude Include="audioManager.h">
-      <Filter>Audio</Filter>
+    <ClInclude Include="Source\Engine\Object\transform.h">
+      <Filter>Engine\Object</Filter>
     </ClInclude>
-    <ClInclude Include="gameObject.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Particle\particle.h">
+      <Filter>Engine\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="player3D.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Particle\particleTemper.h">
+      <Filter>Engine\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="explosion.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Resource\resourceHandle.h">
+      <Filter>Engine\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="enemy3D.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Resource\resourceManager.h">
+      <Filter>Engine\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="gameObjectFactory.h">
-      <Filter>Factory</Filter>
+    <ClInclude Include="Source\Engine\Resource\resourcePool.h">
+      <Filter>Engine\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="TransparentRenderManager.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Resource\textureManager.h">
+      <Filter>Engine\Resource</Filter>
     </ClInclude>
-    <ClInclude Include="world.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Scene\fadeObject.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="gameObjectManager.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Scene\sceneBase.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="fadeObject.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Engine\Scene\sceneManager.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="skyPlate.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Scene\world.h">
+      <Filter>Engine\Scene</Filter>
     </ClInclude>
-    <ClInclude Include="scoreObject3D.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Terrain\heightFieldData.h">
+      <Filter>Engine\Terrain</Filter>
     </ClInclude>
-    <ClInclude Include="scoreObjectSpawner.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Engine\Terrain\heightFieldSurfaceComponent.h">
+      <Filter>Engine\Terrain</Filter>
     </ClInclude>
-    <ClInclude Include="gameOverScene.h">
-      <Filter>Scene</Filter>
+    <ClInclude Include="Source\Game\Effects\particleTemperSettings.h">
+      <Filter>Game\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="gameOverField.h">
-      <Filter>Temporary</Filter>
+    <ClInclude Include="Source\Game\Effects\screenFX.h">
+      <Filter>Game\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="boxColliderComponent.h">
-      <Filter>Component\Collider</Filter>
+    <ClInclude Include="Source\Game\Objects\enemy3D.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="component.h">
-      <Filter>Component</Filter>
+    <ClInclude Include="Source\Game\Objects\explosion.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="colliderComponent.h">
-      <Filter>Component\Collider</Filter>
+    <ClInclude Include="Source\Game\Objects\field.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="collision.h">
-      <Filter>Component\Collider</Filter>
+    <ClInclude Include="Source\Game\Objects\player3D.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="sphereColliderComponent.h">
-      <Filter>Component\Collider</Filter>
+    <ClInclude Include="Source\Game\Objects\scoreObject3D.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="collisionManager.h">
-      <Filter>Component\Collider</Filter>
+    <ClInclude Include="Source\Game\Objects\scoreObjectSpawner.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="renderTexture.h">
-      <Filter>Graphics</Filter>
+    <ClInclude Include="Source\Game\Objects\skyPlate.h">
+      <Filter>Game\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="fullscreenQuad.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Scenes\gameOverScene.h">
+      <Filter>Game\Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="radialBlur.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Scenes\gameScene.h">
+      <Filter>Game\Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="screenFX.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Scenes\resultScene.h">
+      <Filter>Game\Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="bloom.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Scenes\titleScene.h">
+      <Filter>Game\Scenes</Filter>
     </ClInclude>
-    <ClInclude Include="postEffect.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Systems\gameObjectFactory.h">
+      <Filter>Game\Systems</Filter>
     </ClInclude>
-    <ClInclude Include="postEffectManager.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Systems\scoreManager.h">
+      <Filter>Game\Systems</Filter>
     </ClInclude>
-    <ClInclude Include="grayScale.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Temporary\gameOverField.h">
+      <Filter>Game\Temporary</Filter>
     </ClInclude>
-    <ClInclude Include="posterize.h">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClInclude Include="Source\Game\Temporary\resultField.h">
+      <Filter>Game\Temporary</Filter>
     </ClInclude>
-    <ClInclude Include="common.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <ClInclude Include="Source\Game\Temporary\titleField.h">
+      <Filter>Game\Temporary</Filter>
     </ClInclude>
-    <ClInclude Include="field.h">
-      <Filter>GameObject</Filter>
+    <ClInclude Include="Source\Shaders\common.hlsl">
+      <Filter>Shaders</Filter>
     </ClInclude>
-    <ClInclude Include="debugCommands.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="ThirdParty\DirectXTex\DirectXTex.h">
+      <Filter>ThirdParty\DirectXTex</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Audio\audio.cpp">
+      <Filter>Engine\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="manager.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Audio\audioManager.cpp">
+      <Filter>Engine\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="mathUtils.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Collision\colliderComponent.cpp">
+      <Filter>Engine\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="textureManager.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Collision\collisionManager.cpp">
+      <Filter>Engine\Collision</Filter>
     </ClCompile>
-    <ClCompile Include="keyboard.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Components\audioComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="material.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Components\meshRendererComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="mesh.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Components\particleEmitterComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="meshBuilder.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Components\physicsComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="heightFieldData.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Engine\Components\sprite2DComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="heightFieldSurfaceComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Components\sprite3DComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="modelLoader.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Components\spriteAnimationComponent.cpp">
+      <Filter>Engine\Components</Filter>
     </ClCompile>
-    <ClCompile Include="meshRendererComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Core\debugCommands.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="physicsComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Core\main.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="sprite2DComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Core\manager.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="resourceManager.cpp">
-      <Filter>Resource</Filter>
+    <ClCompile Include="Source\Engine\Core\mathUtils.cpp">
+      <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="resourceLoaders.cpp">
-      <Filter>Resource</Filter>
+    <ClCompile Include="Source\Engine\Graphics\camera.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="transform.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Graphics\material.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="component.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Graphics\mesh.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="sprite3DComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Graphics\meshBuilder.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="spriteAnimationComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Graphics\modelLoader.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="camera.cpp">
-      <Filter>Camera</Filter>
+    <ClCompile Include="Source\Engine\Graphics\numberRenderer.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="renderer.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Engine\Graphics\polygon2D.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="particleEmitterComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Graphics\polygon3D.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="sceneManager.cpp">
-      <Filter>Scene</Filter>
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\bloom.cpp">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClCompile>
-    <ClCompile Include="gameScene.cpp">
-      <Filter>Scene</Filter>
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\fullscreenQuad.cpp">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClCompile>
-    <ClCompile Include="titleScene.cpp">
-      <Filter>Scene</Filter>
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\grayScale.cpp">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClCompile>
-    <ClCompile Include="resultScene.cpp">
-      <Filter>Scene</Filter>
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\postEffectManager.cpp">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClCompile>
-    <ClCompile Include="titleField.cpp">
-      <Filter>Temporary</Filter>
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\posterize.cpp">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClCompile>
-    <ClCompile Include="resultField.cpp">
-      <Filter>Temporary</Filter>
+    <ClCompile Include="Source\Engine\Graphics\PostEffect\radialBlur.cpp">
+      <Filter>Engine\Graphics\PostEffect</Filter>
     </ClCompile>
-    <ClCompile Include="particleTemperSettings.cpp">
-      <Filter>Particle</Filter>
+    <ClCompile Include="Source\Engine\Graphics\renderer.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="polygon2D.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Engine\Graphics\renderTexture.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="polygon3D.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Engine\Graphics\transparentRenderManager.cpp">
+      <Filter>Engine\Graphics</Filter>
     </ClCompile>
-    <ClCompile Include="numberRenderer.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Engine\Input\keyboard.cpp">
+      <Filter>Engine\Input</Filter>
     </ClCompile>
-    <ClCompile Include="scoreManager.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Engine\Object\component.cpp">
+      <Filter>Engine\Object</Filter>
     </ClCompile>
-    <ClCompile Include="audioComponent.cpp">
-      <Filter>Component</Filter>
+    <ClCompile Include="Source\Engine\Object\gameObject.cpp">
+      <Filter>Engine\Object</Filter>
     </ClCompile>
-    <ClCompile Include="audio.cpp">
-      <Filter>Audio</Filter>
+    <ClCompile Include="Source\Engine\Object\gameObjectManager.cpp">
+      <Filter>Engine\Object</Filter>
     </ClCompile>
-    <ClCompile Include="audioManager.cpp">
-      <Filter>Audio</Filter>
+    <ClCompile Include="Source\Engine\Object\transform.cpp">
+      <Filter>Engine\Object</Filter>
     </ClCompile>
-    <ClCompile Include="gameObject.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Resource\resourceLoaders.cpp">
+      <Filter>Engine\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="player3D.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Resource\resourceManager.cpp">
+      <Filter>Engine\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="explosion.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Resource\textureManager.cpp">
+      <Filter>Engine\Resource</Filter>
     </ClCompile>
-    <ClCompile Include="enemy3D.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Scene\fadeObject.cpp">
+      <Filter>Engine\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="gameObjectFactory.cpp">
-      <Filter>Factory</Filter>
+    <ClCompile Include="Source\Engine\Scene\sceneManager.cpp">
+      <Filter>Engine\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="world.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Scene\world.cpp">
+      <Filter>Engine\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="gameObjectManager.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Engine\Terrain\heightFieldData.cpp">
+      <Filter>Engine\Terrain</Filter>
     </ClCompile>
-    <ClCompile Include="transparentRenderManager.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Engine\Terrain\heightFieldSurfaceComponent.cpp">
+      <Filter>Engine\Terrain</Filter>
     </ClCompile>
-    <ClCompile Include="fadeObject.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Game\Effects\particleTemperSettings.cpp">
+      <Filter>Game\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="skyPlate.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Game\Effects\screenFX.cpp">
+      <Filter>Game\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="scoreObject3D.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Game\Objects\enemy3D.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="scoreObjectSpawner.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Game\Objects\explosion.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="gameOverScene.cpp">
-      <Filter>Scene</Filter>
+    <ClCompile Include="Source\Game\Objects\field.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="gameOverField.cpp">
-      <Filter>Temporary</Filter>
+    <ClCompile Include="Source\Game\Objects\player3D.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="colliderComponent.cpp">
-      <Filter>Component\Collider</Filter>
+    <ClCompile Include="Source\Game\Objects\scoreObject3D.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="collisionManager.cpp">
-      <Filter>Component\Collider</Filter>
+    <ClCompile Include="Source\Game\Objects\scoreObjectSpawner.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="renderTexture.cpp">
-      <Filter>Graphics</Filter>
+    <ClCompile Include="Source\Game\Objects\skyPlate.cpp">
+      <Filter>Game\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="fullscreenQuad.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Scenes\gameOverScene.cpp">
+      <Filter>Game\Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="radialBlur.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Scenes\gameScene.cpp">
+      <Filter>Game\Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="screenFX.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Scenes\resultScene.cpp">
+      <Filter>Game\Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="bloom.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Scenes\titleScene.cpp">
+      <Filter>Game\Scenes</Filter>
     </ClCompile>
-    <ClCompile Include="postEffectManager.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Systems\gameObjectFactory.cpp">
+      <Filter>Game\Systems</Filter>
     </ClCompile>
-    <ClCompile Include="grayScale.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Systems\scoreManager.cpp">
+      <Filter>Game\Systems</Filter>
     </ClCompile>
-    <ClCompile Include="posterize.cpp">
-      <Filter>Graphics\PostEffect</Filter>
+    <ClCompile Include="Source\Game\Temporary\gameOverField.cpp">
+      <Filter>Game\Temporary</Filter>
     </ClCompile>
-    <ClCompile Include="field.cpp">
-      <Filter>GameObject</Filter>
+    <ClCompile Include="Source\Game\Temporary\resultField.cpp">
+      <Filter>Game\Temporary</Filter>
     </ClCompile>
-    <ClCompile Include="debugCommands.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="Source\Game\Temporary\titleField.cpp">
+      <Filter>Game\Temporary</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="radialBlurPS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\bloomBlurHorizontalPS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="bloomExtractPS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\bloomBlurVerticalPS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="bloomBlurHorizontalPS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\bloomExtractPS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="bloomBlurVerticalPS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\grayScalePS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="unlitTexturePS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\posterizePS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="unlitTextureVS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\radialBlurPS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="grayScalePS.hlsl">
-      <Filter>リソース ファイル</Filter>
+    <FxCompile Include="Source\Shaders\unlitTexturePS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="posterizePS.hlsl">
-      <Filter>Graphics\PostEffect</Filter>
+    <FxCompile Include="Source\Shaders\unlitTextureVS.hlsl">
+      <Filter>Shaders</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="DirectXTex.inl">
-      <Filter>ソース ファイル</Filter>
+    <None Include="ThirdParty\DirectXTex\DirectXTex.inl">
+      <Filter>ThirdParty\DirectXTex</Filter>
     </None>
   </ItemGroup>
 </Project>
