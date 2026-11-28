@@ -33,4 +33,9 @@ public:
     static void DrawScene();
     static void DrawFade();
 
+    //今のシーンの World（シーン切り替えの途中など、シーンがない時は nullptr）
+    //アプリ全体の処理（ScreenFX、AudioManager、デバッグ表示）専用。
+    //ゲームオブジェクトとコンポーネントは、自分の GetWorld() を使うこと
+    static World* GetCurrentWorld();
+
 };

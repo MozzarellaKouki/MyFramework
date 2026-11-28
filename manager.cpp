@@ -100,7 +100,8 @@ void Manager::RegisterDebugCommands()
 
     DebugCommands::AddTrigger(KK_F2, "当たり判定の状態を表示", []
     {
-        CollisionManager::PrintDebugInfo();
+        if (World* world = SceneManager::GetCurrentWorld())
+            world->GetCollisions().PrintDebugInfo();
     }, DebugScope::Global);
 
     DebugCommands::AddTrigger(KK_F3, "読み込み中のリソースを表示", []

@@ -1,7 +1,8 @@
 ﻿#include "main.h"
 #include "audioManager.h"
 #include "audioComponent.h"
-#include "gameObjectManager.h"
+#include "world.h"
+#include "sceneManager.h"
 #include "enemy3D.h"
 
 Vector3 AudioManager::m_ListenerPosition{};
@@ -66,8 +67,10 @@ void AudioManager::Update()
     //仮実装 (エネミーとの音の距離感)
     float nearestDistance = FLT_MAX;
 
-    auto enemies =
-        GameObjectManager::GetInstance().GetEnemies();
+    World* world = SceneManager::GetCurrentWorld(); //AudioManager はアプリ全体の処理なので、今のシーンの World を使う
+    std::vector<Enemy3D*> enemies;
+    if (world != nullptr)
+        enemies = world->GetObjects().GetEnemies();
 
     for (auto* enemy : enemies)
     {

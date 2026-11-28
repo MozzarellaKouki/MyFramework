@@ -1,5 +1,7 @@
 ﻿#include "screenFX.h"
-#include "cameraManager.h"
+#include "camera.h"
+#include "sceneManager.h"
+#include "world.h"
 #include "postEffectManager.h"
 #include "bloom.h"
 #include "radialBlur.h"
@@ -37,6 +39,13 @@ namespace
     float s_Speed = 0.0f;        //s_SpeedTarget に滑らかに近づく
 
     float Saturate(float v) { return std::clamp(v, 0.0f, 1.0f); }
+
+    //ScreenFX はどのオブジェクトにも属さないアプリ全体の処理なので、今のシーンの World のカメラを使う
+    Camera* ActiveCamera()
+    {
+        World* world = SceneManager::GetCurrentWorld();
+        return world ? world->GetActiveCamera() : nullptr;
+    }
 }
 
 
@@ -45,7 +54,7 @@ void ScreenFX::Impact(float strength)
     strength = Saturate(strength);
     s_Impact = std::max(s_Impact, strength);
 
-    if (Camera* camera = CameraManager::GetInstance().GetCamera())
+    if (Camera* camera = ActiveCamera())
         camera->Shake(ShakeBase + strength * ShakeScale, ShakeDuration);
 }
 
@@ -64,7 +73,7 @@ void ScreenFX::Update(float deltaTime)
     //衝撃は最初が強く、後は素早く消える方が気持ちいいので2乗にする
     const float impact = s_Impact * s_Impact;
 
-    if (Camera* camera = CameraManager::GetInstance().GetCamera())
+    if (Camera* camera = ActiveCamera())
         camera->SetFov(BaseFov + SpeedFov * s_Speed + ImpactFov * impact);
 
     if (auto* bloom = PostEffectManager::GetEffect<Bloom>())

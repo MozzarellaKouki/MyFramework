@@ -2,16 +2,14 @@
 #include "collisionManager.h"
 #include "spatialObject.h"
 #include "transform.h"
+#include "world.h"
+#include "debugUtils.h"
 
 
 ColliderComponent::~ColliderComponent()
 {
     // Uninit を経由せずに破棄された場合の保険
-    if (m_Registered)
-    {
-        CollisionManager::Unregister(this);
-        m_Registered = false;
-    }
+    Uninit();
 }
 
 void ColliderComponent::Init()
@@ -19,20 +17,31 @@ void ColliderComponent::Init()
     m_SpatialOwner = RequireSpatialOwner("ColliderComponent");
     m_Transform = m_SpatialOwner ? m_SpatialOwner->GetTransform() : nullptr;
 
-    if (!m_Registered)
+    if (m_Registered)
+        return;
+
+    //持ち主の World の当たり判定に登録する
+    World* world = GetWorld();
+    if (world == nullptr)
     {
-        CollisionManager::Register(this);
-        m_Registered = true;
+        DebugLog("!!! ColliderComponent : World に属していないオブジェクトには当たり判定を付けられません（World::Create で作ってください） !!!");
+        return;
     }
+
+    m_Collisions = &world->GetCollisions();
+    m_Collisions->Register(this);
+    m_Registered = true;
 }
 
 void ColliderComponent::Uninit()
 {
-    if (m_Registered)
+    if (m_Registered && m_Collisions)
     {
-        CollisionManager::Unregister(this);
-        m_Registered = false;
+        m_Collisions->Unregister(this);
     }
+
+    m_Registered = false;
+    m_Collisions = nullptr;
 }
 
 Vector3 ColliderComponent::GetWorldScale() const

@@ -3,6 +3,7 @@
 class GameObject;
 class Transform;
 class SpatialObject;
+class World;
 struct Collision;
 
 class Component
@@ -39,6 +40,9 @@ public:
     {
         return m_Owner;
     }
+
+    //持ち主が住んでいる World（持ち主がいない、World の外のオブジェクトなら nullptr）
+    World* GetWorld() const;
 
 protected:
 

@@ -1,11 +1,14 @@
 ﻿#pragma once
+#include <set>
+#include <utility>
+#include <vector>
 
 class ColliderComponent;
 
 //--------------------------------------------------------------
 // 当たり判定マネージャー
 //
-// 登録された全コライダーを毎フレーム総当たりで判定し、
+// World が1つ持つ。その World に登録された全コライダーを毎フレーム総当たりで判定し、
 // 衝突の開始 / 継続 / 終了を各 GameObject と Component に通知する。
 //
 //   OnCollisionEnter : 衝突し始めたフレーム
@@ -20,18 +23,25 @@ class CollisionManager
 public:
 
     // ColliderComponent が自動で呼ぶ
-    static void Register(ColliderComponent* collider);
-    static void Unregister(ColliderComponent* collider);
+    void Register(ColliderComponent* collider);
+    void Unregister(ColliderComponent* collider);
 
-    // 判定と通知（GameObjectManager::Update から呼ばれる）
-    static void Update();
+    // 判定と通知（World::Update から呼ばれる）
+    void Update();
 
-    // 全登録と衝突状態をリセット
-    static void Clear();
+    // 全登録と衝突状態をリセット（ここで消したペアには Exit を通知しない）
+    void Clear();
 
     // 2つのコライダーが重なっているか（レイヤーは見ない）
     static bool Intersects(const ColliderComponent& a, const ColliderComponent& b);
 
     // 登録数・衝突中のペア数を出力ウィンドウに表示
-    static void PrintDebugInfo();
+    void PrintDebugInfo() const;
+
+private:
+
+    using ColliderPair = std::pair<ColliderComponent*, ColliderComponent*>;
+
+    std::vector<ColliderComponent*> m_Colliders;
+    std::set<ColliderPair> m_ContactPairs; // 前フレームで衝突していたペア
 };

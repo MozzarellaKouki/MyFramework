@@ -93,6 +93,11 @@ void SceneManager::Update()
 
 }
 
+World* SceneManager::GetCurrentWorld()
+{
+    return currentScene ? &currentScene->GetWorld() : nullptr;
+}
+
 void SceneManager::DrawScene()
 {
     if (currentScene)

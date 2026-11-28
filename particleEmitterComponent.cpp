@@ -1,6 +1,6 @@
 ﻿#include "particleEmitterComponent.h"
 #include "textureManager.h"
-#include "cameramanager.h"
+#include "camera.h"
 #include "renderer.h"
 #include "debugUtils.h"
 
@@ -9,9 +9,7 @@
 
 #include "resourceManager.h"
 #include "texture.h"
-
-
-std::vector<ParticleEmitterComponent*> ParticleEmitterComponent::s_TransparentEmitters;
+#include "world.h"
 
 
 //==============================
@@ -147,26 +145,22 @@ void ParticleEmitterComponent::UpdateLife(Particle& particle, float dt)
 //           Draw
 //=================================
 
-void ParticleEmitterComponent::SubmitTransparentParticles()
+void ParticleEmitterComponent::SubmitParticles(TransparentRenderManager& list)
 {
-	for (auto* emitter : s_TransparentEmitters)
+	for (auto& particle : m_Particles)
 	{
-		for (auto& particle : emitter->m_Particles)
-		{
-			if (!particle.Alive)
-				continue;
+		if (!particle.Alive)
+			continue;
 
-			TransparentRenderManager::RegisterParticle(
-				emitter,
-				&particle);
-		}
+		list.SubmitParticle(this, &particle);
 	}
 }
 
 void ParticleEmitterComponent::RenderParticle(Particle& p)
 {
 
-	Camera* cam = CameraManager::GetInstance().GetCamera();
+	World* world = GetWorld();
+	Camera* cam = world ? world->GetActiveCamera() : nullptr;
 	if (!cam) return;
 
 	DirectX::XMMATRIX B;
@@ -269,15 +263,26 @@ void ParticleEmitterComponent::SetParticle(Particle& particle, Vector3 pos)
 //=================================
 void ParticleEmitterComponent::RegisterTransparentEmitter()
 {
-	s_TransparentEmitters.push_back(this);
+	//Configure を2回呼ばれても二重に登録しない
+	if (m_TransparentList)
+		return;
+
+	World* world = GetWorld();
+	if (!world)
+	{
+		DebugLog("!!! ParticleEmitterComponent : World に属していないため描画できません !!!");
+		return;
+	}
+
+	m_TransparentList = &world->GetTransparent();
+	m_TransparentList->AddEmitter(this);
 }
 
 void ParticleEmitterComponent::UnregisterTransparentEmitter()
 {
-	auto it = std::find(s_TransparentEmitters.begin(), s_TransparentEmitters.end(), this);
-
-	if (it != s_TransparentEmitters.end())
+	if (m_TransparentList)
 	{
-		s_TransparentEmitters.erase(it);
+		m_TransparentList->RemoveEmitter(this);
+		m_TransparentList = nullptr;
 	}
 }

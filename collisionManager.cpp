@@ -18,9 +18,6 @@ namespace
 {
     using ColliderPair = std::pair<ColliderComponent*, ColliderComponent*>;
 
-    std::vector<ColliderComponent*> s_Colliders;
-    std::set<ColliderPair> s_ContactPairs; // 前フレームで衝突していたペア
-
     // ペアの順序を固定する（(a,b) と (b,a) を同じものとして扱う）
     ColliderPair MakePair(ColliderComponent* a, ColliderComponent* b)
     {
@@ -123,19 +120,19 @@ void CollisionManager::Register(ColliderComponent* collider)
     if (collider == nullptr)
         return;
 
-    if (std::find(s_Colliders.begin(), s_Colliders.end(), collider) == s_Colliders.end())
+    if (std::find(m_Colliders.begin(), m_Colliders.end(), collider) == m_Colliders.end())
     {
-        s_Colliders.push_back(collider);
+        m_Colliders.push_back(collider);
     }
 }
 
 void CollisionManager::Unregister(ColliderComponent* collider)
 {
-    std::erase(s_Colliders, collider);
+    std::erase(m_Colliders, collider);
 
     // 破棄されたコライダーを含むペアを取り除く（ダングリング防止）
     std::vector<ColliderComponent*> partners;
-    std::erase_if(s_ContactPairs, [collider, &partners](const ColliderPair& p)
+    std::erase_if(m_ContactPairs, [collider, &partners](const ColliderPair& p)
     {
         if (p.first == collider)  { partners.push_back(p.second); return true; }
         if (p.second == collider) { partners.push_back(p.first);  return true; }
@@ -155,8 +152,8 @@ void CollisionManager::Unregister(ColliderComponent* collider)
 void CollisionManager::Clear()
 {
     // シーン破棄時に呼ぶ。ここで消したペアには Exit を通知しない
-    s_Colliders.clear();
-    s_ContactPairs.clear();
+    m_Colliders.clear();
+    m_ContactPairs.clear();
 }
 
 bool CollisionManager::Intersects(const ColliderComponent& a, const ColliderComponent& b)
@@ -186,7 +183,7 @@ bool CollisionManager::Intersects(const ColliderComponent& a, const ColliderComp
 void CollisionManager::Update()
 {
     // 通知中に登録・解除が起きても安全なように、判定はスナップショットで行う
-    const std::vector<ColliderComponent*> colliders = s_Colliders;
+    const std::vector<ColliderComponent*> colliders = m_Colliders;
 
     std::set<ColliderPair> current;
 
@@ -217,8 +214,8 @@ void CollisionManager::Update()
     }
 
     // 前フレームとの比較で Enter / Stay / Exit を決める
-    const std::set<ColliderPair> previous = std::move(s_ContactPairs);
-    s_ContactPairs = current;
+    const std::set<ColliderPair> previous = std::move(m_ContactPairs);
+    m_ContactPairs = current;
 
     for (const auto& pair : current)
     {
@@ -234,9 +231,9 @@ void CollisionManager::Update()
     }
 }
 
-void CollisionManager::PrintDebugInfo()
+void CollisionManager::PrintDebugInfo() const
 {
-    std::string text = "[Collision] colliders: " + std::to_string(s_Colliders.size()) +
-        "  contacts: " + std::to_string(s_ContactPairs.size()) + "\n";
+    std::string text = "[Collision] colliders: " + std::to_string(m_Colliders.size()) +
+        "  contacts: " + std::to_string(m_ContactPairs.size()) + "\n";
     DebugLog(text.c_str());
 }

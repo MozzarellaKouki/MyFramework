@@ -5,6 +5,11 @@
 #include <cassert>
 #include <string>
 
+World* Component::GetWorld() const
+{
+    return m_Owner ? m_Owner->GetWorld() : nullptr;
+}
+
 SpatialObject* Component::FindSpatialOwner() const
 {
     //GameObject* から SpatialObject* への変換。毎フレームではなく Init で1回だけ使う想定

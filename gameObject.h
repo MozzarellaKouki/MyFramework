@@ -3,6 +3,7 @@
 #include <memory>
 #include <vector>
 
+class World;
 
 
 //--------------------------------------------------------------
@@ -76,6 +77,9 @@ public:
     void Destroy() { m_Destroy = true; }
     bool IsDestroy() const { return m_Destroy; }
 
+    //自分が住んでいる World（World::Create で作られた時に設定される）
+    World* GetWorld() const { return m_World; }
+
 
     virtual void Init();
     virtual void Update(float deltaTime);
@@ -98,6 +102,9 @@ protected:
     void UninitComponents();
 
 private:
+    friend class World; //m_World を設定できるのは World だけ
+
     std::vector<std::unique_ptr<Component>> m_Components;
     bool m_Destroy;
+    World* m_World = nullptr;
 };

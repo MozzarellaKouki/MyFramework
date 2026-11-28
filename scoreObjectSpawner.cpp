@@ -1,6 +1,6 @@
 ﻿#include "scoreObjectSpawner.h"
 
-#include "gameObjectManager.h"
+#include "world.h"
 #include "scoreObject3D.h"
 #include "transform.h"
 #include "player3D.h"
@@ -25,10 +25,10 @@ void ScoreObjectSpawner::Update(float deltaTime)
     {
         m_Timer = 0.0f;
 
-        int scoreObjectCount =  GameObjectManager::GetInstance().GetScoreObjectCount();
+        int scoreObjectCount = GetWorld()->GetObjects().GetScoreObjectCount();
         if (scoreObjectCount >= 7) { return; }
 
-        auto* scoreObject = GameObjectManager::GetInstance().CreateGameObject<ScoreObject3D>();
+        auto* scoreObject = GetWorld()->Create<ScoreObject3D>();
 
 
         float x = -300.0f + (rand() / (float)RAND_MAX) * 600.0f;

@@ -4,7 +4,7 @@
 #include "material.h"
 #include "textureManager.h"
 #include "keyboard.h"
-#include "gameObjectManager.h"
+#include "world.h"
 #include "boxColliderComponent.h"
 #include "explosion.h"
 #include "resourceManager.h"
@@ -206,7 +206,7 @@ void Player3D::UpdateGround()
 
 	Vector3 position = m_transform->GetPosition();
 	float groundHeight = 0.0f;
-	if (!GameObjectManager::GetInstance().TryGetGroundHeight(position.x, position.z, groundHeight))
+	if (!GetWorld()->GetObjects().TryGetGroundHeight(position.x, position.z, groundHeight))
 	{
 		m_IsGrounded = false;
 		return;

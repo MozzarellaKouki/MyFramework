@@ -4,7 +4,6 @@
 #include "titleScene.h"
 #include "gameObjectManager.h"
 #include "textureManager.h"
-#include "cameraManager.h"
 #include "camera.h"
 #include "renderer.h"	
 #include "player3D.h"
@@ -21,35 +20,28 @@ void ResultScene::Init()
 {
 
 	//カメラの初期化
-	m_Camera = new Camera();
-	m_Camera->Init();
+	m_Camera = m_World.CreateCamera(); //持ち主は World。シーンは借りて使うだけ
 
 	auto* field2 =
-		GameObjectManager::GetInstance()
-		.CreateGameObject<Field2>();
+		m_World.Create<Field2>();
 
 	m_Camera->GetTransform()->SetPosition({ 0, 600, -10 });
 	m_Camera->SetView({ 0,-90,0 });
 
-	CameraManager::GetInstance().SetCamera(m_Camera);
 
 }
 
 
 void ResultScene::Uninit()
 {
-	GameObjectManager::GetInstance().Uninit();
 
-	delete m_Camera;
-	m_Camera = nullptr;
 
 }
 
 void ResultScene::Update()
 {
 
-	m_Camera->Update();
-	GameObjectManager::GetInstance().Update(1.0f / 60.0f);
+	m_World.Update(1.0f / 60.0f);
 
 	
 	if (Keyboard_IsKeyDownTrigger(KK_ENTER) || Keyboard_IsKeyDownTrigger(KK_SPACE))
@@ -63,8 +55,7 @@ void ResultScene::Update()
 void ResultScene::Draw()
 {
 
-	m_Camera->Apply(); //オブジェクトを描写する前に呼ぶ
+	m_World.ApplyCamera(); //オブジェクトを描く前に呼ぶ（3D のプロジェクションもカメラが設定する）
 
-	Renderer::Set3D(); //3D描写
-	GameObjectManager::GetInstance().Draw();
+	m_World.Draw();
 }

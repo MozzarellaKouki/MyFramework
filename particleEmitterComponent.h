@@ -9,11 +9,14 @@
 
 #include <vector>
 
+class TransparentRenderManager;
+
 class ParticleEmitterComponent : public Component
 {
 private:
 
-    static std::vector<ParticleEmitterComponent*> s_TransparentEmitters;
+    //半透明の描画リスト（持ち主の World のもの）。登録中だけ値が入る
+    TransparentRenderManager* m_TransparentList = nullptr;
     void RegisterTransparentEmitter();
     void UnregisterTransparentEmitter();
 
@@ -49,7 +52,8 @@ public:
     void UpdateRotation(Particle& particle, float deltaTime);
     void UpdateLife(Particle& particle, float deltaTime);
 
-    static void SubmitTransparentParticles();
+    //生きている粒を、半透明の描画リストに渡す（TransparentRenderManager::Draw から呼ばれる）
+    void SubmitParticles(TransparentRenderManager& list);
     void RenderParticle(Particle& p);
 
     void Emit(int count, Vector3 pos);

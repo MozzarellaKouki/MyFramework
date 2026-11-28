@@ -4,6 +4,7 @@
 #include "mathUtils.h"
 
 class Transform;
+class CollisionManager;
 
 enum class ColliderShape
 {
@@ -67,6 +68,9 @@ private:
     uint32_t m_Mask = CollisionLayer::All;
     bool     m_Enabled = true;
     bool     m_Registered = false;
+
+    //登録先（持ち主の World の当たり判定）。World はオブジェクトより長生きするので借りてよい
+    CollisionManager* m_Collisions = nullptr;
 
     SpatialObject* m_SpatialOwner = nullptr;
     Transform* m_Transform = nullptr;

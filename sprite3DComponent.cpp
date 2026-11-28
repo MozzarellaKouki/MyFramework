@@ -2,7 +2,6 @@
 #include "gameObject.h"
 #include "renderer.h"
 #include "textureManager.h"
-#include "cameraManager.h"
 #include "camera.h"
 
 #include "transform.h"
@@ -13,9 +12,7 @@
 #include "texture.h"
 
 #include "debugUtils.h"
-
-
-std::vector<Sprite3DComponent*> Sprite3DComponent::s_TransparentSprites;
+#include "world.h"
 
 
 void Sprite3DComponent::Init()
@@ -42,17 +39,6 @@ void Sprite3DComponent::Draw()
 //============================
 //透過Render関数
 //============================
-
-void Sprite3DComponent::SubmitTransparentSprites()
-{
-    //透明スプライトはここで透明描画マネージャーへ登録
-    for (auto* sprite : s_TransparentSprites)
-    {
-        if (!sprite->IsVisible()) continue;
-
-        TransparentRenderManager::RegisterSprite(sprite);
-    }
-}
 
 void Sprite3DComponent::RenderTransparent()
 {
@@ -107,7 +93,8 @@ void Sprite3DComponent::ApplyBillboard(Transform* transform)
     case BillboardType::Full:
     {
 
-        Camera* cam = CameraManager::GetInstance().GetCamera();
+        World* ownerWorld = GetWorld();
+        Camera* cam = ownerWorld ? ownerWorld->GetActiveCamera() : nullptr;
         if (!cam)
         {
             Renderer::SetWorldMatrix(transform->GetWorldMatrix());
@@ -240,21 +227,27 @@ BillboardType  Sprite3DComponent::GetBillboard() const
 
 void Sprite3DComponent::RegisterTransparentSprite()
 {
-    s_TransparentSprites.push_back(this);
+    if (m_TransparentList)
+        return;
+
+    World* world = GetWorld();
+    if (!world)
+    {
+        DebugLog("!!! Sprite3DComponent : World に属していないため半透明の描画リストに登録できません !!!");
+        return;
+    }
+
+    m_TransparentList = &world->GetTransparent();
+    m_TransparentList->AddSprite(this);
 }
 
 
 
 void Sprite3DComponent::UnregisterTransparentSprite()
 {
-    auto it = std::find(
-        s_TransparentSprites.begin(),
-        s_TransparentSprites.end(),
-        this);
-
-    if (it != s_TransparentSprites.end())
+    if (m_TransparentList)
     {
-        s_TransparentSprites.erase(it);
+        m_TransparentList->RemoveSprite(this);
+        m_TransparentList = nullptr;
     }
-
 }

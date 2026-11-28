@@ -8,6 +8,8 @@
 #include <vector>
 #include <memory>
 
+class TransparentRenderManager;
+
 enum class BillboardType
 {
     None,
@@ -27,7 +29,8 @@ private:
     bool m_SortByDistance = false;
     bool m_Visible = true;
 
-    static std::vector<Sprite3DComponent*> s_TransparentSprites;
+    //半透明の描画リスト（持ち主の World のもの）。登録中だけ値が入る
+    TransparentRenderManager* m_TransparentList = nullptr;
 
     void RegisterTransparentSprite();
     void UnregisterTransparentSprite();
@@ -53,7 +56,6 @@ public:
 
   
 
-    static void SubmitTransparentSprites();
     void RenderTransparent();
 
     Vector3 GetPosition() const;

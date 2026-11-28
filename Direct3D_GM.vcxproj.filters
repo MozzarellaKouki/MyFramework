@@ -129,9 +129,6 @@
     <ClInclude Include="camera.h">
       <Filter>Camera</Filter>
     </ClInclude>
-    <ClInclude Include="cameraManager.h">
-      <Filter>Camera</Filter>
-    </ClInclude>
     <ClInclude Include="renderer.h">
       <Filter>Graphics</Filter>
     </ClInclude>
@@ -206,6 +203,9 @@
     </ClInclude>
     <ClInclude Include="TransparentRenderManager.h">
       <Filter>Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="world.h">
+      <Filter>GameObject</Filter>
     </ClInclude>
     <ClInclude Include="gameObjectManager.h">
       <Filter>GameObject</Filter>
@@ -347,9 +347,6 @@
     <ClCompile Include="camera.cpp">
       <Filter>Camera</Filter>
     </ClCompile>
-    <ClCompile Include="cameraManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="renderer.cpp">
       <Filter>Graphics</Filter>
     </ClCompile>
@@ -412,6 +409,9 @@
     </ClCompile>
     <ClCompile Include="gameObjectFactory.cpp">
       <Filter>Factory</Filter>
+    </ClCompile>
+    <ClCompile Include="world.cpp">
+      <Filter>GameObject</Filter>
     </ClCompile>
     <ClCompile Include="gameObjectManager.cpp">
       <Filter>GameObject</Filter>

@@ -1,23 +1,19 @@
 ﻿#include "gameObjectManager.h"
 
-#include "sprite3DComponent.h"
-#include "particleEmitterComponent.h"
-#include "TransparentRenderManager.h"
 #include "enemy3D.h"
 #include "scoreObject3D.h"
+#include "heightFieldSurfaceComponent.h"
 
 
-#include "debugUtils.h"
-#include "field.h"
-#include "collisionManager.h"
-
-
-
-void GameObjectManager::Uninit()
+void GameObjectManager::Add(std::unique_ptr<GameObject> obj)
 {
-    // 破棄中に OnCollisionExit が飛ばないよう、先に衝突状態を消す
-    CollisionManager::Clear();
+    if (obj)
+        m_PendingObjects.push_back(std::move(obj));
+}
 
+
+void GameObjectManager::Clear()
+{
     for (auto& obj : m_GameObjects)
     {
         obj->Uninit();
@@ -40,10 +36,11 @@ void GameObjectManager::Update(float dt)
     {
         obj->Update(dt);
     }
+}
 
-    // 当たり判定（Destroy 予約されたオブジェクトはここで Exit が通知される）
-    CollisionManager::Update();
 
+void GameObjectManager::Refresh()
+{
     //生成予約されたオブジェクトの処理
     for (auto& obj : m_PendingObjects)
     {
@@ -53,13 +50,11 @@ void GameObjectManager::Update(float dt)
     m_PendingObjects.clear();
 
     //削除予約されたオブジェクトの処理
-    for (auto it = m_GameObjects.begin();
-        it != m_GameObjects.end();)
+    for (auto it = m_GameObjects.begin(); it != m_GameObjects.end();)
     {
         if ((*it)->IsDestroy())
         {
             (*it)->Uninit();
-
             it = m_GameObjects.erase(it);
         }
         else
@@ -72,28 +67,11 @@ void GameObjectManager::Update(float dt)
 
 void GameObjectManager::Draw()
 {
-    // 通常描画
     for (auto& obj : m_GameObjects)
     {
         obj->Draw();
     }
-
-    // 透明描画
-    Renderer::SetATCEnable(true);
-    Renderer::SetDepthEnable(false);
-
-    TransparentRenderManager::Begin();
-
-    Sprite3DComponent::SubmitTransparentSprites();
-    ParticleEmitterComponent::SubmitTransparentParticles();
-
-    TransparentRenderManager::Draw();
-
-    Renderer::SetDepthEnable(true);
-    Renderer::SetATCEnable(false);
-
 }
-
 
 
 std::vector<Enemy3D*> GameObjectManager::GetEnemies()
@@ -129,7 +107,6 @@ int GameObjectManager::GetScoreObjectCount()
     return count;
 }
 
-#include "heightFieldSurfaceComponent.h"
 
 bool GameObjectManager::TryGetGroundHeight(
     float worldX,
