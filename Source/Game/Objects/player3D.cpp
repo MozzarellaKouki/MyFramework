@@ -19,7 +19,7 @@
 
 
 #include "Engine/Core/debugUtils.h"
-#include "Game/Effects/screenFX.h"
+#include "Engine/Graphics/screenFX.h"
 
 #include <algorithm>
 #include <cmath>

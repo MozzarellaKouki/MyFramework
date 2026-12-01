@@ -4,9 +4,9 @@
 
 void Bloom::Init()
 {
-    if (!m_ExtractTexture.Init(SCREEN_WIDTH, SCREEN_HEIGHT) ||
-        !m_BlurHorizontalTexture.Init(SCREEN_WIDTH, SCREEN_HEIGHT) ||
-        !m_BlurVerticalTexture.Init(SCREEN_WIDTH, SCREEN_HEIGHT))
+    if (!m_ExtractTexture.Init(Engine::GetScreenWidth(), Engine::GetScreenHeight()) ||
+        !m_BlurHorizontalTexture.Init(Engine::GetScreenWidth(), Engine::GetScreenHeight()) ||
+        !m_BlurVerticalTexture.Init(Engine::GetScreenWidth(), Engine::GetScreenHeight()))
     {
         MessageBox(nullptr, "Bloom render target initialization failed.", "Error", MB_OK);
         m_ExtractTexture.Uninit();

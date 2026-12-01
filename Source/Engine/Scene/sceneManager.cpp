@@ -2,7 +2,7 @@
 #include "Engine/Graphics/renderer.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Resource/resourceManager.h"
-#include "Game/Effects/screenFX.h"
+#include "Engine/Graphics/screenFX.h"
 
 
 std::unique_ptr<Scene> SceneManager::currentScene = nullptr;

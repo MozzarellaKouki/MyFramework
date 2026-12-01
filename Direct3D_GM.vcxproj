@@ -215,12 +215,14 @@
     <ClInclude Include="Source\Game\Temporary\resultField.h" />
     <ClInclude Include="Source\Game\Scenes\resultScene.h" />
     <ClInclude Include="Source\Engine\Scene\sceneBase.h" />
+    <ClInclude Include="Source\Engine\Core\engine.h" />
     <ClInclude Include="Source\Engine\Core\main.h" />
+    <ClInclude Include="Source\Engine\Core\platform.h" />
     <ClInclude Include="Source\Engine\Core\manager.h" />
     <ClInclude Include="Source\Engine\Core\mathUtils.h" />
     <ClInclude Include="Source\Engine\Graphics\PostEffect\fullscreenQuad.h" />
     <ClInclude Include="Source\Engine\Graphics\PostEffect\radialBlur.h" />
-    <ClInclude Include="Source\Game\Effects\screenFX.h" />
+    <ClInclude Include="Source\Engine\Graphics\screenFX.h" />
     <ClInclude Include="Source\Engine\Scene\world.h" />
     <ClInclude Include="Source\Engine\Graphics\polygon2D.h" />
     <ClInclude Include="Source\Engine\Graphics\renderer.h" />
@@ -270,7 +272,9 @@
     <ClCompile Include="Source\Game\Scenes\gameScene.cpp" />
     <ClCompile Include="Source\Engine\Graphics\PostEffect\grayScale.cpp" />
     <ClCompile Include="Source\Engine\Input\keyboard.cpp" />
-    <ClCompile Include="Source\Engine\Core\main.cpp" />
+    <ClCompile Include="Source\Engine\Core\engine.cpp" />
+    <ClCompile Include="Source\Engine\Core\winMain.cpp" />
+    <ClCompile Include="Source\Game\main.cpp" />
     <ClCompile Include="Source\Engine\Core\debugCommands.cpp" />
     <ClCompile Include="Source\Engine\Core\manager.cpp" />
     <ClCompile Include="Source\Engine\Graphics\material.cpp" />
@@ -286,7 +290,7 @@
     <ClCompile Include="Source\Game\Objects\player3D.cpp" />
     <ClCompile Include="Source\Engine\Graphics\PostEffect\fullscreenQuad.cpp" />
     <ClCompile Include="Source\Engine\Graphics\PostEffect\radialBlur.cpp" />
-    <ClCompile Include="Source\Game\Effects\screenFX.cpp" />
+    <ClCompile Include="Source\Engine\Graphics\screenFX.cpp" />
     <ClCompile Include="Source\Engine\Scene\world.cpp" />
     <ClCompile Include="Source\Engine\Graphics\polygon2D.cpp" />
     <ClCompile Include="Source\Engine\Graphics\polygon3D.cpp" />

@@ -3,8 +3,8 @@
 void FullscreenQuad::Init(const char* pixelShaderFile)
 {
     //画面全体を覆う四角形（2D の座標系はピクセル単位、左上が原点）
-    const float w = static_cast<float>(SCREEN_WIDTH);
-    const float h = static_cast<float>(SCREEN_HEIGHT);
+    const float w = static_cast<float>(Engine::GetScreenWidth());
+    const float h = static_cast<float>(Engine::GetScreenHeight());
 
     VERTEX_3D vertices[4]{};
     vertices[0].Position = { 0.0f, 0.0f, 0.0f }; vertices[0].TexCoord = { 0.0f, 0.0f };

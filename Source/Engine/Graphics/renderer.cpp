@@ -48,8 +48,8 @@ void Renderer::Init()
 	// デバイス、スワップチェーン作成
 	DXGI_SWAP_CHAIN_DESC swapChainDesc{};
 	swapChainDesc.BufferCount = 1;
-	swapChainDesc.BufferDesc.Width = SCREEN_WIDTH;
-	swapChainDesc.BufferDesc.Height = SCREEN_HEIGHT;
+	swapChainDesc.BufferDesc.Width = Engine::GetScreenWidth();
+	swapChainDesc.BufferDesc.Height = Engine::GetScreenHeight();
 	swapChainDesc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 	swapChainDesc.BufferDesc.RefreshRate.Numerator = 60;
 	swapChainDesc.BufferDesc.RefreshRate.Denominator = 1;
@@ -57,7 +57,7 @@ void Renderer::Init()
 	swapChainDesc.OutputWindow = GetWindow();
 	swapChainDesc.SampleDesc.Count = 1;
 	swapChainDesc.SampleDesc.Quality = 0;
-	swapChainDesc.Windowed = TRUE;
+	swapChainDesc.Windowed = Engine::IsFullscreen() ? FALSE : TRUE;
 
 	hr = D3D11CreateDeviceAndSwapChain( NULL,
 										D3D_DRIVER_TYPE_HARDWARE,
@@ -116,8 +116,8 @@ void Renderer::Init()
 
 	// ビューポート設定
 	D3D11_VIEWPORT viewport;
-	viewport.Width = (FLOAT)SCREEN_WIDTH;
-	viewport.Height = (FLOAT)SCREEN_HEIGHT;
+	viewport.Width = (FLOAT)Engine::GetScreenWidth();
+	viewport.Height = (FLOAT)Engine::GetScreenHeight();
 	viewport.MinDepth = 0.0f;
 	viewport.MaxDepth = 1.0f;
 	viewport.TopLeftX = 0;
@@ -329,6 +329,7 @@ void Renderer::Uninit()
 	// 描画先関連を解放
 	if (m_DepthStencilView) m_DepthStencilView->Release();
 	if (m_RenderTargetView) m_RenderTargetView->Release();
+	if (m_SwapChain)        m_SwapChain->SetFullscreenState(FALSE, nullptr); //フルスクリーンのまま解放してはいけない
 	if (m_SwapChain)        m_SwapChain->Release();
 
 	// 最後にContextとDeviceを解放
@@ -417,8 +418,8 @@ void Renderer::SetWorldViewProjection2D()
 
 	DirectX::XMMATRIX projection =
 		DirectX::XMMatrixOrthographicOffCenterLH(
-			0.0f, SCREEN_WIDTH,
-			SCREEN_HEIGHT, 0.0f,
+			0.0f, static_cast<float>(Engine::GetScreenWidth()),
+			static_cast<float>(Engine::GetScreenHeight()), 0.0f,
 			0.0f, 1.0f);
 
 	SetProjectionMatrix(projection);
@@ -430,7 +431,7 @@ void Renderer::SetProjectionMatrix3D() //カメラのプロジェクション行
 
 	projection = DirectX::XMMatrixPerspectiveFovLH(
 		DirectX::XMConvertToRadians(45.0f),
-		(float)SCREEN_WIDTH / SCREEN_HEIGHT,
+		(float)Engine::GetScreenWidth() / Engine::GetScreenHeight(),
 		0.1f,
 		1000.0f
 	);
@@ -535,8 +536,8 @@ void Renderer::SetBackBufferRenderTarget()
 	);
 
 	D3D11_VIEWPORT viewport{};
-	viewport.Width = static_cast<float>(SCREEN_WIDTH);
-	viewport.Height = static_cast<float>(SCREEN_HEIGHT);
+	viewport.Width = static_cast<float>(Engine::GetScreenWidth());
+	viewport.Height = static_cast<float>(Engine::GetScreenHeight());
 	viewport.MinDepth = 0.0f;
 	viewport.MaxDepth = 1.0f;
 	viewport.TopLeftX = 0.0f;
@@ -557,8 +558,8 @@ void Renderer::Set2D()
 
 	DirectX::XMMATRIX projection =
 		DirectX::XMMatrixOrthographicOffCenterLH(
-			0.0f, SCREEN_WIDTH,
-			SCREEN_HEIGHT, 0.0f,
+			0.0f, static_cast<float>(Engine::GetScreenWidth()),
+			static_cast<float>(Engine::GetScreenHeight()), 0.0f,
 			0.0f, 1.0f);
 
 	SetProjectionMatrix(projection);
@@ -569,7 +570,7 @@ void Renderer::Set3D()
 	DirectX::XMMATRIX projection =
 		DirectX::XMMatrixPerspectiveFovLH(
 			DirectX::XMConvertToRadians(45.0f),
-			(float)SCREEN_WIDTH / SCREEN_HEIGHT,
+			(float)Engine::GetScreenWidth() / Engine::GetScreenHeight(),
 			0.1f,
 			1000.0f
 		);

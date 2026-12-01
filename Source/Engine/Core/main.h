@@ -35,8 +35,7 @@
 #pragma comment (lib, "winmm.lib")
 
 
-#define SCREEN_WIDTH	(1280)
-#define SCREEN_HEIGHT	(720)
+#include "Engine/Core/engine.h" //画面サイズは Engine::GetScreenWidth() / GetScreenHeight()
 
 
 HWND GetWindow();

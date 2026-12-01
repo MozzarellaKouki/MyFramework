@@ -1,7 +1,5 @@
 ﻿#include "Engine/Object/gameObjectManager.h"
 
-#include "Game/Objects/enemy3D.h"
-#include "Game/Objects/scoreObject3D.h"
 #include "Engine/Terrain/heightFieldSurfaceComponent.h"
 
 
@@ -71,40 +69,6 @@ void GameObjectManager::Draw()
     {
         obj->Draw();
     }
-}
-
-
-std::vector<Enemy3D*> GameObjectManager::GetEnemies()
-{
-    std::vector<Enemy3D*> enemies;
-
-    for (auto& obj : m_GameObjects)
-    {
-        Enemy3D* enemy =
-            dynamic_cast<Enemy3D*>(obj.get());
-
-        if (enemy != nullptr)
-        {
-            enemies.push_back(enemy);
-        }
-    }
-
-    return enemies;
-}
-
-int GameObjectManager::GetScoreObjectCount()
-{
-    int count = 0;
-
-    for (auto& obj : m_GameObjects)
-    {
-        if (dynamic_cast<ScoreObject3D*>(obj.get()) != nullptr)
-        {
-            count++;
-        }
-    }
-
-    return count;
 }
 
 

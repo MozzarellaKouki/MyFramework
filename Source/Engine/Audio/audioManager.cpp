@@ -1,9 +1,6 @@
 ﻿#include "Engine/Core/main.h"
 #include "Engine/Audio/audioManager.h"
 #include "Engine/Components/audioComponent.h"
-#include "Engine/Scene/world.h"
-#include "Engine/Scene/sceneManager.h"
-#include "Game/Objects/enemy3D.h"
 
 Vector3 AudioManager::m_ListenerPosition{};
 std::vector<AudioComponent*> AudioManager::m_AudioComponents;
@@ -63,57 +60,6 @@ void AudioManager::Update()
 
     }
 
-
-    //仮実装 (エネミーとの音の距離感)
-    float nearestDistance = FLT_MAX;
-
-    World* world = SceneManager::GetCurrentWorld(); //AudioManager はアプリ全体の処理なので、今のシーンの World を使う
-    std::vector<Enemy3D*> enemies;
-    if (world != nullptr)
-        enemies = world->GetObjects().GetEnemies();
-
-    for (auto* enemy : enemies)
-    {
-        auto* transform = enemy->GetTransform();
-
-        if (transform == nullptr)
-            continue;
-
-        Vector3 enemyPosition =
-            transform->GetPosition();
-
-        Vector3 difference =
-            enemyPosition - m_ListenerPosition;
-
-        float distance = sqrt
-        (
-            difference.x * difference.x +
-            difference.y * difference.y +
-            difference.z * difference.z
-        );
-
-        if (distance < nearestDistance)
-        {
-            nearestDistance = distance;
-        }
-    }
-
-
-    //BGMの音量を変更
-    if (nearestDistance == FLT_MAX)
-    {
-        //敵がいない
-        AudioManager::SetBGMVolume(1.0f);
-    }
-    else
-    {
-        float volume = nearestDistance / 200.0f;
-
-        if (volume > 1.0f) volume = 1.0f;
-        if (volume < 0.0f) volume = 0.0f;
-
-        AudioManager::SetBGMVolume(volume);
-    }
 }
 
 

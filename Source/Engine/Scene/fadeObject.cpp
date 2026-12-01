@@ -8,7 +8,7 @@ void FadeObject::Init()
     m_Polygon.Init();
 
     m_Polygon.SetPosition(0.0f, 0.0f);
-    m_Polygon.SetSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+    m_Polygon.SetSize(static_cast<float>(Engine::GetScreenWidth()), static_cast<float>(Engine::GetScreenHeight()));
     m_Polygon.SetAlpha(0.0f);
 ;
     m_Polygon.SetTexture(Handle<Texture>{});

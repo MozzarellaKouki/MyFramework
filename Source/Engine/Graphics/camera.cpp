@@ -12,7 +12,7 @@ void Camera::Init()
     m_Target = { 0.0f, 2.0f,  0.0f };
     m_Up = { 0.0f, 1.0f,  0.0f };
 
-    m_ProjectionMatrix = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(45.0f), (float)SCREEN_WIDTH / SCREEN_HEIGHT, 0.1f, 1000.0f);
+    m_ProjectionMatrix = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(45.0f), (float)Engine::GetScreenWidth() / Engine::GetScreenHeight(), 0.1f, 1000.0f);
 
     m_Speed = 0.1f;
 
@@ -42,7 +42,7 @@ void Camera::Update(float deltaTime)
 
     m_ViewMatrix = DirectX::XMMatrixLookAtLH(eye, target, up);
     m_ProjectionMatrix = DirectX::XMMatrixPerspectiveFovLH(
-        DirectX::XMConvertToRadians(m_FovDegrees), (float)SCREEN_WIDTH / SCREEN_HEIGHT, 0.1f, 1000.0f);
+        DirectX::XMConvertToRadians(m_FovDegrees), (float)Engine::GetScreenWidth() / Engine::GetScreenHeight(), 0.1f, 1000.0f);
     m_ViewProjectionMatrix = m_ViewMatrix * m_ProjectionMatrix;
     m_BillboardMatrix = XMMatrixInverse(nullptr, m_ViewMatrix);
     m_BillboardMatrix.r[3] = DirectX::XMVectorSet(0, 0, 0, 1);

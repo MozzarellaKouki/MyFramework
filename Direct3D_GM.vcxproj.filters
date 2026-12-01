@@ -2,70 +2,70 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Engine">
-      <UniqueIdentifier>{3fc5e552-8899-4214-818e-34663e3e7585}</UniqueIdentifier>
+      <UniqueIdentifier>{740f22ba-fcb2-4b07-b98d-d24c2ed1001d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Audio">
-      <UniqueIdentifier>{081bf85f-9718-4805-9f7e-dcdf949a3d24}</UniqueIdentifier>
+      <UniqueIdentifier>{24ded3ac-6d73-4e49-9d11-04cd7b5710cc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Collision">
-      <UniqueIdentifier>{df0a840e-5e91-49a1-89e3-93872d20fea1}</UniqueIdentifier>
+      <UniqueIdentifier>{2e8a3659-fd4f-4c74-9778-c3fd105f58db}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Components">
-      <UniqueIdentifier>{1ddcde3f-42ef-4230-9eb2-0eab46e5b3f2}</UniqueIdentifier>
+      <UniqueIdentifier>{0b193d7b-108c-411b-a156-d5c2a7fc2028}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Core">
-      <UniqueIdentifier>{4aa29ac0-f8f4-41ac-8942-2a0b9a0f76fd}</UniqueIdentifier>
+      <UniqueIdentifier>{3584ba2e-36de-4ce0-b32d-abd21034d69b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Graphics">
-      <UniqueIdentifier>{efce094b-9fa3-4f74-ac0e-181e107275a4}</UniqueIdentifier>
+      <UniqueIdentifier>{7d0cf19e-4577-4a0c-8ebf-03eab4e65948}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Graphics\PostEffect">
-      <UniqueIdentifier>{d11532e6-d67a-44eb-a49b-d884b5acbbce}</UniqueIdentifier>
+      <UniqueIdentifier>{0a264d71-821b-4154-9808-24163697c548}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Input">
-      <UniqueIdentifier>{fcf1e9e8-fcfa-4bed-b51e-25e941b66be5}</UniqueIdentifier>
+      <UniqueIdentifier>{96527d82-dcfa-4d46-82db-b27cf94a7d7b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Object">
-      <UniqueIdentifier>{16101681-bdf8-426e-bc5b-70c19f9923ee}</UniqueIdentifier>
+      <UniqueIdentifier>{973578b3-e7f7-4c32-ab9c-9e8ab3d078bc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Particle">
-      <UniqueIdentifier>{6d71d5fa-8b16-48dc-abdf-30e5c57fa00b}</UniqueIdentifier>
+      <UniqueIdentifier>{b74e106a-2a62-45db-b5c6-7b902a556866}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Resource">
-      <UniqueIdentifier>{4ca6c6d3-961a-4643-aa98-99752b71c281}</UniqueIdentifier>
+      <UniqueIdentifier>{c1428b20-1e04-4ffd-b09c-929a765b32dc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Scene">
-      <UniqueIdentifier>{4106f9e2-1a54-4b53-b8ba-b598adec8281}</UniqueIdentifier>
+      <UniqueIdentifier>{a48d8ad3-10d8-4713-b5bd-7440e5b26805}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Terrain">
-      <UniqueIdentifier>{2c3b1e97-1eed-4b2c-9f5b-f8e41b4226fa}</UniqueIdentifier>
+      <UniqueIdentifier>{f7c0329d-e254-4d77-9652-37b3be61e8fe}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game">
-      <UniqueIdentifier>{ea4f70a9-e23b-48b3-a4f3-17e8393900e4}</UniqueIdentifier>
+      <UniqueIdentifier>{e0942b50-b136-44d9-9ec6-c76ad3fd5312}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Effects">
-      <UniqueIdentifier>{070cf391-97c0-46f9-8abd-776c0066fe32}</UniqueIdentifier>
+      <UniqueIdentifier>{07fcd152-192f-4fa1-aee4-59919dfd3874}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Objects">
-      <UniqueIdentifier>{18065e40-43d2-4683-b02a-341281cee512}</UniqueIdentifier>
+      <UniqueIdentifier>{96468ee2-0cb7-474c-a0ab-7af85c978cbc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Scenes">
-      <UniqueIdentifier>{1cf6d6d0-6c58-48c3-bcb8-5e6ac5d9fe37}</UniqueIdentifier>
+      <UniqueIdentifier>{1c18bcde-938a-478d-b978-0c2ba1730455}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Systems">
-      <UniqueIdentifier>{792d5aec-3a7d-45ac-b95d-348ba08ea984}</UniqueIdentifier>
+      <UniqueIdentifier>{5fbd3258-5606-4628-a0f5-ee1dfbcbb50c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Temporary">
-      <UniqueIdentifier>{e3dbee77-6e0f-4e74-933e-6e2c239e9927}</UniqueIdentifier>
+      <UniqueIdentifier>{5dc61201-2ab2-49e8-b2ee-c0c6c5019a2a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Shaders">
-      <UniqueIdentifier>{356b27c9-57d4-40e1-b11d-7c501fb77ada}</UniqueIdentifier>
+      <UniqueIdentifier>{7fccc3a9-001d-45fb-a4e2-e817a2fa8f7a}</UniqueIdentifier>
     </Filter>
     <Filter Include="ThirdParty">
-      <UniqueIdentifier>{626ad820-e1bb-453c-9b8f-fefe4bd1d729}</UniqueIdentifier>
+      <UniqueIdentifier>{ce87f407-523f-4f15-913c-e1d4fa3a6215}</UniqueIdentifier>
     </Filter>
     <Filter Include="ThirdParty\DirectXTex">
-      <UniqueIdentifier>{ab3144b5-3f9d-4b04-ad54-9391ca963bd6}</UniqueIdentifier>
+      <UniqueIdentifier>{812282db-9aff-41ca-84cc-d57a6f8f22d9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -117,6 +117,9 @@
     <ClInclude Include="Source\Engine\Core\debugUtils.h">
       <Filter>Engine\Core</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Engine\Core\engine.h">
+      <Filter>Engine\Core</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Engine\Core\main.h">
       <Filter>Engine\Core</Filter>
     </ClInclude>
@@ -124,6 +127,9 @@
       <Filter>Engine\Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\Core\mathUtils.h">
+      <Filter>Engine\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Core\platform.h">
       <Filter>Engine\Core</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\Graphics\camera.h">
@@ -175,6 +181,9 @@
       <Filter>Engine\Graphics</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\Graphics\renderTexture.h">
+      <Filter>Engine\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Graphics\screenFX.h">
       <Filter>Engine\Graphics</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\Graphics\texture.h">
@@ -238,9 +247,6 @@
       <Filter>Engine\Terrain</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game\Effects\particleTemperSettings.h">
-      <Filter>Game\Effects</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Game\Effects\screenFX.h">
       <Filter>Game\Effects</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game\Objects\enemy3D.h">
@@ -335,13 +341,16 @@
     <ClCompile Include="Source\Engine\Core\debugCommands.cpp">
       <Filter>Engine\Core</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Engine\Core\main.cpp">
+    <ClCompile Include="Source\Engine\Core\engine.cpp">
       <Filter>Engine\Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Engine\Core\manager.cpp">
       <Filter>Engine\Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Engine\Core\mathUtils.cpp">
+      <Filter>Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Core\winMain.cpp">
       <Filter>Engine\Core</Filter>
     </ClCompile>
     <ClCompile Include="Source\Engine\Graphics\camera.cpp">
@@ -392,6 +401,9 @@
     <ClCompile Include="Source\Engine\Graphics\renderTexture.cpp">
       <Filter>Engine\Graphics</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Engine\Graphics\screenFX.cpp">
+      <Filter>Engine\Graphics</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Engine\Graphics\transparentRenderManager.cpp">
       <Filter>Engine\Graphics</Filter>
     </ClCompile>
@@ -437,8 +449,8 @@
     <ClCompile Include="Source\Game\Effects\particleTemperSettings.cpp">
       <Filter>Game\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Game\Effects\screenFX.cpp">
-      <Filter>Game\Effects</Filter>
+    <ClCompile Include="Source\Game\main.cpp">
+      <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game\Objects\enemy3D.cpp">
       <Filter>Game\Objects</Filter>

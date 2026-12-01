@@ -25,7 +25,7 @@ void ScoreObjectSpawner::Update(float deltaTime)
     {
         m_Timer = 0.0f;
 
-        int scoreObjectCount = GetWorld()->GetObjects().GetScoreObjectCount();
+        int scoreObjectCount = GetWorld()->GetObjects().Count<ScoreObject3D>();
         if (scoreObjectCount >= 7) { return; }
 
         auto* scoreObject = GetWorld()->Create<ScoreObject3D>();

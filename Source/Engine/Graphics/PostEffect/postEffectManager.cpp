@@ -21,8 +21,8 @@ void PostEffectManager::Init()
         m_DisplayInitialized = true;
     }
 
-    if (!m_Ping.Init(SCREEN_WIDTH, SCREEN_HEIGHT) ||
-        !m_Pong.Init(SCREEN_WIDTH, SCREEN_HEIGHT))
+    if (!m_Ping.Init(Engine::GetScreenWidth(), Engine::GetScreenHeight()) ||
+        !m_Pong.Init(Engine::GetScreenWidth(), Engine::GetScreenHeight()))
     {
         MessageBox(nullptr, "PostEffect RT Initialization failed.","Error", MB_OK);
         m_Ping.Uninit();

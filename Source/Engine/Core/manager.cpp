@@ -2,7 +2,6 @@
 #include "Engine/Core/manager.h"
 #include "Engine/Graphics/renderer.h"
 #include "Engine/Scene/sceneManager.h"
-#include "Game/Scenes/titleScene.h"
 #include "Engine/Audio/audioManager.h"
 #include "Engine/Audio/audio.h"
 #include "Engine/Input/keyboard.h"
@@ -12,26 +11,28 @@
 #include "Engine/Graphics/PostEffect/grayScale.h"
 #include "Engine/Graphics/PostEffect/posterize.h"
 #include "Engine/Graphics/PostEffect/radialBlur.h"
-#include "Game/Effects/screenFX.h"
+#include "Engine/Graphics/screenFX.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Collision/collisionManager.h"
 #include <memory>
 
 
 
-void Manager::Init()
+bool Manager::Init(std::unique_ptr<Scene> firstScene)
 {
     Renderer::Init();
 
-    if (!m_RenderTexture.Init(SCREEN_WIDTH, SCREEN_HEIGHT))
+    if (!m_RenderTexture.Init(Engine::GetScreenWidth(), Engine::GetScreenHeight()))
     {
         MessageBox(nullptr, "Scene render texture initialization failed.", "Error", MB_OK);
-        return;
+        m_RenderTexture.Uninit();
+        Renderer::Uninit();
+        return false;
     }
 
     Audio::InitMaster();
     AudioManager::Init();
-    SceneManager::Init(std::make_unique<TitleScene>());
+    SceneManager::Init(std::move(firstScene));
   
 
     //PostEffect Test
@@ -60,6 +61,7 @@ void Manager::Init()
 
     RegisterDebugCommands();
 
+    return true;
 }
 
 void Manager::Uninit()

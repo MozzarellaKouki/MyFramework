@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 #include "Engine/Graphics/renderTexture.h"
+#include <memory>
 
-class Bloom;
-class GrayScale;
+class Scene;
 
 class Manager
 {
@@ -13,7 +13,7 @@ private:
     static void RegisterDebugCommands();
 
 public:
-    static void Init();
+    static bool Init(std::unique_ptr<Scene> firstScene); //失敗したら作った分を片付けて false
     static void Uninit();
     static void Update();
     static void Draw();
