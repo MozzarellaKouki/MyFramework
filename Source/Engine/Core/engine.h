@@ -24,7 +24,7 @@ struct EngineConfig
     std::string Title = "DX11ゲーム";
     int Width = 1280;
     int Height = 720;
-    bool Fullscreen = false;
+    bool Fullscreen = true;
 };
 
 namespace Engine

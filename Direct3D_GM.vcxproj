@@ -215,6 +215,7 @@
     <ClInclude Include="Source\Game\Temporary\resultField.h" />
     <ClInclude Include="Source\Game\Scenes\resultScene.h" />
     <ClInclude Include="Source\Engine\Scene\sceneBase.h" />
+    <ClInclude Include="Source\Engine\Animation\timeline.h" />
     <ClInclude Include="Source\Engine\Core\engine.h" />
     <ClInclude Include="Source\Engine\Core\main.h" />
     <ClInclude Include="Source\Engine\Core\platform.h" />
@@ -272,6 +273,7 @@
     <ClCompile Include="Source\Game\Scenes\gameScene.cpp" />
     <ClCompile Include="Source\Engine\Graphics\PostEffect\grayScale.cpp" />
     <ClCompile Include="Source\Engine\Input\keyboard.cpp" />
+    <ClCompile Include="Source\Engine\Animation\timeline.cpp" />
     <ClCompile Include="Source\Engine\Core\engine.cpp" />
     <ClCompile Include="Source\Engine\Core\winMain.cpp" />
     <ClCompile Include="Source\Game\main.cpp" />
