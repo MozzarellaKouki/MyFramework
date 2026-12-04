@@ -55,29 +55,29 @@ void TitleScene::Init()
 
 void TitleScene::BuildTimeline()
 {
-    //① 導入: カメラが世界の上を飛んで、終点に近づく
+    //導入: カメラが世界の上を飛んで、終点に近づく
     m_Timeline.Add("導入", IntroDuration, [this](float t)
     {
         const float s = SmoothStep(t);
         SetCamera(Lerp(IntroStartPosition, IntroEndPosition, s), Lerp(IntroStartTarget, IntroEndTarget, s));
     });
 
-    //② ロゴ: フェードで出てくる（後でバネで弾ませる）
-    //   導入を飛ばして来ることもあるので、カメラはこの区間が自分で置く
+    //ロゴ: フェードで出てくる（後でバネで弾ませる）
+    //導入を飛ばして来ることもあるので、カメラはこの区間が自分で置く
     m_Timeline.Add("ロゴ", LogoDuration, [this](float t)
     {
         UpdateIdleCamera();
         m_Logo.SetAlpha(LogoMaxAlpha * SmoothStep(t));
     });
 
-    //③ 待機: 背景は動き続ける
+    //待機: 背景は動き続ける
     m_Timeline.Add("待機", IdleDuration, [this](float t)
     {
         UpdateIdleCamera();
         m_Logo.SetAlpha(LogoMaxAlpha);
     });
 
-    //④ 最初に戻る: シーンごと作り直す（状態のリセット漏れが起きない）
+    //最初に戻る: シーンごと作り直す（状態のリセット漏れが起きない）
     m_Timeline.OnFinished([this]
     {
         m_Leaving = true;

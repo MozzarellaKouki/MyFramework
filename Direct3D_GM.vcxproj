@@ -167,6 +167,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Source\Engine\Animation\curve.h" />
     <ClInclude Include="Source\Engine\Audio\audio.h" />
     <ClInclude Include="Source\Engine\Components\audioComponent.h" />
     <ClInclude Include="Source\Engine\Audio\audioManager.h" />
@@ -252,6 +253,7 @@
   <ItemGroup>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Engine\Animation\curve.cpp" />
     <ClCompile Include="Source\Engine\Audio\audio.cpp" />
     <ClCompile Include="Source\Engine\Components\audioComponent.cpp" />
     <ClCompile Include="Source\Engine\Audio\audioManager.cpp" />
