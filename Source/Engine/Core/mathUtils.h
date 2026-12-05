@@ -101,18 +101,11 @@ public:
 
 	//二項式の＋とーはベクトルを加算し、減算する
 	Vector3 operator + (const Vector3& a) const { return Vector3(x + a.x, y + a.y, z + a.z); }
-
 	Vector3 operator - (const Vector3& a) const { return Vector3(x - a.x, y - a.y, z - a.z); }
-
-
 
 	//スカラーによる乗算と除算
 	Vector3 operator * (float a) const { return Vector3(x * a, y * a, z * a); }
-
-	Vector3 operator / (float a) const
-	{
-		float oneOverA = 1.0f / a; return Vector3(x * oneOverA, y * oneOverA, z * oneOverA);
-	}
+	Vector3 operator / (float a) const { float oneOverA = 1.0f / a; return Vector3(x * oneOverA, y * oneOverA, z * oneOverA); }
 
 
 

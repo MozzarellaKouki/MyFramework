@@ -24,9 +24,18 @@ Vector3 Curve::Evaluate(float t) const
 	if (i >= segmentCount) i = segmentCount - 1;
 
 
-	// u = f - i          （1.5 - 1 → 0.5）
-	float u = f - i;
+	const Vector3& p0 = m_Points[std::max((i - 1), 0)]; //0より小さくしない
+	const Vector3& p1 = m_Points[i];
+	const Vector3& p2 = m_Points[i + 1];
+	const Vector3& p3 = m_Points[std::min((i + 2), segmentCount)]; //最後の点の番号より大きくしない
 
-	// m_Points[i] と m_Points[i + 1] を u で Lerp して返す
-	return m_Points[i] + (m_Points[i + 1] - m_Points[i]) * u;
+	// u = 0〜1 の区間内の位置
+	float u = f - i;	
+
+	Vector3 point = (p1 * 2.0f 
+		          + (-p0 + p2) * u
+		          + (p0 * 2.0f - p1 * 5.0f + p2 * 4.0f - p3) * (u * u)
+		          + (-p0 + p1 * 3.0f - p2 * 3.0f + p3) * (u * u *u) ) * 0.5f;
+
+	return point;
 }

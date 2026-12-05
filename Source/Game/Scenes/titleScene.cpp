@@ -10,15 +10,23 @@
 #include "Game/Systems/gameObjectFactory.h"
 
 #include <cmath>
+#include <iterator>
 
 
 namespace
 {
-    //--- 導入のカメラ（仮: 直線。Curve ができたら CameraPath に差し替える） ---
-    const Vector3 IntroStartPosition = { -90.0f, 45.0f, -140.0f };
-    const Vector3 IntroEndPosition = { 0.0f, 14.0f, -55.0f };
-    const Vector3 IntroStartTarget = { 0.0f, 0.0f, 0.0f };
-    const Vector3 IntroEndTarget = { 0.0f, 6.0f, 0.0f };
+    //--- 導入のカメラ ---------------------------------------------
+    // フィールド（約 100x100、中心が原点）の奥から回り込んで、手前の終点に降りてくる
+    struct CameraKey { Vector3 Position; Vector3 Target; };
+    const CameraKey IntroKeys[] =
+    {
+        { { 110.0f, 60.0f,  90.0f }, { 0.0f, 0.0f, 0.0f } },   //奥の高いところから
+        { { 125.0f, 40.0f, -30.0f }, { 0.0f, 4.0f, 0.0f } },   //右に回り込み
+        { {  55.0f, 24.0f, -90.0f }, { 0.0f, 6.0f, 0.0f } },   //手前へ
+        { {   0.0f, 14.0f, -55.0f }, { 0.0f, 6.0f, 0.0f } },   //終点（この後の待機もここ）
+    };
+    const Vector3 IntroEndPosition = IntroKeys[std::size(IntroKeys) - 1].Position;
+    const Vector3 IntroEndTarget = IntroKeys[std::size(IntroKeys) - 1].Target;
 
     constexpr float IntroDuration = 8.0f;
     constexpr float LogoDuration = 3.0f;
@@ -28,15 +36,15 @@ namespace
 
     //仮のイージング（Easing ができたら差し替える）
     float SmoothStep(float t) { return t * t * (3.0f - 2.0f * t); }
-
-    Vector3 Lerp(const Vector3& a, const Vector3& b, float t) { return a + (b - a) * t; }
 }
 
 
 void TitleScene::Init()
 {
     m_Camera = m_World.CreateCamera();
-    SetCamera(IntroStartPosition, IntroStartTarget);
+    for (const CameraKey& key : IntroKeys)
+        m_IntroPath.AddPoint(key.Position, key.Target);
+    m_IntroPath.Apply(*m_Camera, 0.0f);
 
     m_Skyplate.Init();
     m_Skyplate.SetCamera(m_Camera);
@@ -58,8 +66,7 @@ void TitleScene::BuildTimeline()
     //導入: カメラが世界の上を飛んで、終点に近づく
     m_Timeline.Add("導入", IntroDuration, [this](float t)
     {
-        const float s = SmoothStep(t);
-        SetCamera(Lerp(IntroStartPosition, IntroEndPosition, s), Lerp(IntroStartTarget, IntroEndTarget, s));
+        m_IntroPath.Apply(*m_Camera, SmoothStep(t));
     });
 
     //ロゴ: フェードで出てくる（後でバネで弾ませる）
@@ -96,8 +103,10 @@ void TitleScene::SetCamera(const Vector3& position, const Vector3& target)
 void TitleScene::UpdateIdleCamera()
 {
     //終点の周りを、ゆっくり左右に揺れる（止まった絵にしない）
-    const float sway = std::sin(m_Elapsed * 0.3f) * 12.0f;
-    const float bob = std::sin(m_Elapsed * 0.5f) * 2.0f;
+    //揺れの時間は待機に入ってから数える（0 から始まるので、導入の終点から跳ばない）
+    m_IdleTime += 1.0f / 60.0f;
+    const float sway = std::sin(m_IdleTime * 0.3f) * 12.0f;
+    const float bob = std::sin(m_IdleTime * 0.5f) * 2.0f;
     SetCamera(IntroEndPosition + Vector3(sway, bob, 0.0f), IntroEndTarget);
 }
 
@@ -115,7 +124,6 @@ void TitleScene::Update()
         return;
 
     constexpr float dt = 1.0f / 60.0f;
-    m_Elapsed += dt;
 
     //台本 → World の順（台本が動かしたカメラを、同じフレームで World が反映する）
     m_Timeline.Update(dt);

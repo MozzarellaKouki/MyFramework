@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "Engine/Scene/sceneManager.h"
 #include "Engine/Animation/timeline.h"
+#include "Engine/Animation/cameraPath.h"
 #include "Engine/Graphics/polygon2D.h"
 #include "Engine/Core/mathUtils.h"
 #include "Game/Objects/skyPlate.h"
@@ -21,8 +22,9 @@ private:
     SkyPlate m_Skyplate;
     Polygon2D m_Logo;              //仮のロゴ（今は Title.png）。ロゴを作ったら差し替える
 
+    CameraPath m_IntroPath;        //導入でカメラがなぞる道
     Timeline m_Timeline;
-    float m_Elapsed = 0.0f;        //シーン開始からの秒数（カメラのゆらぎ用）
+    float m_IdleTime = 0.0f;       //導入の後、カメラが漂い始めてからの秒数
     bool m_Leaving = false;        //シーン切り替えを頼んだ後は、もう何もしない
 
     void BuildTimeline();
