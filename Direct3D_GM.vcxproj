@@ -169,6 +169,7 @@
   <ItemGroup>
     <ClInclude Include="Source\Engine\Animation\cameraPath.h" />
     <ClInclude Include="Source\Engine\Animation\curve.h" />
+    <ClInclude Include="Source\Engine\Animation\easing.h" />
     <ClInclude Include="Source\Engine\Audio\audio.h" />
     <ClInclude Include="Source\Engine\Components\audioComponent.h" />
     <ClInclude Include="Source\Engine\Audio\audioManager.h" />
@@ -182,6 +183,7 @@
     <ClInclude Include="Source\Engine\Object\component.h" />
     <ClInclude Include="Source\Engine\Core\debugUtils.h" />
     <ClInclude Include="Source\Engine\Core\debugCommands.h" />
+    <ClInclude Include="Source\Engine\Animation\spring.h" />
     <ClInclude Include="ThirdParty\DirectXTex\DirectXTex.h" />
     <ClInclude Include="Source\Game\Objects\enemy3D.h" />
     <ClInclude Include="Source\Game\Objects\explosion.h" />
@@ -322,6 +324,7 @@
     <ClCompile Include="Source\Engine\Resource\resourceLoaders.cpp" />
     <ClCompile Include="Source\Engine\Object\component.cpp" />
     <ClCompile Include="Source\Engine\Graphics\transparentRenderManager.cpp" />
+    <ClCompile Include="Source\Engine\Animation\spring.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Shaders\common.hlsl">

@@ -24,10 +24,10 @@ Vector3 Curve::Evaluate(float t) const
 	if (i >= segmentCount) i = segmentCount - 1;
 
 
-	const Vector3& p0 = m_Points[std::max((i - 1), 0)]; //0より小さくしない
-	const Vector3& p1 = m_Points[i];
-	const Vector3& p2 = m_Points[i + 1];
-	const Vector3& p3 = m_Points[std::min((i + 2), segmentCount)]; //最後の点の番号より大きくしない
+	const Vector3& p0 = m_Points[std::max((i - 1), 0)]; //1つ前の点。0より小さくしない
+	const Vector3& p1 = m_Points[i]; //区間の始点(u=0時の位置)。
+	const Vector3& p2 = m_Points[i + 1]; //区間の終点(u=1時の位置)。
+	const Vector3& p3 = m_Points[std::min((i + 2), segmentCount)]; //1つ先の点。最後の点の番号より大きくしない
 
 	// u = 0〜1 の区間内の位置
 	float u = f - i;	
