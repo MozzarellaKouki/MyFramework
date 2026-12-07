@@ -110,6 +110,12 @@ void SceneManager::DrawFade()
     fadeObject.Draw();
 }
 
+void SceneManager::DrawDebugUI()
+{
+    if (currentScene)
+        currentScene->DrawDebugUI();
+}
+
 void SceneManager::Draw()
 {
     DrawScene();

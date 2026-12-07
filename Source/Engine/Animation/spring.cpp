@@ -1,7 +1,4 @@
 ﻿#include "Engine/Animation/spring.h"
-#include "Engine/Graphics/renderer.h"
-#include <algorithm>
-#include <cmath>
 
 void Spring::Update(float deltaTime)
 {

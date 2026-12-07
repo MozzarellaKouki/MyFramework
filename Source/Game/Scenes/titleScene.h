@@ -36,4 +36,5 @@ public:
     void Update() override;
     void Draw() override;
     void Uninit() override;
+    void DrawDebugUI() override;
 };

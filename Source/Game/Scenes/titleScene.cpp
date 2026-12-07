@@ -8,6 +8,10 @@
 #include "Engine/Resource/resourceManager.h"
 #include "Engine/Object/transform.h"
 #include "Game/Systems/gameObjectFactory.h"
+#include "Engine/Animation/easing.h"
+#include "Engine/Debug/debugUI.h"
+#include "imgui.h"
+
 
 #include <cmath>
 #include <iterator>
@@ -33,9 +37,7 @@ namespace
     constexpr float IdleDuration = 20.0f;   //操作がなければ、この後に最初へ戻る
 
     constexpr float LogoMaxAlpha = 0.9f;    //仮ロゴは画面全体を覆うので、背景が少し透けるように
-
-    //仮のイージング（Easing ができたら差し替える）
-    float SmoothStep(float t) { return t * t * (3.0f - 2.0f * t); }
+  
 }
 
 
@@ -66,7 +68,7 @@ void TitleScene::BuildTimeline()
     //導入: カメラが世界の上を飛んで、終点に近づく
     m_Timeline.Add("導入", IntroDuration, [this](float t)
     {
-        m_IntroPath.Apply(*m_Camera, SmoothStep(t));
+        m_IntroPath.Apply(*m_Camera, Easing::InOutCubic(t));
     });
 
     //ロゴ: フェードで出てくる（後でバネで弾ませる）
@@ -74,7 +76,7 @@ void TitleScene::BuildTimeline()
     m_Timeline.Add("ロゴ", LogoDuration, [this](float t)
     {
         UpdateIdleCamera();
-        m_Logo.SetAlpha(LogoMaxAlpha * SmoothStep(t));
+        m_Logo.SetAlpha(LogoMaxAlpha * Easing::OutCubic(t));
     });
 
     //待機: 背景は動き続ける
@@ -161,4 +163,30 @@ void TitleScene::Draw()
 
     Renderer::Set2D();
     m_Logo.Draw();
+}
+
+
+void TitleScene::DrawDebugUI()
+{
+    ImGui::SetNextWindowSize(ImVec2(380.0f, 0.0f), ImGuiCond_FirstUseEver);   //最初だけこの幅（高さは中身に合わせる）
+    ImGui::Begin(U8("タイトル"));
+
+    //台本の今の位置。バーを動かすと、その時刻へ飛ぶ
+    const Timeline::Section* current = m_Timeline.GetCurrentSection();
+    ImGui::Text(U8("区間: %s"), current ? DebugUI::ToUTF8(current->Name).c_str() : "-");
+
+    float time = m_Timeline.GetTime();
+    if (ImGui::SliderFloat(U8("時刻（秒）"), &time, 0.0f, m_Timeline.GetTotalDuration(), "%.2f"))
+        m_Timeline.Seek(time);
+
+    //区間の先頭へ飛ぶボタン
+    for (const Timeline::Section& section : m_Timeline.GetSections())
+    {
+        if (ImGui::Button(DebugUI::ToUTF8(section.Name).c_str()))
+            m_Timeline.SkipTo(section.Name);
+        ImGui::SameLine();
+    }
+    ImGui::NewLine();
+
+    ImGui::End();
 }

@@ -14,6 +14,7 @@
 #include "Engine/Graphics/screenFX.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Collision/collisionManager.h"
+#include "Engine/Debug/debugUI.h"
 #include <memory>
 
 
@@ -29,6 +30,8 @@ bool Manager::Init(std::unique_ptr<Scene> firstScene)
         Renderer::Uninit();
         return false;
     }
+
+    DebugUI::Init(GetWindow(), Renderer::GetDevice(), Renderer::GetDeviceContext());
 
     Audio::InitMaster();
     AudioManager::Init();
@@ -73,6 +76,7 @@ void Manager::Uninit()
 
     PostEffectManager::Uninit();
     m_RenderTexture.Uninit();
+    DebugUI::Uninit();  //デバイスを使っているので Renderer より先に
     Renderer::Uninit();
 }
 
@@ -110,6 +114,11 @@ void Manager::RegisterDebugCommands()
     {
         ResourceManager::PrintDebugInfo();
     }, DebugScope::Global);
+
+    DebugCommands::AddTrigger(KK_F4, "デバッグ窓（ImGui）の表示を切り替え", []
+    {
+        DebugUI::ToggleVisible();
+    }, DebugScope::Global);
 }
 
 void Manager::Draw()
@@ -131,5 +140,13 @@ void Manager::Draw()
 
     PostEffectManager::Draw(m_RenderTexture.GetShaderResourceView());
     SceneManager::DrawFade();
+
+    //デバッグ窓はポストエフェクトもフェードもかからない一番手前に描く
+    if (DebugUI::BeginFrame())
+    {
+        SceneManager::DrawDebugUI();
+        DebugUI::EndFrame();
+    }
+
     Renderer::End();
 }

@@ -2,73 +2,82 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Engine">
-      <UniqueIdentifier>{c60472ae-e665-499a-8802-8bab91337565}</UniqueIdentifier>
+      <UniqueIdentifier>{78f67768-4a92-46fa-aa81-f8b76c61a060}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Animation">
-      <UniqueIdentifier>{e4d4d68e-58a1-4471-b6fe-37f087862119}</UniqueIdentifier>
+      <UniqueIdentifier>{11485a7a-df8e-4651-92e7-aaf15a99080c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Audio">
-      <UniqueIdentifier>{63876962-35d6-4979-a19f-91269182948e}</UniqueIdentifier>
+      <UniqueIdentifier>{046160e7-c3ee-486e-9923-5dc582736c3c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Collision">
-      <UniqueIdentifier>{130a26fa-9fc0-4ceb-b636-7e4cbee64503}</UniqueIdentifier>
+      <UniqueIdentifier>{4eb12601-ffdd-46c7-bec6-56fc07aa9f00}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Components">
-      <UniqueIdentifier>{2f40d8aa-b985-476a-95b4-3e0ff4cf87dc}</UniqueIdentifier>
+      <UniqueIdentifier>{6974117e-0af0-4cfd-a53d-5d0bf2dee7dc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Core">
-      <UniqueIdentifier>{af5dcd29-7fed-4e75-87d9-ea37f2e73a46}</UniqueIdentifier>
+      <UniqueIdentifier>{57f1c903-c896-4ed0-8ca9-e6935d5c7a6a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Engine\Debug">
+      <UniqueIdentifier>{76e2cf66-057a-406b-af74-990898821c3b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Graphics">
-      <UniqueIdentifier>{2e8056f8-ece3-42be-88d0-b3acb36dab42}</UniqueIdentifier>
+      <UniqueIdentifier>{6f35de9e-ac08-4159-8255-c26a5bf81f27}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Graphics\PostEffect">
-      <UniqueIdentifier>{5ff4121e-268e-4d1c-a034-274fb044b14e}</UniqueIdentifier>
+      <UniqueIdentifier>{c94aec79-45cf-491e-b935-4de067c3de87}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Input">
-      <UniqueIdentifier>{81855d94-2cde-44b1-98aa-ca7c28affe23}</UniqueIdentifier>
+      <UniqueIdentifier>{2e2541d8-bdec-44a2-9bd6-5b9a308583c0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Object">
-      <UniqueIdentifier>{716afe49-a037-4cf7-8c57-6c80dce06073}</UniqueIdentifier>
+      <UniqueIdentifier>{bd7aa42e-6935-42fe-9f5b-ef312257233c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Particle">
-      <UniqueIdentifier>{debbb6ca-91da-477e-b072-39cf9c477ba4}</UniqueIdentifier>
+      <UniqueIdentifier>{8b061432-1f1c-4cec-9310-53600aabc36a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Resource">
-      <UniqueIdentifier>{b5676f4b-927e-4482-ad1c-3909dadce71a}</UniqueIdentifier>
+      <UniqueIdentifier>{9a377a82-7d7c-4310-9e33-bcc15a57b31e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Scene">
-      <UniqueIdentifier>{d75d29e7-bf89-4868-92be-5434e57bc828}</UniqueIdentifier>
+      <UniqueIdentifier>{528da158-8cf3-4107-bb9f-fad8a755422f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Engine\Terrain">
-      <UniqueIdentifier>{9bc7f64e-5584-4233-b81b-b0eee2386da6}</UniqueIdentifier>
+      <UniqueIdentifier>{ad06320f-a760-42b8-92cb-987ecf419398}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game">
-      <UniqueIdentifier>{aea7dd31-6d64-4eec-a2b2-2db7e996836e}</UniqueIdentifier>
+      <UniqueIdentifier>{f22155fa-bc88-44c2-a9c1-ceb949ed1b00}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Effects">
-      <UniqueIdentifier>{2cb8fe38-80bf-4e96-be03-590743caf15c}</UniqueIdentifier>
+      <UniqueIdentifier>{6caa26a0-bf00-4060-ac4e-743fc15c584b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Objects">
-      <UniqueIdentifier>{025d4b16-f336-48c8-be09-9c682b4bf4a0}</UniqueIdentifier>
+      <UniqueIdentifier>{51e09127-e880-4742-ba2c-cdf4987e583d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Scenes">
-      <UniqueIdentifier>{9e84d3c8-ba99-4d96-b18c-c3909ffbfc15}</UniqueIdentifier>
+      <UniqueIdentifier>{45f8e534-a873-4b5e-9695-e062c4483a0c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Systems">
-      <UniqueIdentifier>{fcfc3039-5c52-4615-96f5-29fe785b20aa}</UniqueIdentifier>
+      <UniqueIdentifier>{b57eba01-83d1-4fac-a183-7aaa22fe673b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Game\Temporary">
-      <UniqueIdentifier>{a541612f-88d2-44ec-b735-04c5e41deacf}</UniqueIdentifier>
+      <UniqueIdentifier>{f77ee74f-752f-4c48-8bea-161fd90b628b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Shaders">
-      <UniqueIdentifier>{dd85de6f-7cb3-4787-ac49-b79f2e3e6c80}</UniqueIdentifier>
+      <UniqueIdentifier>{24deb355-a08f-4a79-a980-2fede64df168}</UniqueIdentifier>
     </Filter>
     <Filter Include="ThirdParty">
-      <UniqueIdentifier>{7b21aa35-ddd8-44ad-b2d5-8355fb80ac56}</UniqueIdentifier>
+      <UniqueIdentifier>{eb6207aa-62f0-475a-b09b-c2db540b8456}</UniqueIdentifier>
     </Filter>
     <Filter Include="ThirdParty\DirectXTex">
-      <UniqueIdentifier>{95059ba7-52d0-4fda-b949-4da41fa314b3}</UniqueIdentifier>
+      <UniqueIdentifier>{312afe8b-185e-4003-b649-a3750c5b7daa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\imgui">
+      <UniqueIdentifier>{2be2011e-b0f8-4c72-b9e0-f2738364c2f6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\imgui\backends">
+      <UniqueIdentifier>{a160409c-5dca-4911-a7b6-e1302b7e40d1}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -149,6 +158,9 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\Core\platform.h">
       <Filter>Engine\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\Debug\debugUI.h">
+      <Filter>Engine\Debug</Filter>
     </ClInclude>
     <ClInclude Include="Source\Engine\Graphics\camera.h">
       <Filter>Engine\Graphics</Filter>
@@ -321,6 +333,30 @@
     <ClInclude Include="ThirdParty\DirectXTex\DirectXTex.h">
       <Filter>ThirdParty\DirectXTex</Filter>
     </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\backends\imgui_impl_dx11.h">
+      <Filter>ThirdParty\imgui\backends</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\backends\imgui_impl_win32.h">
+      <Filter>ThirdParty\imgui\backends</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imconfig.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imgui.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imgui_internal.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imstb_rectpack.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imstb_textedit.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imstb_truetype.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Engine\Animation\cameraPath.cpp">
@@ -382,6 +418,9 @@
     </ClCompile>
     <ClCompile Include="Source\Engine\Core\winMain.cpp">
       <Filter>Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Engine\Debug\debugUI.cpp">
+      <Filter>Engine\Debug</Filter>
     </ClCompile>
     <ClCompile Include="Source\Engine\Graphics\camera.cpp">
       <Filter>Engine\Graphics</Filter>
@@ -529,6 +568,27 @@
     </ClCompile>
     <ClCompile Include="Source\Game\Temporary\titleField.cpp">
       <Filter>Game\Temporary</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_dx11.cpp">
+      <Filter>ThirdParty\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\backends\imgui_impl_win32.cpp">
+      <Filter>ThirdParty\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_demo.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_draw.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_tables.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_widgets.cpp">
+      <Filter>ThirdParty\imgui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

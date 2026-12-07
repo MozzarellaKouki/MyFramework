@@ -80,7 +80,7 @@ void Polygon2D::Draw()
 
 	DirectX::XMMATRIX world =
 		DirectX::XMMatrixScaling(m_Width, m_Height, 1.0f) *
-		DirectX::XMMatrixTranslation(m_PosX, m_PosY, 0.0f);
+		DirectX::XMMatrixTranslation((m_PosX - m_PivotX), (m_PosY - m_PivotY), 0.0f);
 
 	Renderer::SetWorldMatrix(world);
 	Renderer::SetBlendMode(m_BlendMode);

@@ -3,6 +3,7 @@
 #include "Engine/Core/manager.h"
 #include "Engine/Input/keyboard.h"
 #include "Engine/Scene/sceneBase.h"
+#include "Engine/Debug/debugUI.h"
 
 
 namespace
@@ -12,9 +13,22 @@ namespace
     EngineConfig s_Config;
     HWND s_Window = nullptr;
 
+    bool IsKeyDownMessage(UINT message)
+    {
+        return message == WM_KEYDOWN || message == WM_SYSKEYDOWN;
+    }
+
     LRESULT CALLBACK WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
-        Keyboard_ProcessMessage(uMsg, wParam, lParam);
+        if (DebugUI::ProcessMessage(hWnd, uMsg, wParam, lParam))
+            return true;
+
+        //デバッグ窓で文字を打っている間は、押したキーをゲームに渡さない
+        //（離したキーは渡す。渡さないと、押しっぱなしのまま残ってしまう）
+        const bool keyForDebugUI = IsKeyDownMessage(uMsg) && DebugUI::WantsKeyboard();
+
+        if (!keyForDebugUI)
+            Keyboard_ProcessMessage(uMsg, wParam, lParam);
 
         switch (uMsg)
         {
@@ -23,6 +37,9 @@ namespace
             break;
 
         case WM_KEYDOWN:
+            if (keyForDebugUI)
+                break;
+
             switch (wParam)
             {
             case VK_ESCAPE:

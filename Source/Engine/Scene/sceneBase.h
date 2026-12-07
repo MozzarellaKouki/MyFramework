@@ -19,6 +19,10 @@ public:
     virtual void Draw() = 0;
     virtual void Uninit() = 0;
 
+    //デバッグ用の窓（ImGui）を作る。ImGui:: を呼んでいいのはこの中だけ
+    //Debug ビルドで、窓が表示されている時だけ毎フレーム呼ばれる（Engine/Debug/debugUI.h）
+    virtual void DrawDebugUI() {}
+
     World& GetWorld() { return m_World; }
 
 protected:

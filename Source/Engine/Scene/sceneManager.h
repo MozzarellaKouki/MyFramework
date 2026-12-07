@@ -32,6 +32,7 @@ public:
 
     static void DrawScene();
     static void DrawFade();
+    static void DrawDebugUI();   //今のシーンのデバッグ窓（Manager が DebugUI のフレームの中で呼ぶ）
 
     //今のシーンの World（シーン切り替えの途中など、シーンがない時は nullptr）
     //アプリ全体の処理（ScreenFX、AudioManager、デバッグ表示）専用。

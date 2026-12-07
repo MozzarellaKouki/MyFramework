@@ -23,8 +23,12 @@ private:
 	float m_PosX = 0.0f;
 	float m_PosY = 0.0f;
 
+	float m_PivotX = 0.0f;
+	float m_PivotY = 0.0f;
+
 	float m_Width = 200.0f;
 	float m_Height = 200.0f;
+
 
 	float m_Alpha = 1.0f;
 	DirectX::XMFLOAT4 m_Color = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -39,6 +43,7 @@ public:
 
 	void SetTexture(Handle<Texture> texture) { m_Texture = texture; }
 	void SetPosition(float x, float y) { m_PosX = x; m_PosY = y; }
+	void SetPivot(float x, float y) { m_PivotX = x; m_PivotY = y; }
 	void SetSize(float width, float height) { m_Width = width; m_Height = height; }
 	void SetAlpha(float alpha) { m_Alpha = alpha; };
 	void SetColor(float r, float g, float b);

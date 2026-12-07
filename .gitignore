@@ -7,6 +7,7 @@
 x64/
 Debug/
 Release/
+!/Source/Engine/Debug/
 bin/
 obj/
 
