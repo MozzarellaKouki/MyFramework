@@ -8,6 +8,9 @@
 #include "Engine/Resource/resourceManager.h"
 #include "Engine/Object/transform.h"
 #include "Game/Systems/gameObjectFactory.h"
+#include "Game/Objects/water.h"
+#include "Engine/Core/debugCommands.h"
+#include "Engine/Terrain/heightFieldData.h"
 #include "Engine/Animation/easing.h"
 #include "Engine/Debug/debugUI.h"
 #include "imgui.h"
@@ -37,7 +40,11 @@ namespace
 	constexpr float IdleDuration = 20.0f;   //操作がなければ、この後に最初へ戻る
 
 	constexpr float LogoMaxAlpha = 0.9f;    //仮ロゴは画面全体を覆うので、背景が少し透けるように
-  
+
+	//--- 水面 ------------------------------------------------------
+	// フィールドの中央のくぼみ（深さ約 8）に水がたまり、丘だけが顔を出す高さ
+	const Vector3 WaterPosition = { 0.0f, -1.5f, 5.0f };   //フィールドと同じ中心（z = 5）
+	const Vector3 LakeCenter = { 2.5f, 0.0f, 7.5f };       //くぼみの真ん中。ロゴが出る時、ここから波紋が広がる
 }
 
 
@@ -51,7 +58,22 @@ void TitleScene::Init()
 	m_Skyplate.Init();
 	m_Skyplate.SetCamera(m_Camera);
 
-	GameObjectFactory::CreateField(m_World);
+	//地面はマス目を細かくする（粗いと、水との境目＝岸辺がギザギザになる）
+	HeightFieldConfig fieldConfig;
+	fieldConfig.segmentsX = 128;
+	fieldConfig.segmentsZ = 128;
+	GameObjectFactory::CreateField(m_World, fieldConfig);
+
+	//水は地面の後に作る（地面の上に半透明で重ねて描くため）
+	//地面（100x100）より少し小さくして、浮いている地面の端から水がはみ出さないようにする
+	Water::Config waterConfig;
+	waterConfig.Width = 90.0f;
+	waterConfig.Depth = 90.0f;
+	m_Water = m_World.Create<Water>(waterConfig);
+	m_Water->GetTransform()->SetPosition(WaterPosition);
+
+	//デバッグ: ロゴを隠して背景（水面など）を確認する
+	DebugCommands::AddTrigger(KK_H, "ロゴの表示を切り替え", [this] { m_ShowLogo = !m_ShowLogo; });
 
 	m_Logo.Init();
 	m_Logo.SetTexture(ResourceManager::Load<Texture>(L"Asset/texture/Title.png"));
@@ -93,6 +115,9 @@ void TitleScene::BuildTimeline()
 			m_LogoScaleSpringY.SetTarget(1.0f);
 			m_LogoScaleSpringY.SetVelocity(0.0f);
 			m_LogoScaleSpringY.SetDamping(4.0f);
+
+			//ロゴが弾むのと同時に、湖の真ん中から波紋が広がる
+			m_Water->StartRipple(LakeCenter.x, LakeCenter.z);
 		});
 
 	//待機: 背景は動き続ける
@@ -180,7 +205,8 @@ void TitleScene::Draw()
 	m_World.Draw();
 
 	Renderer::Set2D();
-	m_Logo.Draw();
+	if (m_ShowLogo)
+		m_Logo.Draw();
 }
 
 
@@ -205,6 +231,45 @@ void TitleScene::DrawDebugUI()
 		ImGui::SameLine();
 	}
 	ImGui::NewLine();
+
+	//水面の見た目
+	if (ImGui::CollapsingHeader(U8("水面")))
+	{
+		WaterSettings& water = m_Water->GetSettings();
+
+		if (ImGui::Button(U8("波紋を起こす")))
+			m_Water->StartRipple(LakeCenter.x, LakeCenter.z);
+
+		for (int i = 0; i < WaterSettings::WaveCount; ++i)
+		{
+			ImGui::PushID(i);
+			ImGui::Text(U8("波 %d"), i + 1);
+			ImGui::DragFloat2(U8("向き"), &water.Waves[i].DirectionX, 0.01f, -1.0f, 1.0f);
+			ImGui::DragFloat(U8("波長"), &water.Waves[i].Wavelength, 0.1f, 0.5f, 60.0f);
+			ImGui::DragFloat(U8("高さ"), &water.Waves[i].Amplitude, 0.01f, 0.0f, 3.0f);
+			ImGui::DragFloat(U8("速さ"), &water.Waves[i].Speed, 0.05f, -10.0f, 10.0f);
+			ImGui::PopID();
+		}
+
+		ImGui::SeparatorText(U8("波紋"));
+		ImGui::DragFloat(U8("波紋の高さ"), &water.RippleStrength, 0.01f, 0.0f, 5.0f);
+		ImGui::DragFloat(U8("広がる速さ"), &water.RippleSpeed, 0.1f, 0.0f, 60.0f);
+		ImGui::DragFloat(U8("輪の間隔"), &water.RippleWavelength, 0.05f, 0.5f, 20.0f);
+		ImGui::DragFloat(U8("消える速さ"), &water.RippleFade, 0.01f, 0.0f, 5.0f);
+		ImGui::DragFloat(U8("後ろの弱まり"), &water.RippleTail, 0.005f, 0.0f, 2.0f);
+
+		ImGui::SeparatorText(U8("色"));
+		ImGui::ColorEdit3(U8("水の色"), &water.WaterColor.x);
+		ImGui::SliderFloat(U8("不透明度"), &water.BaseAlpha, 0.0f, 1.0f);
+		ImGui::ColorEdit3(U8("夜空（地平線）"), &water.SkyHorizon.x);
+		ImGui::ColorEdit3(U8("夜空（天頂）"), &water.SkyZenith.x);
+		ImGui::SliderFloat(U8("映り込み"), &water.ReflectStrength, 0.0f, 1.0f);
+		ImGui::SliderFloat(U8("星の多さ"), &water.StarDensity, 0.0f, 0.3f);
+
+		Vector3 position = m_Water->GetTransform()->GetPosition();
+		if (ImGui::DragFloat(U8("水位"), &position.y, 0.05f, -10.0f, 10.0f))
+			m_Water->GetTransform()->SetPosition(position);
+	}
 
 	ImGui::End();
 }

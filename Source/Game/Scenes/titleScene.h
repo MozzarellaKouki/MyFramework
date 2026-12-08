@@ -8,6 +8,7 @@
 #include "Engine/Animation/spring.h"
 
 class Camera;
+class Water;
 
 //--------------------------------------------------------------
 // TitleScene
@@ -20,6 +21,7 @@ class TitleScene : public Scene
 {
 private:
 	Camera* m_Camera = nullptr;    //持ち主は World
+	Water* m_Water = nullptr;      //持ち主は World
 	SkyPlate m_Skyplate;
 	Polygon2D m_Logo;              //仮のロゴ（今は Title.png）。ロゴを作ったら差し替える
 
@@ -27,6 +29,7 @@ private:
 	Timeline m_Timeline;
 	float m_IdleTime = 0.0f;       //導入の後、カメラが漂い始めてからの秒数
 	bool m_Leaving = false;        //シーン切り替えを頼んだ後は、もう何もしない
+	bool m_ShowLogo = true;        //デバッグ用（H キーで切り替え）
 
 	Spring m_LogoScaleSpringX;      //ロゴのバネで弾む演出用
 	Spring m_LogoScaleSpringY;
