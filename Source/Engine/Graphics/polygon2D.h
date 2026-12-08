@@ -29,6 +29,9 @@ private:
 	float m_Width = 200.0f;
 	float m_Height = 200.0f;
 
+	float m_ScaleX = 1.0f;
+	float m_ScaleY = 1.0f;
+
 
 	float m_Alpha = 1.0f;
 	DirectX::XMFLOAT4 m_Color = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -42,12 +45,24 @@ public:
 	void Draw();
 
 	void SetTexture(Handle<Texture> texture) { m_Texture = texture; }
+
 	void SetPosition(float x, float y) { m_PosX = x; m_PosY = y; }
+
 	void SetPivot(float x, float y) { m_PivotX = x; m_PivotY = y; }
+	void SetPivot(float n) { m_PivotX = n; m_PivotY = n; }
+
+
 	void SetSize(float width, float height) { m_Width = width; m_Height = height; }
+
+	void SetScale(float x, float y) { m_ScaleX = x; m_ScaleY = y; }
+	void SetScale(float n) { m_ScaleX = n; m_ScaleY = n; }
+
 	void SetAlpha(float alpha) { m_Alpha = alpha; };
+
 	void SetColor(float r, float g, float b);
+
 	void SetUV(float u0, float v0, float u1, float v1);
+
 	void SetBlendMode(BlendMode mode) { m_BlendMode = mode; }
 
 

@@ -78,9 +78,12 @@ void Polygon2D::Draw()
 	//マトリクス設定
 	Renderer::SetWorldViewProjection2D();
 
+
+
 	DirectX::XMMATRIX world =
-		DirectX::XMMatrixScaling(m_Width, m_Height, 1.0f) *
-		DirectX::XMMatrixTranslation((m_PosX - m_PivotX), (m_PosY - m_PivotY), 0.0f);
+		DirectX::XMMatrixTranslation(-m_PivotX, -m_PivotY, 0.0f) *                 
+		DirectX::XMMatrixScaling(m_Width * m_ScaleX, m_Height * m_ScaleY, 1.0f) *  
+		DirectX::XMMatrixTranslation(m_PosX, m_PosY, 0.0f);                        
 
 	Renderer::SetWorldMatrix(world);
 	Renderer::SetBlendMode(m_BlendMode);
@@ -112,9 +115,6 @@ void Polygon2D::Draw()
 
 	//ポリゴン描写
 	Renderer::GetDeviceContext()->Draw(4, 0);
-
-
-
 
 }
 

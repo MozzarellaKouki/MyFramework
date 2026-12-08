@@ -5,6 +5,7 @@
 #include "Engine/Graphics/polygon2D.h"
 #include "Engine/Core/mathUtils.h"
 #include "Game/Objects/skyPlate.h"
+#include "Engine/Animation/spring.h"
 
 class Camera;
 
@@ -18,23 +19,26 @@ class Camera;
 class TitleScene : public Scene
 {
 private:
-    Camera* m_Camera = nullptr;    //持ち主は World
-    SkyPlate m_Skyplate;
-    Polygon2D m_Logo;              //仮のロゴ（今は Title.png）。ロゴを作ったら差し替える
+	Camera* m_Camera = nullptr;    //持ち主は World
+	SkyPlate m_Skyplate;
+	Polygon2D m_Logo;              //仮のロゴ（今は Title.png）。ロゴを作ったら差し替える
 
-    CameraPath m_IntroPath;        //導入でカメラがなぞる道
-    Timeline m_Timeline;
-    float m_IdleTime = 0.0f;       //導入の後、カメラが漂い始めてからの秒数
-    bool m_Leaving = false;        //シーン切り替えを頼んだ後は、もう何もしない
+	CameraPath m_IntroPath;        //導入でカメラがなぞる道
+	Timeline m_Timeline;
+	float m_IdleTime = 0.0f;       //導入の後、カメラが漂い始めてからの秒数
+	bool m_Leaving = false;        //シーン切り替えを頼んだ後は、もう何もしない
 
-    void BuildTimeline();
-    void SetCamera(const Vector3& position, const Vector3& target);
-    void UpdateIdleCamera();       //導入の後、終点の近くでゆっくり漂う
+	Spring m_LogoScaleSpringX;      //ロゴのバネで弾む演出用
+	Spring m_LogoScaleSpringY;
+
+	void BuildTimeline();
+	void SetCamera(const Vector3& position, const Vector3& target);
+	void UpdateIdleCamera();       //導入の後、終点の近くでゆっくり漂う
 
 public:
-    void Init() override;
-    void Update() override;
-    void Draw() override;
-    void Uninit() override;
-    void DrawDebugUI() override;
+	void Init() override;
+	void Update() override;
+	void Draw() override;
+	void Uninit() override;
+	void DrawDebugUI() override;
 };
