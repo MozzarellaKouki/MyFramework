@@ -12,12 +12,20 @@ class Texture
 {
 public:
 
-    explicit Texture(Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> srv)
-        : m_SRV(std::move(srv)) {}
+    Texture(Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> srv, UINT width, UINT height)
+        : m_SRV(std::move(srv))
+        , m_Width(width)
+        , m_Height(height)
+    {}
 
     ID3D11ShaderResourceView* GetSRV() const { return m_SRV.Get(); }
+    UINT GetWidth() const { return m_Width; }
+    UINT GetHeight() const { return m_Height; }
 
 private:
 
     Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_SRV;
+
+	float m_Width = 0.0f;
+	float m_Height = 0.0f;
 };

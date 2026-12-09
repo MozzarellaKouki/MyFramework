@@ -121,6 +121,15 @@ void Polygon2D::Draw()
 
 
 
+void Polygon2D::SetSizeFromTexture(float scale)
+{
+	const Texture* texture = ResourceManager::Get(m_Texture);
+	if (!texture) return;   //画像がない（読み込み失敗・解放済み）なら、今の大きさのまま
+
+	SetSize(texture->GetWidth() * scale, texture->GetHeight() * scale);
+}
+
+
 void  Polygon2D::SetColor(float r, float g, float b)
 {
 	m_Color.x = r;

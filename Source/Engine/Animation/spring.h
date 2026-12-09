@@ -27,8 +27,8 @@ public:
 
 private:
 
-	float CurrentValue = 0.0f; //今の値
-	float TargetValue = 0.0f;  //目指す値
+	float CurrentValue = 1.0f; //今の値
+	float TargetValue = 1.0f;  //目指す値
 
 	float Velocity = 0.0f;    //今の速さ
 	float Stiffness = 300.0f; //戻ろうとする強さ

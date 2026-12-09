@@ -62,21 +62,25 @@ void AddWave(float4 wave, float speed, float2 p, inout float height, inout float
 //   ∂h/∂x = dh/dr · (p.x - c.x) / r
 //   ∂h/∂z = dh/dr · (p.y - c.y) / r
 //
-void AddRipple(float2 p, inout float height, inout float2 slope)
+void AddRipple(float4 ripple, float2 p, inout float height, inout float2 slope)
 {
-    if (RippleStartTime < 0.0f)
+    const float2 center = ripple.xy;
+    const float startTime = ripple.z;
+    const float strength = RippleStrength * ripple.w;
+
+    if (startTime < 0.0f)
         return;
 
-    const float age = Time - RippleStartTime;
+    const float age = Time - startTime;
     const float front = RippleSpeed * age;
 
-    const float2 toPoint = p - RippleCenter;
+    const float2 toPoint = p - center;
     const float r = length(toPoint) + 0.0001f;   //中心で 0 で割らないように
     if (r > front)
         return;
 
     const float k = 2.0f * PI / RippleWavelength;
-    const float envelope = RippleStrength * exp(-RippleFade * age) * exp(-RippleTail * (front - r));
+    const float envelope = strength * exp(-RippleFade * age) * exp(-RippleTail * (front - r));
     const float phase = k * (r - front);
 
     height += envelope * sin(phase);
@@ -98,7 +102,10 @@ void main(in VS_IN In, out WATER_PS_IN Out)
     for (int i = 0; i < WATER_WAVE_COUNT; ++i)
         AddWave(Waves[i], WaveSpeeds[i], worldPosition.xz, height, slope);
 
-    AddRipple(worldPosition.xz, height, slope);
+    //波紋は足し算で重ねる（輪同士がぶつかると、山と山は高く、山と谷は打ち消し合う）
+    [unroll]
+    for (int j = 0; j < WATER_RIPPLE_COUNT; ++j)
+        AddRipple(Ripples[j], worldPosition.xz, height, slope);
 
     worldPosition.y += height;
 

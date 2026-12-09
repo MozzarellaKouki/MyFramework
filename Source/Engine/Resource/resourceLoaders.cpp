@@ -34,5 +34,6 @@ std::unique_ptr<Texture> ResourceLoader<Texture>::Load(const std::filesystem::pa
         return nullptr;
     }
 
-    return std::make_unique<Texture>(std::move(srv));
+    return std::make_unique<Texture>(std::move(srv), static_cast<UINT>(metadata.width), static_cast<UINT>(metadata.height));
+
 }

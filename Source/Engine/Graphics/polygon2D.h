@@ -38,6 +38,7 @@ private:
 
 
 
+
 public:
 	void Init(const char* pixelShaderFile = "Shader//unlitTexturePS.cso");
 	void Uninit();
@@ -47,12 +48,15 @@ public:
 	void SetTexture(Handle<Texture> texture) { m_Texture = texture; }
 
 	void SetPosition(float x, float y) { m_PosX = x; m_PosY = y; }
+	float GetPositionX() const { return m_PosX; }
+	float GetPositionY() const { return m_PosY; }
 
 	void SetPivot(float x, float y) { m_PivotX = x; m_PivotY = y; }
 	void SetPivot(float n) { m_PivotX = n; m_PivotY = n; }
 
 
 	void SetSize(float width, float height) { m_Width = width; m_Height = height; }
+	void SetSizeFromTexture(float scale = 1.0f);
 
 	void SetScale(float x, float y) { m_ScaleX = x; m_ScaleY = y; }
 	void SetScale(float n) { m_ScaleX = n; m_ScaleY = n; }

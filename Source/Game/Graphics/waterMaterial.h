@@ -3,16 +3,21 @@
 #include "Engine/Core/mathUtils.h"
 
 //--------------------------------------------------------------
-// WaterMaterial（水面の見た目 = シェーダー + 定数バッファ + 設定値）
+// WaterMaterial（水の見た目 = シェーダー + 定数バッファ + 設定値）
 //
 // 「どう描くか」だけを持ち、「何を描くか（メッシュ・位置）」は持たない。
-// 描く側（Water オブジェクト）は、メッシュを描く直前に Bind() を呼ぶ。
+// 描く側は、メッシュを描く直前に Bind を呼ぶ。
 //
 //   material.Init();
-//   material.GetSettings().Waves[0].Amplitude = 0.5f;   //見た目の調整
+//   material.GetSettings().Waves[0].Amplitude = 0.5f;          //見た目の調整
 //   ...
-//   material.Bind(time, cameraPosition, ripple);        //描く直前
-//   mesh->Draw();
+//   material.BindSurface(time, cameraPosition, ripples);       //水面（湖）を描く直前
+//   lakeMesh->Draw();
+//   material.BindBall(time, cameraPosition, ballShape);        //水の玉を描く直前
+//   ballMesh->Draw();
+//
+// 水面と水の玉は、頂点シェーダー（形の作り方）だけが違い、
+// ピクセルシェーダー（色・夜空の映り込み）と設定値は同じものを使う。だから見た目がそろう。
 //
 // 【Engine への引っ越しについて】
 // このファイルは Engine のものしか include していないので、
@@ -33,9 +38,20 @@ struct WaterWave
 //波紋1つ分の状態（どこで、いつ始まったか）。持ち主はメッシュを持つ側
 struct WaterRipple
 {
+    static constexpr int MaxCount = 4;   //同時に広がれる数。waterCommon.hlsl の WATER_RIPPLE_COUNT とそろえる
+
     float CenterX = 0.0f;
     float CenterZ = 0.0f;
     float StartTime = -1.0f;    //マイナスなら波紋なし
+    float Strength = 1.0f;      //設定の「波紋の高さ」に掛ける倍率（小さな玉なら小さな波紋）
+};
+
+//水の玉の形（BindBall で渡す。玉ごとにちがう値）
+struct WaterBallShape
+{
+    float MorphWeight = 0.0f;    //0: 球, 1: 立方体（1 を少し超えてもよい。行き過ぎて「ぷるん」）
+    float WobbleAmount = 0.05f;  //表面のぷるぷるの強さ（玉の半径を 1 とした時の高さ）
+    float WobblePhase = 0.0f;    //揺れのずらし（玉ごとに変えると、ばらばらに揺れる）
 };
 
 //見た目の調整値（ImGui で直接いじれるよう、ただの値の入れ物）
@@ -74,16 +90,28 @@ public:
     void Uninit();
 
     //シェーダーと定数バッファをセットする。ワールド行列は描く側が先にセットしておくこと
-    void Bind(float time, const Vector3& cameraPosition, const WaterRipple& ripple) const;
+
+    //水面: 平らな板を、波と波紋で上下に動かす。ripples は WaterRipple::MaxCount 個の配列
+    void BindSurface(float time, const Vector3& cameraPosition, const WaterRipple* ripples) const;
+
+    //水の玉: 細かく分けた立方体（MeshBuilder::CreateSubdividedCube）を、球 ⇔ 立方体に変形する
+    void BindBall(float time, const Vector3& cameraPosition, const WaterBallShape& shape) const;
 
     WaterSettings& GetSettings() { return m_Settings; }
     const WaterSettings& GetSettings() const { return m_Settings; }
 
 private:
-    ID3D11VertexShader* m_VertexShader = nullptr;
+    //水面と玉で共通の部分（b10 の中身・ピクセルシェーダー・半透明）
+    void BindCommon(float time, const Vector3& cameraPosition, const WaterRipple* ripples) const;
+
+    ID3D11VertexShader* m_SurfaceVertexShader = nullptr;
+    ID3D11InputLayout* m_SurfaceInputLayout = nullptr;
+    ID3D11VertexShader* m_BallVertexShader = nullptr;
+    ID3D11InputLayout* m_BallInputLayout = nullptr;
     ID3D11PixelShader* m_PixelShader = nullptr;
-    ID3D11InputLayout* m_InputLayout = nullptr;
-    ID3D11Buffer* m_ConstantBuffer = nullptr;
+
+    ID3D11Buffer* m_WaterBuffer = nullptr;   //b10: 時刻・波・波紋・色
+    ID3D11Buffer* m_BallBuffer = nullptr;    //b11: 玉の形
 
     WaterSettings m_Settings;
 };

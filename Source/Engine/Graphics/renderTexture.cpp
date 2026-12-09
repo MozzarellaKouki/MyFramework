@@ -43,7 +43,7 @@ bool RenderTexture::Init(int width, int height)
     depthDesc.Height = static_cast<UINT>(m_Height);
     depthDesc.MipLevels = 1;
     depthDesc.ArraySize = 1;
-    depthDesc.Format = DXGI_FORMAT_D16_UNORM;
+    depthDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;   //24bit 深度（16bit だと遠くで水面と地面がちらつく）+ 8bit ステンシル
     depthDesc.SampleDesc.Count = 1;
     depthDesc.Usage = D3D11_USAGE_DEFAULT;
     depthDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;

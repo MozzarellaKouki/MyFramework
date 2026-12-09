@@ -35,16 +35,22 @@ public:
     void Draw() override;
     void Uninit() override;
 
-    //(x, z) から波紋を広げる。前の波紋が残っていても、新しいものに置き換わる
-    void StartRipple(float worldX, float worldZ);
+    //(x, z) から波紋を広げる。strength は「波紋の高さ」の設定に掛ける倍率
+    //同時に WaterRipple::MaxCount 個まで重なる。それより多いと、いちばん古い波紋が消える
+    void StartRipple(float worldX, float worldZ, float strength = 1.0f);
 
     WaterSettings& GetSettings() { return m_Material.GetSettings(); }
+
+    //水の玉など、同じ見た目で描きたいもの向け（色・夜空・時刻をそろえる）
+    const WaterMaterial& GetMaterial() const { return m_Material; }
+    float GetTime() const { return m_Time; }
 
 private:
     Config m_Config;
     std::unique_ptr<Mesh> m_Mesh;
     WaterMaterial m_Material;
-    WaterRipple m_Ripple;
+    WaterRipple m_Ripples[WaterRipple::MaxCount];
+    int m_NextRipple = 0;   //次に上書きする場所（ぐるぐる回して使う）
     float m_Time = 0.0f;
     bool m_Initialized = false;
 };

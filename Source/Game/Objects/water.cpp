@@ -71,7 +71,7 @@ void Water::Draw()
         return;
 
     Renderer::SetWorldMatrix(GetTransform()->GetWorldMatrix());
-    m_Material.Bind(m_Time, camera->GetTransform()->GetPosition(), m_Ripple);
+    m_Material.BindSurface(m_Time, camera->GetTransform()->GetPosition(), m_Ripples);
     m_Mesh->Draw();
 }
 
@@ -85,9 +85,14 @@ void Water::Uninit()
 }
 
 
-void Water::StartRipple(float worldX, float worldZ)
+void Water::StartRipple(float worldX, float worldZ, float strength)
 {
-    m_Ripple.CenterX = worldX;
-    m_Ripple.CenterZ = worldZ;
-    m_Ripple.StartTime = m_Time;
+    //いちばん古い場所に書き込んで、次の場所へ進む（最後まで行ったら先頭に戻る）
+    WaterRipple& ripple = m_Ripples[m_NextRipple];
+    ripple.CenterX = worldX;
+    ripple.CenterZ = worldZ;
+    ripple.StartTime = m_Time;
+    ripple.Strength = strength;
+
+    m_NextRipple = (m_NextRipple + 1) % WaterRipple::MaxCount;
 }

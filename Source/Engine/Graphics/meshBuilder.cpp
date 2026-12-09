@@ -138,3 +138,91 @@ bool MeshBuilder::CreateHeightField(
     output = std::move(generated);
     return true;
 }
+
+bool MeshBuilder::CreateSubdividedCube(int segments, MeshData& output)
+{
+    if (segments <= 0 || segments > 256)
+        return false;
+
+    //面1枚の作り方:
+    //  N = 面の向き（外向き）, U = 面の上で「右」へ進む向き, D = 「下」へ進む向き
+    //  点 = N + U·(2u - 1) + D·(2v - 1)     （u, v は 0〜1。面の中心 N から ±1 まで広がる）
+    //
+    //  三角形は 左上 → 右上 → 左下 の順（CreateHeightField と同じ）。
+    //  この順だと面の向きは cross(U, D) になるので、cross(U, D) = N（外向き）になるよう D を決める:
+    //  D = cross(N, U)   （N, U が直角で長さ 1 なら、cross(U, cross(N, U)) = N になる）
+    struct Face { DirectX::XMFLOAT3 Normal; DirectX::XMFLOAT3 Right; };
+    const Face faces[6] =
+    {
+        { {  1.0f,  0.0f,  0.0f }, {  0.0f, 0.0f,  1.0f } },   //+X
+        { { -1.0f,  0.0f,  0.0f }, {  0.0f, 0.0f, -1.0f } },   //-X
+        { {  0.0f,  1.0f,  0.0f }, {  1.0f, 0.0f,  0.0f } },   //+Y
+        { {  0.0f, -1.0f,  0.0f }, {  1.0f, 0.0f,  0.0f } },   //-Y
+        { {  0.0f,  0.0f,  1.0f }, { -1.0f, 0.0f,  0.0f } },   //+Z
+        { {  0.0f,  0.0f, -1.0f }, {  1.0f, 0.0f,  0.0f } },   //-Z
+    };
+
+    const int countPerSide = segments + 1;
+    const int verticesPerFace = countPerSide * countPerSide;
+
+    MeshData generated;
+    generated.vertices.reserve(static_cast<size_t>(verticesPerFace) * 6);
+    generated.indices.reserve(static_cast<size_t>(segments) * segments * 6 * 6);
+
+    for (int f = 0; f < 6; ++f)
+    {
+        const DirectX::XMFLOAT3& n = faces[f].Normal;
+        const DirectX::XMFLOAT3& r = faces[f].Right;
+
+        //D = cross(N, U)
+        const DirectX::XMFLOAT3 d(
+            n.y * r.z - n.z * r.y,
+            n.z * r.x - n.x * r.z,
+            n.x * r.y - n.y * r.x);
+
+        const UINT base = static_cast<UINT>(generated.vertices.size());
+
+        for (int v = 0; v <= segments; ++v)
+        {
+            for (int u = 0; u <= segments; ++u)
+            {
+                const float su = 2.0f * u / segments - 1.0f;   //-1〜1
+                const float sv = 2.0f * v / segments - 1.0f;
+
+                VERTEX_3D vertex{};
+                vertex.Position = DirectX::XMFLOAT3(
+                    n.x + r.x * su + d.x * sv,
+                    n.y + r.y * su + d.y * sv,
+                    n.z + r.z * su + d.z * sv);
+                vertex.Normal = n;
+                vertex.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+                vertex.TexCoord = DirectX::XMFLOAT2(
+                    static_cast<float>(u) / segments,
+                    static_cast<float>(v) / segments);
+                generated.vertices.push_back(vertex);
+            }
+        }
+
+        for (int v = 0; v < segments; ++v)
+        {
+            for (int u = 0; u < segments; ++u)
+            {
+                const UINT topLeft = base + static_cast<UINT>(v * countPerSide + u);
+                const UINT topRight = topLeft + 1;
+                const UINT bottomLeft = topLeft + static_cast<UINT>(countPerSide);
+                const UINT bottomRight = bottomLeft + 1;
+
+                generated.indices.push_back(topLeft);
+                generated.indices.push_back(topRight);
+                generated.indices.push_back(bottomLeft);
+
+                generated.indices.push_back(bottomLeft);
+                generated.indices.push_back(topRight);
+                generated.indices.push_back(bottomRight);
+            }
+        }
+    }
+
+    output = std::move(generated);
+    return true;
+}

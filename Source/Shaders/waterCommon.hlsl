@@ -1,5 +1,5 @@
 //--------------------------------------------------------------
-// 水のシェーダーで共通に使うもの（waterVS / waterPS から include する）
+// 水のシェーダーで共通に使うもの（waterVS / waterBallVS / waterPS から include する）
 //
 // C++ 側の WaterConstants（waterMaterial.cpp）と、並び・大きさをそろえること。
 // 16 バイト（float4）ごとに区切られるので、コメントの区切りもそれに合わせてある。
@@ -7,6 +7,7 @@
 #include "common.hlsl"
 
 #define WATER_WAVE_COUNT 3
+#define WATER_RIPPLE_COUNT 4   //同時に広がれる波紋の数（足りなくなったら、古いものから上書き）
 
 cbuffer WaterBuffer : register(b10)
 {
@@ -16,14 +17,16 @@ cbuffer WaterBuffer : register(b10)
     float4 Waves[WATER_WAVE_COUNT];   //xy: 進む向き（長さ1）, z: 波長, w: 振幅
     float4 WaveSpeeds;          //xyz: 各波の進む速さ（1秒に何マス進むか）
 
-    float2 RippleCenter;        //波紋の中心（ワールドの XZ）
-    float  RippleStartTime;     //波紋が始まった時刻（Time と同じ時計）。マイナスなら波紋なし
-    float  RippleStrength;      //波紋の高さ
-
+    float  RippleStrength;      //波紋の高さ（1つ1つの波紋は、これに倍率を掛ける）
     float  RippleSpeed;         //輪が広がる速さ
     float  RippleWavelength;    //輪と輪の間隔
     float  RippleFade;          //時間でどれだけ早く消えるか
+
     float  RippleTail;          //先頭から後ろへ、どれだけ早く弱くなるか
+    float3 RipplePadding;       //16 バイトにそろえるための詰め物（使わない）
+
+    //1つ1つの波紋。xy: 中心（ワールドの XZ）, z: 始まった時刻（Time と同じ時計。マイナスなら無し）, w: 強さの倍率
+    float4 Ripples[WATER_RIPPLE_COUNT];
 
     float4 WaterColor;          //rgb: 水そのものの色, a: 真上から見た時の不透明度
     float4 SkyHorizon;          //rgb: 映り込む夜空の地平線の色, a: 真上から見た時の映り込みの強さ（フレネルの F0）

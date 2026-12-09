@@ -9,6 +9,8 @@
 #include "Engine/Object/transform.h"
 #include "Game/Systems/gameObjectFactory.h"
 #include "Game/Objects/water.h"
+#include "Game/Objects/waterfall.h"
+#include "Game/Objects/waterBalls.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Terrain/heightFieldData.h"
 #include "Engine/Animation/easing.h"
@@ -36,13 +38,14 @@ namespace
 	const Vector3 IntroEndTarget = IntroKeys[std::size(IntroKeys) - 1].Target;
 
 	constexpr float IntroDuration = 8.0f;
+	constexpr float LogoAppearDuration = 1.0f;
 	constexpr float LogoDuration = 3.0f;
 	constexpr float IdleDuration = 20.0f;   //操作がなければ、この後に最初へ戻る
 
-	constexpr float LogoMaxAlpha = 0.9f;    //仮ロゴは画面全体を覆うので、背景が少し透けるように
 
 	//--- 水面 ------------------------------------------------------
 	// フィールドの中央のくぼみ（深さ約 8）に水がたまり、丘だけが顔を出す高さ
+	const Vector3 FieldCenter = { 0.0f, 0.0f, 5.0f };      //フィールド（field.cpp）の中心
 	const Vector3 WaterPosition = { 0.0f, -1.5f, 5.0f };   //フィールドと同じ中心（z = 5）
 	const Vector3 LakeCenter = { 2.5f, 0.0f, 7.5f };       //くぼみの真ん中。ロゴが出る時、ここから波紋が広がる
 }
@@ -72,14 +75,23 @@ void TitleScene::Init()
 	m_Water = m_World.Create<Water>(waterConfig);
 	m_Water->GetTransform()->SetPosition(WaterPosition);
 
+	//湖から浮かび上がる水の玉（水の後に作る。水面より下の部分は、水面で隠れる）
+	m_WaterBalls = m_World.Create<WaterBalls>(m_Water);
+	m_WaterBalls->GetTransform()->SetPosition(LakeCenter);
+
+	//地面の4辺からこぼれ落ちて、空へ昇っていく水
+	m_Waterfall = m_World.Create<Waterfall>();
+	m_Waterfall->GetTransform()->SetPosition(FieldCenter);
+	m_Waterfall->Prewarm(8.0f);   //ループで作り直しても、最初から粒が出そろっているように
+
 	//デバッグ: ロゴを隠して背景（水面など）を確認する
 	DebugCommands::AddTrigger(KK_H, "ロゴの表示を切り替え", [this] { m_ShowLogo = !m_ShowLogo; });
 
 	m_Logo.Init();
 	m_Logo.SetTexture(ResourceManager::Load<Texture>(L"Asset/texture/Title.png"));
 	m_Logo.SetPivot(0.5f, 0.5f);
-	m_Logo.SetPosition(static_cast<float>(Engine::GetScreenWidth() / 2), static_cast<float>(Engine::GetScreenHeight() / 2));
-	m_Logo.SetSize(static_cast<float>(Engine::GetScreenWidth()), static_cast<float>(Engine::GetScreenHeight()));
+	m_Logo.SetPosition(static_cast<float>(Engine::GetScreenWidth() / 2), static_cast<float>(Engine::GetScreenHeight() * 1.5f));
+	m_Logo.SetSizeFromTexture(0.4f);
 	m_Logo.SetAlpha(0.0f);
 	m_Logo.SetScale(1.0f, 1.0f);
 
@@ -99,18 +111,29 @@ void TitleScene::BuildTimeline()
 
 	//ロゴ: フェードで出てくる（後でバネで弾ませる）
 	//導入を飛ばして来ることもあるので、カメラはこの区間が自分で置く
+	m_Timeline.Add("ロゴ出現", LogoAppearDuration, [this](float t)
+		{
+			UpdateIdleCamera();
+			m_Logo.SetPosition(m_Logo.GetPositionX(), Easing::OutCubic(t));
+
+			const float endY = static_cast<float>(Engine::GetScreenHeight() / 4);   //最後に止まる位置（画面の真ん中)
+
+			const float y = Lerp(static_cast<float>(Engine::GetScreenHeight() * -0.5f), endY, Easing::InCubic(t));
+			m_Logo.SetPosition(m_Logo.GetPositionX(), y);
+		},
+		[this]
+		{
+			m_Logo.SetAlpha(1.0f);
+		});
+
 	m_Timeline.Add("ロゴ", LogoDuration, [this](float t)
 	{
 		UpdateIdleCamera();
-		m_Logo.SetAlpha(LogoMaxAlpha * Easing::OutCubic(t));
+		
 	},
 		[this]
 		{
-			m_LogoScaleSpringX.SetCurrent(0.0f);
-			m_LogoScaleSpringX.SetTarget(1.0f);
-			m_LogoScaleSpringX.SetVelocity(0.0f);
-			m_LogoScaleSpringX.SetDamping(2.0f);
-							   
+
 			m_LogoScaleSpringY.SetCurrent(0.0f);
 			m_LogoScaleSpringY.SetTarget(1.0f);
 			m_LogoScaleSpringY.SetVelocity(0.0f);
@@ -124,7 +147,7 @@ void TitleScene::BuildTimeline()
 	m_Timeline.Add("待機", IdleDuration, [this](float t)
 	{
 		UpdateIdleCamera();
-		m_Logo.SetAlpha(LogoMaxAlpha);
+		m_Logo.SetAlpha(1.0f);
 	});
 
 	//最初に戻る: シーンごと作り直す（状態のリセット漏れが起きない）
@@ -184,7 +207,7 @@ void TitleScene::Update()
 
 		if (section != nullptr && section->Name == "導入")
 		{
-			m_Timeline.SkipTo("ロゴ");
+			m_Timeline.SkipTo("ロゴ出現");
 		}
 		else
 		{
@@ -269,6 +292,29 @@ void TitleScene::DrawDebugUI()
 		Vector3 position = m_Water->GetTransform()->GetPosition();
 		if (ImGui::DragFloat(U8("水位"), &position.y, 0.05f, -10.0f, 10.0f))
 			m_Water->GetTransform()->SetPosition(position);
+	}
+
+	//湖から浮かぶ水の玉
+	if (ImGui::CollapsingHeader(U8("水の玉")))
+	{
+		WaterBalls::Tuning& balls = m_WaterBalls->GetTuning();
+
+		if (ImGui::Button(U8("形を切り替える")))
+			m_WaterBalls->ToggleAllShapes();
+
+		ImGui::DragFloat(U8("変形の硬さ"), &balls.MorphStiffness, 0.5f, 1.0f, 400.0f);
+		ImGui::DragFloat(U8("変形のブレーキ"), &balls.MorphDamping, 0.05f, 0.0f, 40.0f);
+		ImGui::SliderFloat(U8("ぷるぷる"), &balls.Wobble, 0.0f, 0.3f);
+	}
+
+	//地面の端からこぼれる水
+	if (ImGui::CollapsingHeader(U8("空へ昇る水")))
+	{
+		if (ImGui::Button(U8("こぼす")))
+			m_Waterfall->Play();
+		ImGui::SameLine();
+		if (ImGui::Button(U8("止める")))
+			m_Waterfall->Stop();
 	}
 
 	ImGui::End();

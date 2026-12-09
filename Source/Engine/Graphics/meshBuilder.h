@@ -15,4 +15,9 @@ public:
         float depth,
         const std::vector<float>& heights,
         MeshData& output);
-};
+
+    //細かく分けた立方体（1辺 2、中心が原点。各面を segments x segments のマスに分ける）
+    //頂点の位置は立方体の表面（-1〜1）、法線は面の向き。
+    //頂点が多いので、シェーダーで normalize(位置) すれば球にもなる（水の玉のモーフィングに使う）
+    static bool CreateSubdividedCube(int segments, MeshData& output);
+};

@@ -9,6 +9,8 @@
 
 class Camera;
 class Water;
+class Waterfall;
+class WaterBalls;
 
 //--------------------------------------------------------------
 // TitleScene
@@ -22,6 +24,8 @@ class TitleScene : public Scene
 private:
 	Camera* m_Camera = nullptr;    //持ち主は World
 	Water* m_Water = nullptr;      //持ち主は World
+	Waterfall* m_Waterfall = nullptr;  //持ち主は World
+	WaterBalls* m_WaterBalls = nullptr;  //持ち主は World
 	SkyPlate m_Skyplate;
 	Polygon2D m_Logo;              //仮のロゴ（今は Title.png）。ロゴを作ったら差し替える
 
