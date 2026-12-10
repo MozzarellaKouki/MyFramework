@@ -1,6 +1,7 @@
 ﻿
 #include "Engine/Core/main.h"
 #include "Engine/Graphics/renderer.h"
+#include "Engine/Graphics/renderTexture.h"
 #include <io.h>
 
 #include "Engine/Core/debugUtils.h"
@@ -239,6 +240,7 @@ void Renderer::Init()
 
 	m_Device->CreateBuffer(&bufferDesc, NULL, &m_ProjectionBuffer);
 	m_DeviceContext->VSSetConstantBuffers(2, 1, &m_ProjectionBuffer);
+	m_DeviceContext->PSSetConstantBuffers(2, 1, &m_ProjectionBuffer);   //ピクセルシェーダーでも、深度を距離に戻すのに使う（水の境目）
 
 
 	bufferDesc.ByteWidth = sizeof(MATERIAL);
@@ -528,6 +530,8 @@ void Renderer::SetRadialBlur(const RADIAL_BLUR& radialBlur)
 
 void Renderer::SetBackBufferRenderTarget()
 {
+	RenderTexture::ClearActive();   //画面に直接描くので、RenderTexture はもう描画先ではない
+
 	m_DeviceContext->OMSetRenderTargets
 	(
 		1,

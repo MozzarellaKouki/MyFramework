@@ -23,7 +23,8 @@ cbuffer WaterBuffer : register(b10)
     float  RippleFade;          //時間でどれだけ早く消えるか
 
     float  RippleTail;          //先頭から後ろへ、どれだけ早く弱くなるか
-    float3 RipplePadding;       //16 バイトにそろえるための詰め物（使わない）
+    float  ShoreFadeDepth;      //水の深さがこれより浅い所では、波を弱める（岸辺で地面にめり込まないように）
+    float2 RipplePadding;       //16 バイトにそろえるための詰め物（使わない）
 
     //1つ1つの波紋。xy: 中心（ワールドの XZ）, z: 始まった時刻（Time と同じ時計。マイナスなら無し）, w: 強さの倍率
     float4 Ripples[WATER_RIPPLE_COUNT];
@@ -31,6 +32,7 @@ cbuffer WaterBuffer : register(b10)
     float4 WaterColor;          //rgb: 水そのものの色, a: 真上から見た時の不透明度
     float4 SkyHorizon;          //rgb: 映り込む夜空の地平線の色, a: 真上から見た時の映り込みの強さ（フレネルの F0）
     float4 SkyZenith;           //rgb: 映り込む夜空の天頂の色,   a: 星の多さ（0〜1）
+    float4 EdgeFade;            //x: 境目を透明にする距離, y: 泡の幅, z: 泡の濃さ, w: 深度があるか（1 / 0）
 }
 
 

@@ -28,4 +28,8 @@ public:
     HeightFieldData& GetHeightFieldData() { return m_HeightField; }
     const HeightFieldData& GetHeightFieldData() const { return m_HeightField; }
     bool RebuildMesh();
+
+    //ワールドの (x, z) の真下の、地面の高さ（ワールドの y）。地面の外なら false
+    //丸く曲げた地面（circular）にも対応。回転していない地面が前提
+    bool TryGetWorldHeight(float worldX, float worldZ, float& outY) const;
 };

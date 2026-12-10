@@ -12,6 +12,7 @@
 #include "Game/Objects/waterfall.h"
 #include "Game/Objects/waterBalls.h"
 #include "Game/Objects/islandUnderside.h"
+#include "Game/Objects/field.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Terrain/heightFieldData.h"
 #include "Engine/Animation/easing.h"
@@ -82,6 +83,12 @@ void TitleScene::Init()
 	waterConfig.Circular = true;
 	m_Water = m_World.Create<Water>(waterConfig);
 	m_Water->GetTransform()->SetPosition(WaterPosition);
+
+	//水面の各頂点の真下の地面の高さを覚えさせる（岸辺の浅い所で波を弱め、地面にめり込まないように）
+	m_Water->BakeGroundHeights([field](float x, float z, float& outY)
+	{
+		return field->TryGetWorldHeight(x, z, outY);
+	});
 
 	//湖から浮かび上がる水の玉（水の後に作る。水面より下の部分は、水面で隠れる）
 	m_WaterBalls = m_World.Create<WaterBalls>(m_Water);
@@ -292,6 +299,12 @@ void TitleScene::DrawDebugUI()
 		ImGui::DragFloat(U8("輪の間隔"), &water.RippleWavelength, 0.05f, 0.5f, 20.0f);
 		ImGui::DragFloat(U8("消える速さ"), &water.RippleFade, 0.01f, 0.0f, 5.0f);
 		ImGui::DragFloat(U8("後ろの弱まり"), &water.RippleTail, 0.005f, 0.0f, 2.0f);
+
+		ImGui::SeparatorText(U8("岸辺"));
+		ImGui::DragFloat(U8("波を弱める深さ"), &water.ShoreFadeDepth, 0.05f, 0.01f, 10.0f);
+		ImGui::DragFloat(U8("境目のぼかし"), &water.EdgeFadeDistance, 0.01f, 0.01f, 5.0f);
+		ImGui::DragFloat(U8("泡の幅"), &water.FoamWidth, 0.01f, 0.01f, 5.0f);
+		ImGui::SliderFloat(U8("泡の濃さ"), &water.FoamStrength, 0.0f, 1.0f);
 
 		ImGui::SeparatorText(U8("色"));
 		ImGui::ColorEdit3(U8("水の色"), &water.WaterColor.x);

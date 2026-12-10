@@ -8,6 +8,7 @@ namespace
 {
     constexpr UINT WaterBufferSlot = 10;   //waterCommon.hlsl の register(b10)
     constexpr UINT BallBufferSlot = 11;    //waterBallVS.hlsl の register(b11)
+    constexpr UINT SceneDepthSlot = 1;     //waterPS.hlsl の register(t1)
 
     //シェーダーの cbuffer WaterBuffer と、並び・大きさを1バイトもずらさずにそろえる
     //（GPU は 16 バイト単位で読むので、float4 1つ分ずつ区切って並べる）
@@ -25,13 +26,15 @@ namespace
         float RippleFade;
 
         float RippleTail;
-        DirectX::XMFLOAT3 RipplePadding;
+        float ShoreFadeDepth;
+        DirectX::XMFLOAT2 RipplePadding;
 
         DirectX::XMFLOAT4 Ripples[WaterRipple::MaxCount];   //中心x, 中心z, 始まった時刻, 強さの倍率
 
         DirectX::XMFLOAT4 WaterColor;    //rgb + 不透明度
         DirectX::XMFLOAT4 SkyHorizon;    //rgb + 映り込みの強さ
         DirectX::XMFLOAT4 SkyZenith;     //rgb + 星の多さ
+        DirectX::XMFLOAT4 EdgeFade;      //境目を透明にする距離, 泡の幅, 泡の濃さ, 深度があるか（1 / 0）
     };
     static_assert(sizeof(WaterConstants) % 16 == 0, "定数バッファは 16 バイトの倍数にすること");
     static_assert(WaterSettings::WaveCount == 3, "waterCommon.hlsl の WATER_WAVE_COUNT も変えること");
@@ -164,6 +167,7 @@ void WaterMaterial::BindCommon(float time, const Vector3& cameraPosition, const 
     constants.RippleWavelength = (s.RippleWavelength > 0.1f) ? s.RippleWavelength : 0.1f;
     constants.RippleFade = s.RippleFade;
     constants.RippleTail = s.RippleTail;
+    constants.ShoreFadeDepth = (s.ShoreFadeDepth > 0.01f) ? s.ShoreFadeDepth : 0.01f;   //0 で割らないように
 
     for (int i = 0; i < WaterRipple::MaxCount; ++i)
     {
@@ -175,6 +179,11 @@ void WaterMaterial::BindCommon(float time, const Vector3& cameraPosition, const 
     constants.WaterColor = { s.WaterColor.x, s.WaterColor.y, s.WaterColor.z, s.BaseAlpha };
     constants.SkyHorizon = { s.SkyHorizon.x, s.SkyHorizon.y, s.SkyHorizon.z, s.ReflectStrength };
     constants.SkyZenith = { s.SkyZenith.x, s.SkyZenith.y, s.SkyZenith.z, s.StarDensity };
+    constants.EdgeFade = {
+        (s.EdgeFadeDistance > 0.01f) ? s.EdgeFadeDistance : 0.01f,   //0 で割らないように
+        (s.FoamWidth > 0.01f) ? s.FoamWidth : 0.01f,
+        s.FoamStrength,
+        m_SceneDepth ? 1.0f : 0.0f };
 
     ID3D11DeviceContext* context = Renderer::GetDeviceContext();
     context->UpdateSubresource(m_WaterBuffer, 0, nullptr, &constants, 0, 0);
@@ -182,6 +191,7 @@ void WaterMaterial::BindCommon(float time, const Vector3& cameraPosition, const 
     context->PSSetShader(m_PixelShader, nullptr, 0);
     context->VSSetConstantBuffers(WaterBufferSlot, 1, &m_WaterBuffer);
     context->PSSetConstantBuffers(WaterBufferSlot, 1, &m_WaterBuffer);
+    context->PSSetShaderResources(SceneDepthSlot, 1, &m_SceneDepth);
 
     Renderer::SetBlendMode(BlendMode::Alpha);
 }

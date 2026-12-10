@@ -4,8 +4,25 @@
 // ・水面には「本当の空」ではなく「夜空」を映す（奇妙な演出）
 //   夜空は画像を使わず、ここで計算して描く（グラデーション + 星雲 + またたく星）
 // ・フレネル: 浅い角度で見るほど、よく映り込む（真上からだと水の色が見える）
+// ・境目（Depth Fade）: 水の後ろにある地面までの距離が近い所ほど透明にし、泡を足す
 //--------------------------------------------------------------
 #include "waterCommon.hlsl"
+
+//水より先に描いたもの（地面など）の深度（0〜1）。RenderTexture::CaptureDepth の写し
+Texture2D<float> SceneDepth : register(t1);
+
+
+//--- 深度（0〜1）→ カメラからの距離 ---------------------------------
+// 深度バッファの値は距離そのものではなく、近くほど細かく記録された 0〜1 の値。
+// 透視投影（XMMatrixPerspectiveFovLH）では、カメラからの奥行き z に対して
+//   深度 d = P33 + P43 / z          （P33, P43 はプロジェクション行列の成分）
+// なので、z について解くと
+//   d - P33 = P43 / z   →   z = P43 / (d - P33)
+// （Projection はシェーダーに渡す前に転置されているので、._33 / ._43 が数学の P33 / P43 と同じ）
+float DepthToViewZ(float depth)
+{
+    return Projection._43 / (depth - Projection._33);
+}
 
 
 //--- 乱数（同じ入力なら、いつも同じ 0〜1 を返す） ------------------
@@ -95,4 +112,26 @@ void main(in WATER_PS_IN In, out float4 outColor : SV_Target)
     //映り込みが強い所ほど、色は夜空に、不透明度は 1 に近づく
     outColor.rgb = lerp(WaterColor.rgb, sky, fresnel);
     outColor.a = lerp(WaterColor.a, 1.0f, fresnel);
+
+    //--- 境目（Depth Fade） -------------------------------------------
+    // 同じピクセルの「水までの距離」と「その奥の地面までの距離」を比べる。
+    //   厚み = 地面までの距離 - 水までの距離    （視線の方向に見た、水の厚み）
+    // 厚みが小さい所 = 地面のすぐ上 = 境目。そこだけ透明にし、白っぽい泡を足す
+    if (EdgeFade.w > 0.5f)
+    {
+        //In.Position.xy はこのピクセルの画面上の位置（ピクセル単位）、z はこのピクセルの深度
+        const float groundZ = DepthToViewZ(SceneDepth.Load(int3(In.Position.xy, 0)));
+        const float waterZ = DepthToViewZ(In.Position.z);
+        const float thickness = max(groundZ - waterZ, 0.0f);
+
+        //泡: 境目で 1、FoamWidth 離れると 0。ゆっくり揺らして、止まった線に見えないようにする
+        const float foamBase = 1.0f - saturate(thickness / EdgeFade.y);
+        const float foamWave = 0.7f + 0.3f * sin(Time * 1.7f + In.WorldPosition.x * 1.3f + In.WorldPosition.z * 1.1f);
+        const float foam = foamBase * foamBase * foamWave * EdgeFade.z;   //2乗して、境目の近くだけ濃くする
+        outColor.rgb = lerp(outColor.rgb, float3(0.85f, 0.88f, 1.0f), foam);
+        outColor.a = max(outColor.a, foam);
+
+        //透明に: 境目で 0、EdgeFadeDistance 離れると 1
+        outColor.a *= saturate(thickness / EdgeFade.x);
+    }
 }

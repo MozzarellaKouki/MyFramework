@@ -107,6 +107,25 @@ void main(in VS_IN In, out WATER_PS_IN Out)
     for (int j = 0; j < WATER_RIPPLE_COUNT; ++j)
         AddRipple(Ripples[j], worldPosition.xz, height, slope);
 
+    //--- 岸辺で波を弱める -------------------------------------------
+    // 頂点カラーの r に「真下の地面の高さ」が入っている（Water::BakeGroundHeights）
+    //   深さ   d = 静かな水面の高さ - 地面の高さ
+    //   弱め方 s = saturate(d / ShoreFadeDepth)   （深い所で 1、岸に近づくと 0 へ、陸の上はずっと 0）
+    // 波の高さと傾きに s を掛ける。
+    //
+    // 谷が地面より下に出ないか（地面が見えないか）の確かめ:
+    //   谷の一番低い所 = 水面 - (波の高さの合計 A) · s = 水面 - A · d / F
+    //   これが地面（= 水面 - d）より上にあればよい:  A · d / F < d  →  A < F
+    //   つまり ShoreFadeDepth を「波の高さの合計」より大きくしておけば、岸辺で穴が開かない
+    //
+    // 本当は s も場所で変わるので、傾きには h · ∂s/∂x の分も足すべきだが、
+    // s はゆっくり変わるので省いている（見た目ではほぼ分からない）
+    const float groundY = In.Diffuse.x;
+    const float depth = worldPosition.y - groundY;
+    const float shore = saturate(depth / ShoreFadeDepth);
+    height *= shore;
+    slope *= shore;
+
     worldPosition.y += height;
 
     Out.WorldPosition = worldPosition.xyz;

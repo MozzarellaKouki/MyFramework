@@ -73,6 +73,15 @@ struct WaterSettings
     float RippleFade = 0.5f;
     float RippleTail = 0.12f;
 
+    //岸辺: 水の深さがこれより浅い所で波を弱める（ワールドの単位）
+    //波の高さの合計（今は 0.35 + 0.20 + 0.08 + 波紋）より大きくしておくと、岸辺で地面が見える穴が開かない
+    float ShoreFadeDepth = 2.0f;
+
+    //水と地面の境目（深度を使う。SetSceneDepth で深度が渡された時だけ効く）
+    float EdgeFadeDistance = 0.6f;   //境目からこの距離までを、だんだん透明にする（ふんわりした境目）
+    float FoamWidth = 1.2f;          //境目からこの距離までに、泡（白っぽい帯）を出す
+    float FoamStrength = 0.45f;      //泡の濃さ（0 で泡なし）
+
     //色
     DirectX::XMFLOAT3 WaterColor = { 0.02f, 0.10f, 0.16f };   //深い青緑
     float BaseAlpha = 0.65f;                                   //真上から見た時の不透明度
@@ -100,6 +109,10 @@ public:
     WaterSettings& GetSettings() { return m_Settings; }
     const WaterSettings& GetSettings() const { return m_Settings; }
 
+    //水より先に描いたもの（地面など）の深度。毎フレーム、水を描く前に渡す（RenderTexture::CaptureDepth）
+    //nullptr なら境目のなじませ・泡は使わない。持ち主は RenderTexture（ここでは Release しない）
+    void SetSceneDepth(ID3D11ShaderResourceView* depth) { m_SceneDepth = depth; }
+
 private:
     //水面と玉で共通の部分（b10 の中身・ピクセルシェーダー・半透明）
     void BindCommon(float time, const Vector3& cameraPosition, const WaterRipple* ripples) const;
@@ -112,6 +125,7 @@ private:
 
     ID3D11Buffer* m_WaterBuffer = nullptr;   //b10: 時刻・波・波紋・色
     ID3D11Buffer* m_BallBuffer = nullptr;    //b11: 玉の形
+    ID3D11ShaderResourceView* m_SceneDepth = nullptr;   //t1: 先に描いたものの深度（借りているだけ）
 
     WaterSettings m_Settings;
 };

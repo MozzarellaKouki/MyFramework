@@ -4,6 +4,7 @@
 #include "Engine/Graphics/meshBuilder.h"
 #include "Engine/Graphics/camera.h"
 #include "Engine/Graphics/renderer.h"
+#include "Engine/Graphics/renderTexture.h"
 #include "Engine/Scene/world.h"
 #include "Engine/Terrain/squareToDisc.h"
 
@@ -23,23 +24,11 @@ void Water::Init()
     if (m_Initialized)
         return;
 
-    //高さが全部 0 のマス目 = 平らな板（地形と同じ作り方を借りる）
-    const int segments = m_Config.Segments;
-    const std::vector<float> flat((segments + 1) * (segments + 1), 0.0f);
-
     MeshData meshData;
-    if (!MeshBuilder::CreateHeightField(segments, segments, m_Config.Width, m_Config.Depth, flat, meshData))
+    if (!BuildMeshData(meshData))
     {
         MessageBox(nullptr, "Water mesh generation failed.", "Error", MB_OK);
         return;
-    }
-
-    //丸い水面: 地面と同じ式で、マス目を円の中へ寄せる
-    //（法線は頂点シェーダーが波から計算するので、ここでは直さなくてよい）
-    if (m_Config.Circular)
-    {
-        for (VERTEX_3D& vertex : meshData.vertices)
-            SquareToDisc(vertex.Position.x, vertex.Position.z, m_Config.Width * 0.5f, m_Config.Depth * 0.5f);
     }
 
     m_Mesh = std::make_unique<Mesh>();
@@ -79,6 +68,11 @@ void Water::Draw()
     if (!camera)
         return;
 
+    //水を描く直前に、ここまでに描いた地面などの深度を写し取る（境目をなじませるのに使う）
+    //水の玉も同じ材質を使うので、この写しを使い回す
+    RenderTexture* target = RenderTexture::GetActive();
+    m_Material.SetSceneDepth(target ? target->CaptureDepth() : nullptr);
+
     Renderer::SetWorldMatrix(GetTransform()->GetWorldMatrix());
     m_Material.BindSurface(m_Time, camera->GetTransform()->GetPosition(), m_Ripples);
     m_Mesh->Draw();
@@ -104,4 +98,63 @@ void Water::StartRipple(float worldX, float worldZ, float strength)
     ripple.Strength = strength;
 
     m_NextRipple = (m_NextRipple + 1) % WaterRipple::MaxCount;
+}
+
+
+namespace
+{
+    //地面の高さが分からない頂点に入れる値（「とても深い」= 波を弱めない）
+    constexpr float NoGround = -10000.0f;
+}
+
+
+bool Water::BuildMeshData(MeshData& output) const
+{
+    //高さが全部 0 のマス目 = 平らな板（地形と同じ作り方を借りる）
+    const int segments = m_Config.Segments;
+    const std::vector<float> flat((segments + 1) * (segments + 1), 0.0f);
+
+    if (!MeshBuilder::CreateHeightField(segments, segments, m_Config.Width, m_Config.Depth, flat, output))
+        return false;
+
+    for (VERTEX_3D& vertex : output.vertices)
+    {
+        //丸い水面: 地面と同じ式で、マス目を円の中へ寄せる
+        //（法線は頂点シェーダーが波から計算するので、ここでは直さなくてよい）
+        if (m_Config.Circular)
+            SquareToDisc(vertex.Position.x, vertex.Position.z, m_Config.Width * 0.5f, m_Config.Depth * 0.5f);
+
+        //頂点カラーの r を「真下の地面の高さ（ワールドの y）」として使う（水面は色を頂点から取らないので空いている）
+        vertex.Diffuse.x = NoGround;
+    }
+    return true;
+}
+
+
+void Water::BakeGroundHeights(const GroundHeightFunction& groundHeight)
+{
+    if (!m_Initialized || !groundHeight)
+        return;
+
+    MeshData meshData;
+    if (!BuildMeshData(meshData))
+        return;
+
+    //板の上の位置 → ワールドの位置（水面の行列をかける）
+    const DirectX::XMMATRIX world = GetTransform()->GetWorldMatrix();
+
+    for (VERTEX_3D& vertex : meshData.vertices)
+    {
+        const DirectX::XMVECTOR local = DirectX::XMLoadFloat3(&vertex.Position);
+        DirectX::XMFLOAT3 worldPosition;
+        DirectX::XMStoreFloat3(&worldPosition, DirectX::XMVector3TransformCoord(local, world));
+
+        float groundY = 0.0f;
+        if (groundHeight(worldPosition.x, worldPosition.z, groundY))
+            vertex.Diffuse.x = groundY;
+    }
+
+    //頂点が変わったので、GPU の板を作り直す（起動時に1回だけなので、作り直しでも重くない）
+    if (!m_Mesh->Create(meshData.vertices, meshData.indices))
+        MessageBox(nullptr, "Water mesh re-creation failed.", "Error", MB_OK);
 }
