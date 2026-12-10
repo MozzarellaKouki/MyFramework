@@ -90,50 +90,7 @@ bool MeshBuilder::CreateHeightField(
         }
     }
 
-    for (size_t i = 0; i < generated.indices.size(); i += 3)
-    {
-        VERTEX_3D& a = generated.vertices[generated.indices[i]];
-        VERTEX_3D& b = generated.vertices[generated.indices[i + 1]];
-        VERTEX_3D& c = generated.vertices[generated.indices[i + 2]];
-
-        const float abX = b.Position.x - a.Position.x;
-        const float abY = b.Position.y - a.Position.y;
-        const float abZ = b.Position.z - a.Position.z;
-        const float acX = c.Position.x - a.Position.x;
-        const float acY = c.Position.y - a.Position.y;
-        const float acZ = c.Position.z - a.Position.z;
-
-        const float normalX = abY * acZ - abZ * acY;
-        const float normalY = abZ * acX - abX * acZ;
-        const float normalZ = abX * acY - abY * acX;
-
-        for (size_t corner = 0; corner < 3; ++corner)
-        {
-            VERTEX_3D& vertex = generated.vertices[generated.indices[i + corner]];
-            vertex.Normal.x += normalX;
-            vertex.Normal.y += normalY;
-            vertex.Normal.z += normalZ;
-        }
-    }
-
-    for (VERTEX_3D& vertex : generated.vertices)
-    {
-        const float length = std::sqrt(
-            vertex.Normal.x * vertex.Normal.x +
-            vertex.Normal.y * vertex.Normal.y +
-            vertex.Normal.z * vertex.Normal.z);
-
-        if (length > 0.0f)
-        {
-            vertex.Normal.x /= length;
-            vertex.Normal.y /= length;
-            vertex.Normal.z /= length;
-        }
-        else
-        {
-            vertex.Normal = DirectX::XMFLOAT3(0.0f, 1.0f, 0.0f);
-        }
-    }
+    RecalculateNormals(generated);
 
     output = std::move(generated);
     return true;
@@ -225,4 +182,58 @@ bool MeshBuilder::CreateSubdividedCube(int segments, MeshData& output)
 
     output = std::move(generated);
     return true;
+}
+
+
+void MeshBuilder::RecalculateNormals(MeshData& mesh)
+{
+    for (VERTEX_3D& vertex : mesh.vertices)
+        vertex.Normal = DirectX::XMFLOAT3(0.0f, 0.0f, 0.0f);
+
+    //三角形ごとの面の向き cross(b - a, c - a) を、3つの頂点に足していく
+    //（長さ = 三角形の面積の2倍なので、大きい三角形ほど強く効く）
+    for (size_t i = 0; i + 2 < mesh.indices.size(); i += 3)
+    {
+        VERTEX_3D& a = mesh.vertices[mesh.indices[i]];
+        VERTEX_3D& b = mesh.vertices[mesh.indices[i + 1]];
+        VERTEX_3D& c = mesh.vertices[mesh.indices[i + 2]];
+
+        const float abX = b.Position.x - a.Position.x;
+        const float abY = b.Position.y - a.Position.y;
+        const float abZ = b.Position.z - a.Position.z;
+        const float acX = c.Position.x - a.Position.x;
+        const float acY = c.Position.y - a.Position.y;
+        const float acZ = c.Position.z - a.Position.z;
+
+        const float normalX = abY * acZ - abZ * acY;
+        const float normalY = abZ * acX - abX * acZ;
+        const float normalZ = abX * acY - abY * acX;
+
+        for (size_t corner = 0; corner < 3; ++corner)
+        {
+            VERTEX_3D& vertex = mesh.vertices[mesh.indices[i + corner]];
+            vertex.Normal.x += normalX;
+            vertex.Normal.y += normalY;
+            vertex.Normal.z += normalZ;
+        }
+    }
+
+    for (VERTEX_3D& vertex : mesh.vertices)
+    {
+        const float length = std::sqrt(
+            vertex.Normal.x * vertex.Normal.x +
+            vertex.Normal.y * vertex.Normal.y +
+            vertex.Normal.z * vertex.Normal.z);
+
+        if (length > 0.0f)
+        {
+            vertex.Normal.x /= length;
+            vertex.Normal.y /= length;
+            vertex.Normal.z /= length;
+        }
+        else
+        {
+            vertex.Normal = DirectX::XMFLOAT3(0.0f, 1.0f, 0.0f);
+        }
+    }
 }

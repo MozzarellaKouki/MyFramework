@@ -5,6 +5,7 @@
 #include "Engine/Graphics/camera.h"
 #include "Engine/Graphics/renderer.h"
 #include "Engine/Scene/world.h"
+#include "Engine/Terrain/squareToDisc.h"
 
 #include <vector>
 
@@ -31,6 +32,14 @@ void Water::Init()
     {
         MessageBox(nullptr, "Water mesh generation failed.", "Error", MB_OK);
         return;
+    }
+
+    //丸い水面: 地面と同じ式で、マス目を円の中へ寄せる
+    //（法線は頂点シェーダーが波から計算するので、ここでは直さなくてよい）
+    if (m_Config.Circular)
+    {
+        for (VERTEX_3D& vertex : meshData.vertices)
+            SquareToDisc(vertex.Position.x, vertex.Position.z, m_Config.Width * 0.5f, m_Config.Depth * 0.5f);
     }
 
     m_Mesh = std::make_unique<Mesh>();

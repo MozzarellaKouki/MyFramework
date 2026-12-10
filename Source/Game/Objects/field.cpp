@@ -8,6 +8,7 @@
 #include "Engine/Object/transform.h"
 #include "Engine/Resource/resourceManager.h"
 #include "Engine/Graphics/texture.h"
+#include "Engine/Terrain/squareToDisc.h"
 
 #include <utility>
 #include <cmath>
@@ -107,6 +108,15 @@ bool Field::RebuildMesh()
         meshData))
     {
         return false;
+    }
+
+    //丸い地面: マス目の頂点を円の中へ寄せる。坂の向きが変わるので、法線も計算し直す
+    if (config.circular)
+    {
+        for (VERTEX_3D& vertex : meshData.vertices)
+            SquareToDisc(vertex.Position.x, vertex.Position.z, config.width * 0.5f, config.depth * 0.5f);
+
+        MeshBuilder::RecalculateNormals(meshData);
     }
 
     if (!m_Mesh)

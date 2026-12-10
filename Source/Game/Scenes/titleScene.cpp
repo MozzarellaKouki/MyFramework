@@ -11,6 +11,7 @@
 #include "Game/Objects/water.h"
 #include "Game/Objects/waterfall.h"
 #include "Game/Objects/waterBalls.h"
+#include "Game/Objects/islandUnderside.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Terrain/heightFieldData.h"
 #include "Engine/Animation/easing.h"
@@ -48,6 +49,8 @@ namespace
 	const Vector3 FieldCenter = { 0.0f, 0.0f, 5.0f };      //フィールド（field.cpp）の中心
 	const Vector3 WaterPosition = { 0.0f, -1.5f, 5.0f };   //フィールドと同じ中心（z = 5）
 	const Vector3 LakeCenter = { 2.5f, 0.0f, 7.5f };       //くぼみの真ん中。ロゴが出る時、ここから波紋が広がる
+
+	constexpr bool EnableWaterfall = false;   //地面の端からこぼれる水（D）。丸い島に合わせるまでオフ
 }
 
 
@@ -65,13 +68,18 @@ void TitleScene::Init()
 	HeightFieldConfig fieldConfig;
 	fieldConfig.segmentsX = 128;
 	fieldConfig.segmentsZ = 128;
-	GameObjectFactory::CreateField(m_World, fieldConfig);
+	fieldConfig.circular = true;   //丸い島にする（タイトルは歩かないので、当たり判定が四角のままでも困らない）
+	Field* field = GameObjectFactory::CreateField(m_World, fieldConfig);
+
+	//地面の縁から下へ岩を垂らして、空に浮かぶ島にする（地面の位置・大きさに自動で合わせる）
+	m_World.Create<IslandUnderside>(field);
 
 	//水は地面の後に作る（地面の上に半透明で重ねて描くため）
-	//地面（100x100）より少し小さくして、浮いている地面の端から水がはみ出さないようにする
+	//地面（直径 100 の円）より少し小さい円にして、浮いている地面の端から水がはみ出さないようにする
 	Water::Config waterConfig;
 	waterConfig.Width = 90.0f;
 	waterConfig.Depth = 90.0f;
+	waterConfig.Circular = true;
 	m_Water = m_World.Create<Water>(waterConfig);
 	m_Water->GetTransform()->SetPosition(WaterPosition);
 
@@ -80,9 +88,13 @@ void TitleScene::Init()
 	m_WaterBalls->GetTransform()->SetPosition(LakeCenter);
 
 	//地面の4辺からこぼれ落ちて、空へ昇っていく水
-	m_Waterfall = m_World.Create<Waterfall>();
-	m_Waterfall->GetTransform()->SetPosition(FieldCenter);
-	m_Waterfall->Prewarm(8.0f);   //ループで作り直しても、最初から粒が出そろっているように
+	//今はオフ: 粒が「まっすぐな4辺」から出るので、丸い島に合わない（円周から出せるようにしたら戻す）
+	if constexpr (EnableWaterfall)
+	{
+		m_Waterfall = m_World.Create<Waterfall>();
+		m_Waterfall->GetTransform()->SetPosition(FieldCenter);
+		m_Waterfall->Prewarm(8.0f);   //ループで作り直しても、最初から粒が出そろっているように
+	}
 
 	//デバッグ: ロゴを隠して背景（水面など）を確認する
 	DebugCommands::AddTrigger(KK_H, "ロゴの表示を切り替え", [this] { m_ShowLogo = !m_ShowLogo; });
@@ -308,7 +320,7 @@ void TitleScene::DrawDebugUI()
 	}
 
 	//地面の端からこぼれる水
-	if (ImGui::CollapsingHeader(U8("空へ昇る水")))
+	if (m_Waterfall && ImGui::CollapsingHeader(U8("空へ昇る水")))
 	{
 		if (ImGui::Button(U8("こぼす")))
 			m_Waterfall->Play();

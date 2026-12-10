@@ -276,6 +276,9 @@
     <ClInclude Include="Source\Engine\Terrain\heightFieldData.h">
       <Filter>Engine\Terrain</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Engine\Terrain\squareToDisc.h">
+      <Filter>Engine\Terrain</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Engine\Terrain\heightFieldSurfaceComponent.h">
       <Filter>Engine\Terrain</Filter>
     </ClInclude>
@@ -310,6 +313,9 @@
       <Filter>Game\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game\Objects\waterBalls.h">
+      <Filter>Game\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Game\Objects\islandUnderside.h">
       <Filter>Game\Objects</Filter>
     </ClInclude>
     <ClInclude Include="Source\Game\Objects\waterfall.h">
@@ -567,6 +573,9 @@
       <Filter>Game\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game\Objects\waterBalls.cpp">
+      <Filter>Game\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Game\Objects\islandUnderside.cpp">
       <Filter>Game\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Source\Game\Objects\waterfall.cpp">

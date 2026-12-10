@@ -9,6 +9,10 @@ struct HeightFieldConfig
     int segmentsZ = 32;
     float width = 2.0f;
     float depth = 2.0f;
+
+    //true にすると、見た目のメッシュを丸く曲げる（SquareToDisc）。
+    //高さのデータと当たり判定はマス目（四角）のまま。曲げた地面の上を歩かせる所では使わないこと
+    bool circular = false;
 };
 
 class HeightFieldData

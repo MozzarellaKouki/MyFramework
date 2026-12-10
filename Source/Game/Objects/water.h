@@ -25,6 +25,7 @@ public:
         float Width = 100.0f;      //板の大きさ（ワールドの単位）
         float Depth = 100.0f;
         int Segments = 160;        //1辺のマスの数。多いほど波がなめらか（頂点は (Segments+1)^2 個）
+        bool Circular = false;     //true なら丸い水面（丸い地面に合わせる時に使う。Width/Depth が直径になる）
     };
 
     explicit Water(const Config& config = {});
