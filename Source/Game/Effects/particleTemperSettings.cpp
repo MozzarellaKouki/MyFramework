@@ -150,3 +150,58 @@ ParticleTemper ParticleTemperSettings::LandingRing()
 
     return t;
 }
+
+
+//蛍の光: 島の上にまばらに漂う、淡いカラフルな光の粒
+ParticleTemper ParticleTemperSettings::Fireflies()
+{
+    ParticleTemper t{};
+
+    t.TexturePath = {};   //画像は使わない（光はシェーダーで描く）
+
+    //数: 寿命の平均（約 9.5 秒）× 1秒に出す数（7）≒ 66 匹が、いつも漂っている
+    t.MinLife = 7.0f;
+    t.MaxLife = 12.0f;
+    t.EmitRate = 7.0f;
+    t.MaxParticles = 80;
+
+    //島（直径 100）の上の空間に散らばる。外側は崖の外の空中まで少しはみ出す
+    t.MinPosition = { -55.0f,  3.0f, -55.0f };
+    t.MaxPosition = {  55.0f, 22.0f,  55.0f };
+
+    //ほとんど流されない。少しだけ上へ昇る
+    t.MinVelocity = { -0.3f, -0.1f, -0.3f };
+    t.MaxVelocity = {  0.3f,  0.4f,  0.3f };
+    t.Acceleration = { 0.0f, 0.0f, 0.0f };
+
+    t.MinStartScale = 3.0f;
+    t.MaxStartScale = 4.5f;
+    t.MinEndScale = 2.2f;
+    t.MaxEndScale = 3.2f;
+
+    //淡いカラフル: 色相はランダム、彩度は低め、明度は高め
+    t.RandomHue = true;
+    t.MinSaturation = 0.4f;
+    t.MaxSaturation = 0.7f;
+    t.MinValue = 0.95f;
+    t.MaxValue = 1.0f;
+
+    //ふわっと現れて、ゆっくり明滅し、ふわっと消える
+    t.FadeInTime = 1.5f;
+    t.FadeOutTime = 2.0f;
+    t.FlickerAmount = 0.85f;
+    t.MinFlickerSpeed = 1.2f;
+    t.MaxFlickerSpeed = 2.5f;
+
+    //ゆらゆら（横に大きく、縦は小さめ）
+    t.WanderAmplitude = { 1.5f, 0.8f, 1.5f };
+    t.MinWanderSpeed = 0.3f;
+    t.MaxWanderSpeed = 1.0f;
+
+    t.Additive = true;
+    t.UseGlowShader = true;
+    t.GlowCoreWhiteness = 0.5f;   //空が明るいので、芯の白さは控えめにして色を残す
+    t.GlowHaloStrength = 1.0f;
+
+    return t;
+}

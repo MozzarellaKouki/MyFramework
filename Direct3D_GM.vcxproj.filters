@@ -658,6 +658,9 @@
     <FxCompile Include="Source\Shaders\waterBallVS.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
+    <FxCompile Include="Source\Shaders\glowParticlePS.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
     <FxCompile Include="Source\Shaders\waterPS.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>

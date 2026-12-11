@@ -40,11 +40,11 @@ void World::Draw()
 
     //半透明描画（アクティブなカメラから遠い順に描く）
     Renderer::SetATCEnable(true);
-    Renderer::SetDepthEnable(false);
+    Renderer::SetDepthWriteEnable(false);
 
     m_Transparent.Draw(m_ActiveCamera);
 
-    Renderer::SetDepthEnable(true);
+    Renderer::SetDepthWriteEnable(true);
     Renderer::SetATCEnable(false);
 }
 

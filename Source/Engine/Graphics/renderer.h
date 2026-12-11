@@ -123,7 +123,7 @@ public:
 	static void Begin();
 	static void End();
 
-	static void SetDepthEnable(bool Enable);
+	static void SetDepthWriteEnable(bool Enable);
 	static void SetBlendMode(BlendMode mode);
 	static void SetATCEnable(bool Enable);
 	static void SetWorldViewProjection2D();

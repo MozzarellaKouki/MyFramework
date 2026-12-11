@@ -11,6 +11,7 @@ class Camera;
 class Water;
 class Waterfall;
 class WaterBalls;
+class ParticleEmitterComponent;
 
 //--------------------------------------------------------------
 // TitleScene
@@ -26,6 +27,7 @@ private:
 	Water* m_Water = nullptr;      //持ち主は World
 	Waterfall* m_Waterfall = nullptr;  //持ち主は World
 	WaterBalls* m_WaterBalls = nullptr;  //持ち主は World
+	ParticleEmitterComponent* m_Fireflies = nullptr;  //蛍の光。持ち主は World（のオブジェクト）
 	SkyPlate m_Skyplate;
 	Polygon2D m_Logo;              //仮のロゴ（今は Title.png）。ロゴを作ったら差し替える
 

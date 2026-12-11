@@ -359,7 +359,7 @@ void Renderer::End()
 
 
 
-void Renderer::SetDepthEnable( bool Enable )
+void Renderer::SetDepthWriteEnable( bool Enable )
 {
 	if( Enable )
 		m_DeviceContext->OMSetDepthStencilState( m_DepthStateEnable, NULL );

@@ -17,6 +17,9 @@ private:
 
 	VERTEX_3D m_Vertices[4];
 
+	DirectX::XMFLOAT4 m_Color = { 1.0f, 1.0f, 1.0f, 1.0f };   //画像に掛ける色（マテリアルの Diffuse）
+	ID3D11PixelShader* m_PixelShaderOverride = nullptr;       //借り物。nullptr なら自分のシェーダーで描く
+
 
 public:
 	void Init();
@@ -25,6 +28,10 @@ public:
 
 
 	void SetTexture(Handle<Texture> texture) { m_Texture = texture; }
+	void SetColor(const DirectX::XMFLOAT4& color) { m_Color = color; }
+
+	//別のピクセルシェーダーで描く（パーティクルの光など）。持ち主は呼んだ側。nullptr で元に戻る
+	void SetPixelShaderOverride(ID3D11PixelShader* shader) { m_PixelShaderOverride = shader; }
 	void SetUV(float u0, float v0, float u1, float v1);
 
 

@@ -13,6 +13,9 @@
 #include "Game/Objects/waterBalls.h"
 #include "Game/Objects/islandUnderside.h"
 #include "Game/Objects/field.h"
+#include "Game/Effects/particleTemperSettings.h"
+#include "Engine/Components/particleEmitterComponent.h"
+#include "Engine/Object/spatialObject.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Terrain/heightFieldData.h"
 #include "Engine/Animation/easing.h"
@@ -93,6 +96,21 @@ void TitleScene::Init()
 	//湖から浮かび上がる水の玉（水の後に作る。水面より下の部分は、水面で隠れる）
 	m_WaterBalls = m_World.Create<WaterBalls>(m_Water);
 	m_WaterBalls->GetTransform()->SetPosition(LakeCenter);
+
+	//島の上を漂う蛍の光
+	{
+		SpatialObject* fireflies = m_World.Create<SpatialObject>();
+		fireflies->GetTransform()->SetPosition(FieldCenter);
+		m_Fireflies = fireflies->AddComponent<ParticleEmitterComponent>();
+		m_Fireflies->Configure(ParticleTemperSettings::Fireflies());
+		m_Fireflies->SetBillboardType(BillboardType::Full);
+		m_Fireflies->Play();
+
+		//見えないところで時間を進めて、最初から蛍が出そろっているようにする（ループで作り直しても同じ）
+		constexpr float step = 1.0f / 30.0f;
+		for (float t = 0.0f; t < 10.0f; t += step)
+			m_Fireflies->Update(step);
+	}
 
 	//地面の4辺からこぼれ落ちて、空へ昇っていく水
 	//今はオフ: 粒が「まっすぐな4辺」から出るので、丸い島に合わない（円周から出せるようにしたら戻す）
@@ -330,6 +348,28 @@ void TitleScene::DrawDebugUI()
 		ImGui::DragFloat(U8("変形の硬さ"), &balls.MorphStiffness, 0.5f, 1.0f, 400.0f);
 		ImGui::DragFloat(U8("変形のブレーキ"), &balls.MorphDamping, 0.05f, 0.0f, 40.0f);
 		ImGui::SliderFloat(U8("ぷるぷる"), &balls.Wobble, 0.0f, 0.3f);
+	}
+
+	//島の上を漂う蛍の光（色・速さ・ゆれ幅は、次に生まれる蛍から効く）
+	if (m_Fireflies && ImGui::CollapsingHeader(U8("蛍の光")))
+	{
+		ParticleTemper& fireflies = m_Fireflies->GetTemper();
+
+		ImGui::SeparatorText(U8("光の形"));
+		ImGui::SliderFloat(U8("芯の大きさ"), &fireflies.GlowCoreRadius, 0.01f, 0.5f);
+		ImGui::SliderFloat(U8("芯の白さ"), &fireflies.GlowCoreWhiteness, 0.0f, 1.0f);
+		ImGui::SliderFloat(U8("輪の明るさ"), &fireflies.GlowHaloStrength, 0.0f, 2.0f);
+		ImGui::SliderFloat(U8("輪の消え方"), &fireflies.GlowHaloFalloff, 1.0f, 20.0f);
+
+		ImGui::SeparatorText(U8("色・明滅"));
+		ImGui::DragFloatRange2(U8("彩度"), &fireflies.MinSaturation, &fireflies.MaxSaturation, 0.01f, 0.0f, 1.0f);
+		ImGui::SliderFloat(U8("明滅の深さ"), &fireflies.FlickerAmount, 0.0f, 1.0f);
+		ImGui::DragFloatRange2(U8("明滅の速さ"), &fireflies.MinFlickerSpeed, &fireflies.MaxFlickerSpeed, 0.05f, 0.0f, 10.0f);
+
+		ImGui::SeparatorText(U8("動き"));
+		ImGui::DragFloat3(U8("ゆれ幅"), &fireflies.WanderAmplitude.x, 0.05f, 0.0f, 10.0f);
+		ImGui::DragFloatRange2(U8("ゆれの速さ"), &fireflies.MinWanderSpeed, &fireflies.MaxWanderSpeed, 0.02f, 0.0f, 5.0f);
+		ImGui::DragFloatRange2(U8("大きさ（始め）"), &fireflies.MinStartScale, &fireflies.MaxStartScale, 0.05f, 0.1f, 10.0f);
 	}
 
 	//地面の端からこぼれる水

@@ -32,7 +32,17 @@ private:
     bool m_Playing = false;
     float m_PlayTimer = 0.0f;
 
+    //光の粒のシェーダー（Temper.UseGlowShader の時だけ作る）
+    ID3D11PixelShader* m_GlowPixelShader = nullptr;
+    ID3D11Buffer* m_GlowBuffer = nullptr;   //glowParticlePS.hlsl の b12
+    void CreateGlowResources();
+    void ReleaseGlowResources();
+    void BindGlow();
+
 public:
+
+    //動いている最中に調整する用（ImGui など）。色・速さなど「生まれる時に決まる値」は、次に生まれる粒から効く
+    ParticleTemper& GetTemper() { return m_Temper; }
 
     void SetBillboardType(BillboardType type)
     {

@@ -66,7 +66,7 @@ void Polygon3D::Draw()
 
 	//シェーダー設定
 	Renderer::GetDeviceContext()->VSSetShader(m_VertexShader, NULL, 0);
-	Renderer::GetDeviceContext()->PSSetShader(m_PixelShader, NULL, 0);
+	Renderer::GetDeviceContext()->PSSetShader(m_PixelShaderOverride ? m_PixelShaderOverride : m_PixelShader, NULL, 0);
 
 	//テクスチャ取得
 	const Texture* texture = ResourceManager::Get(m_Texture);
@@ -74,7 +74,7 @@ void Polygon3D::Draw()
 
 	//マテリアル設定
 	MATERIAL material{};
-	material.Diffuse = { 1.0f, 1.0f, 1.0f, 1.0f };
+	material.Diffuse = m_Color;
 	material.TextureEnable = (srv != nullptr);
 	Renderer::SetMaterial(material);
 
@@ -94,9 +94,9 @@ void Polygon3D::Draw()
 
 
 	//ポリゴン描写
-	Renderer::SetDepthEnable(false);
+	Renderer::SetDepthWriteEnable(false);
 	Renderer::GetDeviceContext()->Draw(4, 0);
-	Renderer::SetDepthEnable(true);
+	Renderer::SetDepthWriteEnable(true);
 
 }
 
