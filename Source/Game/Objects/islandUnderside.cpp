@@ -120,6 +120,20 @@ void IslandUnderside::Uninit()
 bool IslandUnderside::BuildMesh(MeshData& output) const
 {
     const Config& c = m_Config;
+
+    //高さによる色: 上（t = 0）は TopColor、下（t = 1）へ行くほど BottomColor に近づく
+    //  混ぜ具合 = t^DarkenCurve。DarkenCurve < 1 だと、上のほうから早めに暗くなり始める
+    //  （例 0.8: t = 0.25 → 0.33, 0.5 → 0.57。真っすぐ混ぜるより少し早い）
+    auto HeightColor = [&c](float t)
+    {
+        const float k = std::pow(t, c.DarkenCurve);
+        return DirectX::XMFLOAT4(
+            c.TopColor.x + (c.BottomColor.x - c.TopColor.x) * k,
+            c.TopColor.y + (c.BottomColor.y - c.TopColor.y) * k,
+            c.TopColor.z + (c.BottomColor.z - c.TopColor.z) * k,
+            1.0f);
+    };
+
     const HeightFieldData& heightField = m_Field->GetHeightFieldData();
     const HeightFieldConfig& fc = heightField.GetConfig();
     const std::vector<float>& heights = heightField.GetHeights();
@@ -196,7 +210,7 @@ bool IslandUnderside::BuildMesh(MeshData& output) const
                 edgeY + (-c.Depth - edgeY) * t,
                 horizontalZ * scale);
             vertex.Normal = DirectX::XMFLOAT3(0.0f, 0.0f, 0.0f);
-            vertex.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+            vertex.Diffuse = HeightColor(t);
             vertex.TexCoord = DirectX::XMFLOAT2(
                 MirrorRepeat(c.TextureRepeatU * i / loopCount),
                 MirrorRepeat(c.TextureRepeatV * t));
@@ -210,7 +224,7 @@ bool IslandUnderside::BuildMesh(MeshData& output) const
         VERTEX_3D vertex{};
         vertex.Position = DirectX::XMFLOAT3(0.0f, -c.Depth, 0.0f);
         vertex.Normal = DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f);
-        vertex.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+        vertex.Diffuse = HeightColor(1.0f);
         vertex.TexCoord = DirectX::XMFLOAT2(0.5f, MirrorRepeat(c.TextureRepeatV));
         generated.vertices.push_back(vertex);
     }
@@ -295,6 +309,23 @@ bool IslandUnderside::BuildMesh(MeshData& output) const
             n = DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f);
         else
             n = DirectX::XMFLOAT3(n.x / length, n.y / length, n.z / length);
+    }
+
+    //--- 5. 光の当たり方を、頂点カラーに焼き込む ---------------------------
+    //  地面のシェーダー（unlitTexture）は光を計算しないので、ここで1回だけ計算して色に掛けておく。
+    //  明るさ = Ambient + (1 - Ambient) · max(0, N・(-L))
+    //    N・(-L) = 面の向きと「光が来る向き」の内積。正面から光を受けると 1、横だと 0、裏だとマイナス
+    //    マイナス（光の裏）は 0 にして、Ambient の明るさだけ残す（真っ黒にはしない）
+    const DirectX::XMVECTOR toLight = DirectX::XMVector3Normalize(
+        DirectX::XMVectorNegate(DirectX::XMLoadFloat3(&c.LightDirection)));
+
+    for (VERTEX_3D& vertex : generated.vertices)
+    {
+        const float facing = DirectX::XMVectorGetX(DirectX::XMVector3Dot(DirectX::XMLoadFloat3(&vertex.Normal), toLight));
+        const float light = c.Ambient + (1.0f - c.Ambient) * std::max(facing, 0.0f);
+        vertex.Diffuse.x *= light;
+        vertex.Diffuse.y *= light;
+        vertex.Diffuse.z *= light;
     }
 
     output = std::move(generated);
