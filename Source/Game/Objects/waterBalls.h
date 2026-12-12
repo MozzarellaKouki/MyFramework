@@ -61,6 +61,10 @@ public:
     //全部の玉の形を、今すぐ切り替える（確認用）
     void ToggleAllShapes();
 
+    //全部の玉を、重力で湖へ落とす（ゲームスタートの演出）。水面に入る時に波紋を立てて、沈んで消える
+    //一度呼ぶと元には戻らない（シーンを作り直すまで）
+    void DropAll();
+
 private:
     struct Ball
     {
@@ -83,7 +87,15 @@ private:
         float WaitTime = 0.0f;     //0 より大きい間は、まだ生まれていない（待っている）
         bool Breached = false;     //水面を抜けたか（波紋を出したか）
         bool Leaving = false;      //しぼんで消えている途中か
+
+        //DropAll の後: 重力で湖へ落ちる
+        float FallDelay = 0.0f;    //落ち始めるまでの秒数（玉ごとにずらして、パラパラッと落とす）
+        float FallSpeed = 0.0f;    //下向きの速さ
+        bool Splashed = false;     //落ちて水面に入ったか（波紋を出したか）
+        bool Sunk = false;         //沈みきって、もう描かない
     };
+
+    void UpdateDropping(Ball& ball, float dt, float surface);
 
     //玉を生まれ直させる。startHeight は水面からの高さ（マイナスなら、玉がまるごと沈む深さ）
     //最初だけ startHeight をプラスにして、空のあちこちに散らばらせる
@@ -96,4 +108,5 @@ private:
     std::unique_ptr<Mesh> m_Mesh;
     std::vector<Ball> m_Balls;
     bool m_Initialized = false;
+    bool m_Dropping = false;    //DropAll の後（もう昇らない・生まれ直さない）
 };

@@ -36,7 +36,7 @@ private:
 	CameraPath m_IntroPath;        //導入でカメラがなぞる道
 	Timeline m_Timeline;
 	float m_IdleTime = 0.0f;       //導入の後、カメラが漂い始めてからの秒数
-	bool m_Leaving = false;        //シーン切り替えを頼んだ後は、もう何もしない
+	bool m_Leaving = false;        //シーン切り替えを頼んだ後（暗くなる間も背景は動くが、台本と入力は止める）
 	bool m_ShowLogo = true;        //デバッグ用（H キーで切り替え）
 
 	Spring m_LogoScaleSpringX;      //ロゴのバネで弾む演出用
@@ -61,6 +61,13 @@ private:
 		DirectX::XMFLOAT4 BaseColor = { 1.0f, 1.0f, 1.0f, 1.0f };
 	};
 	std::vector<TintTarget> m_GroundTints;
+
+	//--- ゲームスタート（退場）の演出 ---
+	Timeline m_ExitTimeline;        //決定キーを押してから使う、退場だけの台本
+	bool m_Exiting = false;         //退場の演出中か
+	float m_ExitStartY = 0.0f;      //落ち始める時のロゴの y（定位置。ここから跳ねて落ちる）
+	bool m_ExitRequested = false;   //ロゴが降りてくる途中で押された（着いたら退場を始める）
+	void StartExit();
 
 	void AddGroundTint(MeshRendererComponent* renderer);
 	void ApplyDayNight(float day);  //空・地面・蛍に、day の明るさを反映する

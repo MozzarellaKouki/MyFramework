@@ -44,6 +44,21 @@ namespace
 	const Vector3 IntroEndPosition = IntroKeys[std::size(IntroKeys) - 1].Position;
 	const Vector3 IntroEndTarget = IntroKeys[std::size(IntroKeys) - 1].Target;
 
+	//--- ゲームスタート（退場）の演出 --------------------------------
+	// ロゴは「小さく跳ねてから、重力でストンと落ちる」。画面の y は下向きがプラス。
+	//   y(t) = y0 + v0·t + ½·g·t²     （v0 はマイナス = 上向きの初速）
+	//   跳ねの頂点: 速さ v0 + g·t = 0 → t = -v0 / g,  その時の高さ = v0² / (2g)
+	// 画面の高さ H に対する割合で決める（画面の大きさが変わっても同じ動きに見えるように）
+	//   跳ねの頂点まで 0.1 秒・跳ねる高さ 0.035H にしたい
+	//   高さ = v0²/(2g) と t = -v0/g から  v0 = -2·高さ / t = -0.7H,  g = -v0 / t = 7H
+	//   画面の外（約 1.05H 下）まで: 1.05H = -0.7H·t + 3.5H·t² → t ≈ 0.66 秒
+	constexpr float ExitHopSpeed = -0.7f;      //× H（1秒あたり）
+	constexpr float ExitGravity = 7.0f;        //× H（1秒あたり、毎秒）
+	constexpr float ExitDuration = 1.6f;       //押してから次の画面へ行くまで（水の玉が着水しきるのを待つ）
+
+	//ロゴが止まる定位置（画面の上から 1/4）。降りてくる演出と、落とす演出の両方で使う
+	float LogoRestY() { return static_cast<float>(Engine::GetScreenHeight() / 4); }
+
 	constexpr float IntroDuration = 8.0f;
 	constexpr float LogoAppearDuration = 1.0f;
 	constexpr float LogoDuration = 3.0f;
@@ -153,6 +168,61 @@ void TitleScene::Init()
 }
 
 
+//--------------------------------------------------------------
+// ゲームスタート: ロゴがストンと落ち、水の玉も湖へ落ちてから、次の画面へ
+//--------------------------------------------------------------
+void TitleScene::StartExit()
+{
+	m_Exiting = true;
+	m_ExitRequested = false;
+
+	//ロゴは定位置から落とす（降りてくる途中で押された時は、着くまで待ってからここに来る）
+	//最後のフレームで t がぴったり 1 にならず少し手前で止まることもあるので、定位置に置き直す
+	m_ExitStartY = LogoRestY();
+	m_Logo.SetPosition(m_Logo.GetPositionX(), m_ExitStartY);
+	m_Logo.SetAlpha(1.0f);
+
+	//着いた瞬間の「つぶれて弾む」演出（ロゴ区間に入った時に始まる）は取り消して、元の大きさから落とす
+	m_LogoScaleSpringX.SetCurrent(1.0f);
+	m_LogoScaleSpringX.SetTarget(1.0f);
+	m_LogoScaleSpringX.SetVelocity(0.0f);
+	m_LogoScaleSpringY.SetCurrent(1.0f);
+	m_LogoScaleSpringY.SetTarget(1.0f);
+	m_LogoScaleSpringY.SetVelocity(0.0f);
+
+	//まだ夜のうちに押されても、朝にする
+	m_DaySpring.SetTarget(1.0f);
+
+	//ロゴと同時に、水の玉も落とす
+	if (m_WaterBalls)
+		m_WaterBalls->DropAll();
+
+	m_ExitTimeline.Add("退場", ExitDuration, [this](float t)
+	{
+		//ふだんの台本を止めているので、カメラの漂いはここで続ける
+		UpdateIdleCamera();
+
+		//経過時間（秒）。t は区間の中の 0〜1 なので、長さを掛けて戻す
+		const float seconds = t * ExitDuration;
+		const float h = static_cast<float>(Engine::GetScreenHeight());
+		const float v0 = ExitHopSpeed * h;
+		const float g = ExitGravity * h;
+
+		//y(t) = y0 + v0·t + ½·g·t²
+		const float y = m_ExitStartY + v0 * seconds + 0.5f * g * seconds * seconds;
+		m_Logo.SetPosition(m_Logo.GetPositionX(), y);
+	});
+
+	//今はタイトルしかないので、次の画面もタイトル（ゲームができたら GameScene に差し替える）
+	//暗くなっていく間も、波・蛍・カメラは動き続ける（KeepUpdating）
+	m_ExitTimeline.OnFinished([this]
+	{
+		m_Leaving = true;
+		SceneManager::ChangeScene(std::make_unique<TitleScene>(), FadeUpdate::KeepUpdating);
+	});
+}
+
+
 void TitleScene::AddGroundTint(MeshRendererComponent* renderer)
 {
 	if (!renderer)
@@ -218,7 +288,7 @@ void TitleScene::BuildTimeline()
 			UpdateIdleCamera();
 			m_Logo.SetPosition(m_Logo.GetPositionX(), Easing::OutCubic(t));
 
-			const float endY = static_cast<float>(Engine::GetScreenHeight() / 4);   //最後に止まる位置（画面の真ん中)
+			const float endY = LogoRestY();   //最後に止まる位置
 
 			const float y = Lerp(static_cast<float>(Engine::GetScreenHeight() * -0.5f), endY, Easing::InCubic(t));
 			m_Logo.SetPosition(m_Logo.GetPositionX(), y);
@@ -259,7 +329,7 @@ void TitleScene::BuildTimeline()
 	m_Timeline.OnFinished([this]
 	{
 		m_Leaving = true;
-		SceneManager::ChangeScene(std::make_unique<TitleScene>());
+		SceneManager::ChangeScene(std::make_unique<TitleScene>(), FadeUpdate::KeepUpdating);
 	});
 }
 
@@ -291,16 +361,19 @@ void TitleScene::Uninit()
 
 void TitleScene::Update()
 {
-	if (m_Leaving)
-		return;
-
 	constexpr float dt = 1.0f / 60.0f;
 
 	//台本 → World の順（台本が動かしたカメラを、同じフレームで World が反映する）
-	m_Timeline.Update(dt);
+	//  ・切り替えを頼んだ後（暗くなっていく間）: 台本はもう終わっているので、カメラの漂いだけ続ける
+	//  ・退場の演出中: ふだんの台本を止めて、退場の台本だけを進める（ロゴの位置の取り合いを防ぐ）
 	if (m_Leaving)
-		return;
+		UpdateIdleCamera();
+	else if (m_Exiting)
+		m_ExitTimeline.Update(dt);
+	else
+		m_Timeline.Update(dt);
 
+	//World・空・夜明けは、切り替えの途中でも動かし続ける（FadeUpdate::KeepUpdating で頼んでいるので）
 	m_World.Update(dt);
 
 	//夜明け（ImGui で固定している間は、その値のまま）
@@ -311,20 +384,24 @@ void TitleScene::Update()
 	m_Skyplate.SetCamera(m_World.GetActiveCamera());
 	m_Skyplate.Update(dt);
 
-	if (Keyboard_IsKeyDownTrigger(KK_ENTER) || Keyboard_IsKeyDownTrigger(KK_SPACE))
-	{
-		const Timeline::Section* section = m_Timeline.GetCurrentSection();
+	//退場の演出中・切り替えを頼んだ後は、もう一度押しても何もしない（二重にシーンを切り替えない）
+	const Timeline::Section* section = m_Timeline.GetCurrentSection();
+	const bool introPlaying = section != nullptr && section->Name == "導入";
+	const bool logoArriving = section != nullptr && section->Name == "ロゴ出現";
 
-		if (section != nullptr && section->Name == "導入")
-		{
-			m_Timeline.SkipTo("ロゴ出現");
-		}
+	if (!m_Exiting && !m_Leaving && (Keyboard_IsKeyDownTrigger(KK_ENTER) || Keyboard_IsKeyDownTrigger(KK_SPACE)))
+	{
+		if (introPlaying)
+			m_Timeline.SkipTo("ロゴ出現");      //導入を飛ばして、ロゴを出す
+		else if (logoArriving)
+			m_ExitRequested = true;             //ロゴが降りてくる途中: 定位置に着いてから落とす（予約）
 		else
-		{
-			m_Leaving = true;
-			SceneManager::ChangeScene(std::make_unique<GameScene>());
-		}
+			StartExit();
 	}
+
+	//予約していた退場: ロゴが定位置に着いた（「ロゴ出現」が終わった）ら始める
+	if (m_ExitRequested && !m_Exiting && !m_Leaving && !introPlaying && !logoArriving)
+		StartExit();
 
 	m_Logo.SetScale(m_LogoScaleSpringX.Update(dt), m_LogoScaleSpringY.Update(dt));
 }

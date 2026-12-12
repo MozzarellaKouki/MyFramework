@@ -19,6 +19,12 @@ namespace
     constexpr float ScaleDamping = 7.0f;
     constexpr float BreachKick = 2.5f;         //水面を抜けた時、大きさに与える勢い（ぷるんと膨らむ）
     constexpr float SwayAmount = 0.6f;         //横にふらふらする幅
+
+    //DropAll（落とす演出）
+    //  一番高い玉（水面から約 16）が落ちきるまで: 16 = ½·g·t² → t = √(2·16 / 30) ≈ 1.03 秒
+    constexpr float DropGravity = 30.0f;       //落ちる加速度（1秒ごとに、落ちる速さがこれだけ増える）
+    constexpr float DropStaggerMax = 0.15f;    //落ち始めのずらしの最大（秒）
+    constexpr float DropRippleScale = 2.5f;    //落ちて入る時の波紋（昇って出る時の何倍か）
 }
 
 
@@ -128,6 +134,13 @@ void WaterBalls::Update(float dt)
 
     for (Ball& ball : m_Balls)
     {
+        //落とす演出の最中は、昇る代わりに落ちる
+        if (m_Dropping)
+        {
+            UpdateDropping(ball, dt, surface);
+            continue;
+        }
+
         if (ball.WaitTime > 0.0f)
         {
             ball.WaitTime -= dt;
@@ -176,6 +189,63 @@ void WaterBalls::Update(float dt)
 }
 
 
+void WaterBalls::DropAll()
+{
+    if (m_Dropping)
+        return;
+    m_Dropping = true;
+
+    for (Ball& ball : m_Balls)
+    {
+        //まだ生まれていない玉は、もう出てこない
+        if (ball.WaitTime > 0.0f)
+        {
+            ball.Sunk = true;
+            continue;
+        }
+
+        ball.FallDelay = RandomRange(0.0f, DropStaggerMax);
+        ball.FallSpeed = 0.0f;
+    }
+}
+
+
+void WaterBalls::UpdateDropping(Ball& ball, float dt, float surface)
+{
+    if (ball.Sunk)
+        return;
+
+    //回転と変形は、落ちている間も続ける（止まると急に固まって見える）
+    ball.SpinX += ball.SpinSpeedX * dt;
+    ball.SpinY += ball.SpinSpeedY * dt;
+    ball.Morph.Update(dt);
+    ball.Scale.Update(dt);
+
+    if (ball.FallDelay > 0.0f)
+    {
+        ball.FallDelay -= dt;
+        return;
+    }
+
+    //等加速度で落ちる: 速さ += g·dt、位置 -= 速さ·dt
+    ball.FallSpeed += DropGravity * dt;
+    ball.Position.y -= ball.FallSpeed * dt;
+
+    //空から落ちてきて、玉の真ん中が水面に入った瞬間: 強めの波紋を立て、ぷるんと縮ませる
+    //（水面より下で生まれたばかりの玉は Breached が false。波紋は出さずに、そのまま沈む）
+    if (ball.Breached && !ball.Splashed && ball.Position.y < surface)
+    {
+        ball.Splashed = true;
+        m_Water->StartRipple(ball.Position.x, ball.Position.z, m_Config.RippleStrength * DropRippleScale * ball.Radius);
+        ball.Scale.SetVelocity(-BreachKick);
+    }
+
+    //玉がまるごと水面より下に沈んだら、もう描かない（水面で隠れて見えないので）
+    if (ball.Position.y < surface - ball.Radius * 2.0f)
+        ball.Sunk = true;
+}
+
+
 void WaterBalls::Draw()
 {
     if (!m_Initialized)
@@ -193,7 +263,7 @@ void WaterBalls::Draw()
     order.reserve(m_Balls.size());
     for (const Ball& ball : m_Balls)
     {
-        if (ball.WaitTime <= 0.0f)
+        if (ball.WaitTime <= 0.0f && !ball.Sunk)
             order.push_back(&ball);
     }
 
