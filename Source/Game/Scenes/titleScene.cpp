@@ -16,6 +16,7 @@
 #include "Game/Effects/particleTemperSettings.h"
 #include "Engine/Components/particleEmitterComponent.h"
 #include "Engine/Object/spatialObject.h"
+#include "Engine/Components/meshRendererComponent.h"
 #include "Engine/Core/debugCommands.h"
 #include "Engine/Terrain/heightFieldData.h"
 #include "Engine/Animation/easing.h"
@@ -23,6 +24,7 @@
 #include "imgui.h"
 
 
+#include <algorithm>
 #include <cmath>
 #include <iterator>
 
@@ -72,11 +74,15 @@ void TitleScene::Init()
 	HeightFieldConfig fieldConfig;
 	fieldConfig.segmentsX = 128;
 	fieldConfig.segmentsZ = 128;
-	fieldConfig.circular = true;   //丸い島にする（タイトルは歩かないので、当たり判定が四角のままでも困らない）
+	fieldConfig.circular = true;   //丸い島にする（タイトルは歩かないので、当たり判定が四角のままでも困らない。今後処理まとめる）
 	Field* field = GameObjectFactory::CreateField(m_World, fieldConfig);
 
 	//地面の縁から下へ岩を垂らして、空に浮かぶ島にする（地面の位置・大きさに自動で合わせる）
-	m_World.Create<IslandUnderside>(field);
+	IslandUnderside* underside = m_World.Create<IslandUnderside>(field);
+
+	//夜明けで色を変える地面（元の色を覚えておき、夜の色を掛ける）
+	AddGroundTint(field->GetComponent<MeshRendererComponent>());
+	AddGroundTint(underside->GetComponent<MeshRendererComponent>());
 
 	//水は地面の後に作る（地面の上に半透明で重ねて描くため）
 	//地面（直径 100 の円）より少し小さい円にして、浮いている地面の端から水がはみ出さないようにする
@@ -132,7 +138,66 @@ void TitleScene::Init()
 	m_Logo.SetAlpha(0.0f);
 	m_Logo.SetScale(1.0f, 1.0f);
 
+	//夜から始める。バネは少しやわらかめ（行き過ぎて、一瞬まぶしく光ってから落ち着く）
+	//  ω = √硬さ = √30 ≈ 5.5,  減衰比 ζ = ブレーキ / (2ω) = 6 / 11 ≈ 0.55
+	//  ζ < 1 なので行き過ぎる。行き過ぎは約 exp(-πζ/√(1-ζ²)) ≈ exp(-2.06) ≈ 13%（1.13 まで）
+	m_DaySpring.SetCurrent(0.0f);
+	m_DaySpring.SetTarget(0.0f);
+	m_DaySpring.SetVelocity(0.0f);
+	m_DaySpring.SetStiffness(30.0f);
+	m_DaySpring.SetDamping(40.0f);
+	m_Day = 0.0f;
+	ApplyDayNight(m_Day);
+
 	BuildTimeline();
+}
+
+
+void TitleScene::AddGroundTint(MeshRendererComponent* renderer)
+{
+	if (!renderer)
+		return;
+
+	TintTarget target;
+	target.Renderer = renderer;
+	target.BaseColor = renderer->GetMaterial().color;
+	m_GroundTints.push_back(target);
+}
+
+
+//--------------------------------------------------------------
+// 昼の明るさ day（0 = 夜, 1 = 朝）を、空・地面・蛍に反映する
+//
+//   掛ける色 = Lerp(夜の色, 白, day) = 夜の色 + (1 - 夜の色) · day
+//   day が 1 を少し超えると（バネの行き過ぎ）、掛ける色が 1 を超える。
+//   → 画像がいつもより明るくなり、朝日が差した瞬間の「まぶしさ」になる
+//   蛍の明るさ = 1 - day（朝になるほど消える。0 未満にはしない）
+//--------------------------------------------------------------
+void TitleScene::ApplyDayNight(float day) //引っ越し予定
+{
+	auto tint = [day](const Color& night)
+	{
+		return DirectX::XMFLOAT4(
+			Lerp(night.r, 1.0f, day),
+			Lerp(night.g, 1.0f, day),
+			Lerp(night.b, 1.0f, day),
+			1.0f);
+	};
+
+	m_Skyplate.SetColor(tint(m_DayNight.NightSky));
+
+	const DirectX::XMFLOAT4 ground = tint(m_DayNight.NightGround);
+	for (TintTarget& target : m_GroundTints)
+	{
+		target.Renderer->GetMaterial().color = DirectX::XMFLOAT4(
+			target.BaseColor.x * ground.x,
+			target.BaseColor.y * ground.y,
+			target.BaseColor.z * ground.z,
+			target.BaseColor.w);
+	}
+
+	if (m_Fireflies)
+		m_Fireflies->SetBrightness(std::clamp(1.0f - day, 0.0f, 1.0f));
 }
 
 
@@ -178,6 +243,9 @@ void TitleScene::BuildTimeline()
 
 			//ロゴが弾むのと同時に、湖の真ん中から波紋が広がる
 			m_Water->StartRipple(LakeCenter.x, LakeCenter.z);
+
+			//夜明けのバネを動かす
+			m_DaySpring.SetTarget(1.0f);
 		});
 
 	//待機: 背景は動き続ける
@@ -234,6 +302,11 @@ void TitleScene::Update()
 		return;
 
 	m_World.Update(dt);
+
+	//夜明け（ImGui で固定している間は、その値のまま）
+	if (!m_OverrideDay)
+		m_Day = m_DaySpring.Update(dt);
+	ApplyDayNight(m_Day);
 
 	m_Skyplate.SetCamera(m_World.GetActiveCamera());
 	m_Skyplate.Update(dt);
@@ -293,6 +366,32 @@ void TitleScene::DrawDebugUI()
 	ImGui::NewLine();
 
 	//水面の見た目
+	//夜明け
+	if (ImGui::CollapsingHeader(U8("夜明け")))
+	{
+		ImGui::Checkbox(U8("明るさを手で決める"), &m_OverrideDay);
+		ImGui::SliderFloat(U8("昼の明るさ（0 夜 / 1 朝）"), &m_Day, 0.0f, 1.3f);
+		if (ImGui::Button(U8("夜に戻す")))
+		{
+			m_DaySpring.SetCurrent(0.0f);
+			m_DaySpring.SetVelocity(0.0f);
+			m_DaySpring.SetTarget(0.0f);
+		}
+		ImGui::SameLine();
+		if (ImGui::Button(U8("夜明け！")))
+			m_DaySpring.SetTarget(1.0f);
+
+		float stiffness = m_DaySpring.GetStiffness();
+		float damping = m_DaySpring.GetDamping();
+		if (ImGui::DragFloat(U8("バネの硬さ"), &stiffness, 0.5f, 1.0f, 400.0f))
+			m_DaySpring.SetStiffness(stiffness);
+		if (ImGui::DragFloat(U8("バネのブレーキ"), &damping, 0.05f, 0.0f, 40.0f))
+			m_DaySpring.SetDamping(damping);
+
+		ImGui::ColorEdit3(U8("夜の空"), &m_DayNight.NightSky.r);
+		ImGui::ColorEdit3(U8("夜の地面"), &m_DayNight.NightGround.r);
+	}
+
 	if (ImGui::CollapsingHeader(U8("水面")))
 	{
 		WaterSettings& water = m_Water->GetSettings();

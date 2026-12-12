@@ -31,6 +31,7 @@ private:
 
     bool m_Playing = false;
     float m_PlayTimer = 0.0f;
+    float m_Brightness = 1.0f;
 
     //光の粒のシェーダー（Temper.UseGlowShader の時だけ作る）
     ID3D11PixelShader* m_GlowPixelShader = nullptr;
@@ -43,6 +44,11 @@ public:
 
     //動いている最中に調整する用（ImGui など）。色・速さなど「生まれる時に決まる値」は、次に生まれる粒から効く
     ParticleTemper& GetTemper() { return m_Temper; }
+
+    //全体の明るさ（0〜1）。粒ひとつひとつの明滅とは別に、まとめて薄くする（演出で消していく時など）
+    //0 の間は描かない（粒の動きは続く）
+    void SetBrightness(float brightness) { m_Brightness = brightness; }
+    float GetBrightness() const { return m_Brightness; }
 
     void SetBillboardType(BillboardType type)
     {

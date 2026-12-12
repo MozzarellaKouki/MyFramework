@@ -20,4 +20,7 @@ public:
     void Uninit() override;
 
     void SetCamera(Camera* camera);
+
+    //空の画像に掛ける色（夜は暗い青を掛けて、昼の空を夜空っぽくする）
+    void SetColor(const DirectX::XMFLOAT4& color) { m_Polygon.SetColor(color); }
 };

@@ -261,6 +261,10 @@ void ParticleEmitterComponent::UpdateLife(Particle& particle, float dt)
 
 void ParticleEmitterComponent::SubmitParticles(TransparentRenderManager& list)
 {
+	//全体が真っ暗なら、描く物はない
+	if (m_Brightness <= 0.0f)
+		return;
+
 	for (auto& particle : m_Particles)
 	{
 		if (!particle.Alive)
@@ -313,7 +317,7 @@ void ParticleEmitterComponent::RenderParticle(Particle& p)
 	Renderer::SetWorldMatrix(S * R * B * T);
 
 	m_Quad.SetTexture(p.Texture);
-	m_Quad.SetColor({ p.CurrentColor.r, p.CurrentColor.g, p.CurrentColor.b, p.CurrentColor.a });
+	m_Quad.SetColor({ p.CurrentColor.r, p.CurrentColor.g, p.CurrentColor.b, p.CurrentColor.a * m_Brightness });
 
 	if (m_GlowPixelShader)
 	{

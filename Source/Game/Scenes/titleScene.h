@@ -6,12 +6,14 @@
 #include "Engine/Core/mathUtils.h"
 #include "Game/Objects/skyPlate.h"
 #include "Engine/Animation/spring.h"
+#include <vector>
 
 class Camera;
 class Water;
 class Waterfall;
 class WaterBalls;
 class ParticleEmitterComponent;
+class MeshRendererComponent;
 
 //--------------------------------------------------------------
 // TitleScene
@@ -39,6 +41,29 @@ private:
 
 	Spring m_LogoScaleSpringX;      //ロゴのバネで弾む演出用
 	Spring m_LogoScaleSpringY;
+
+	//--- 夜明け（導入は夜。ロゴが出ると同時に、一気に朝になる） ---
+	//  昼の明るさ day: 0 = 夜, 1 = 朝。バネで動かすので、一瞬 1 を超えて「まぶしく光る」
+	struct DayNightSettings
+	{
+		Color NightSky = { 0.10f, 0.12f, 0.30f, 1.0f };     //夜の空に掛ける色（昼の空の画像を暗い青に沈める）
+		Color NightGround = { 0.22f, 0.24f, 0.42f, 1.0f };  //夜の地面に掛ける色（月明かりの青）
+	};
+	DayNightSettings m_DayNight;
+	Spring m_DaySpring;             //day を動かすバネ（行き過ぎる分が、朝の光の「まぶしさ」になる）
+	float m_Day = 0.0f;             //今の day（バネの値）
+	bool m_OverrideDay = false;     //デバッグ用: ImGui の値で day を固定する
+
+	//夜明けで色を変える地面たち（持ち主は World）。元の色に夜の色を掛けて使う
+	struct TintTarget
+	{
+		MeshRendererComponent* Renderer = nullptr;
+		DirectX::XMFLOAT4 BaseColor = { 1.0f, 1.0f, 1.0f, 1.0f };
+	};
+	std::vector<TintTarget> m_GroundTints;
+
+	void AddGroundTint(MeshRendererComponent* renderer);
+	void ApplyDayNight(float day);  //空・地面・蛍に、day の明るさを反映する
 
 	void BuildTimeline();
 	void SetCamera(const Vector3& position, const Vector3& target);
